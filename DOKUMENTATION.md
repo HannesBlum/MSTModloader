@@ -2,8 +2,52 @@
 
 Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) nur teilweise, siehe [11.4](#114-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 12](#12-projektstand-und-nächste-schritte)
 
-Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Agenten: zuerst
-[Abschnitt 1](#1-für-agenten-regeln-und-vorgehen) vollständig lesen, bevor irgendetwas geändert oder gestartet wird.
+Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
+[Abschnitt 1](#1-eine-mod-schreiben).
+
+**Agenten:** zuerst [Abschnitt 2](#2-für-agenten-regeln-und-vorgehen) (Regeln und Vorgehen) vollständig
+lesen, bevor irgendetwas geändert oder gestartet wird – auch wenn die Aufgabe „nur“ eine neue Mod ist.
+Abschnitt 1 erklärt, wie eine Mod aufgebaut ist; die Regeln, der Ablauf (2.2) und das Testen (7) stehen
+in den späteren Abschnitten. Projektstand: [Abschnitt 12](#12-projektstand-und-nächste-schritte).
+
+## Inhalt
+
+- [0. Kurzüberblick](#0-kurzüberblick)
+- [1. Eine Mod schreiben](#1-eine-mod-schreiben)
+   - [1.1 Grundgerüst](#11-grundgerüst)
+   - [1.2 Mehrere Dateien, eigene Daten](#12-mehrere-dateien-eigene-daten)
+   - [1.3 Schnittstelle api (Klasse ModAPI)](#13-schnittstelle-api-klasse-modapi)
+   - [1.4 api.wrap im Detail](#14-apiwrap-im-detail)
+   - [1.5 Muster](#15-muster)
+- [2. Für Agenten: Regeln und Vorgehen](#2-für-agenten-regeln-und-vorgehen)
+   - [2.1 Harte Regeln](#21-harte-regeln)
+   - [2.2 Vorgehen bei einer neuen Mod](#22-vorgehen-bei-einer-neuen-mod)
+   - [2.3 Vorgehen bei Änderungen am Loader](#23-vorgehen-bei-änderungen-am-loader)
+   - [2.4 Wenn die App aktualisiert wurde](#24-wenn-die-app-aktualisiert-wurde)
+   - [2.5 Repository und Issues](#25-repository-und-issues)
+- [3. Dateien und Pfade](#3-dateien-und-pfade)
+- [4. Ablauf beim Start (main() in MSTModloader.py)](#4-ablauf-beim-start-main-in-mstmodloaderpy)
+- [5. Konfiguration](#5-konfiguration)
+   - [5.1 loader_config.json](#51-loader_configjson)
+   - [5.2 mod_config.json](#52-mod_configjson)
+- [6. Die App verstehen](#6-die-app-verstehen)
+   - [6.1 Module (App 2.3.2)](#61-module-app-232)
+   - [6.2 Wichtige Stellen (verifiziert für 2.3.2)](#62-wichtige-stellen-verifiziert-für-232)
+- [7. Testen](#7-testen)
+   - [7.1 Testumgebung (Pflicht)](#71-testumgebung-pflicht)
+   - [7.2 Automatisierte Tests](#72-automatisierte-tests)
+   - [7.3 Checkliste](#73-checkliste)
+   - [7.4 Echte Daten prüfen](#74-echte-daten-prüfen)
+- [8. Bestehende Mod: teilpunktemod](#8-bestehende-mod-teilpunktemod)
+- [9. Bedienung](#9-bedienung)
+- [10. Fehlersuche](#10-fehlersuche)
+- [11. Installation und Verteilung](#11-installation-und-verteilung)
+   - [11.1 Was verteilt wird](#111-was-verteilt-wird)
+   - [11.2 Was die Installer tun](#112-was-die-installer-tun)
+   - [11.3 Pakete bauen](#113-pakete-bauen)
+   - [11.4 Teststand Windows](#114-teststand-windows)
+- [12. Projektstand und nächste Schritte](#12-projektstand-und-nächste-schritte)
+
 
 ---
 
@@ -23,9 +67,131 @@ Im Hauptmenü der App steht unter der Versionszeile zusätzlich z. B.
 
 ---
 
-## 1. Für Agenten: Regeln und Vorgehen
+## 1. Eine Mod schreiben
 
-### 1.1 Harte Regeln
+> **Agenten:** Vor dem Schreiben einer Mod [Abschnitt 2](#2-für-agenten-regeln-und-vorgehen) lesen
+> (harte Regeln, Ablauf in 2.2, Testen in [Abschnitt 7](#7-testen)).
+
+### 1.1 Grundgerüst
+
+```python
+NAME = "Meine Mod"               # optional
+VERSION = "1.0"                  # optional, erscheint in mod_config.json
+BESCHREIBUNG = "Was sie tut"     # optional, erscheint in mod_config.json
+
+
+def install(api):
+    learnscreen = api.modul("learnscreen")
+
+    def show_question(original, self, *args, **kwargs):
+        result = original(self, *args, **kwargs)   # Original zuerst
+        api.log.info("Frage angezeigt")            # dann ergänzen
+        return result
+
+    api.wrap(learnscreen.LearnScreen, "show_module_question", show_question)
+    api.nach_app_start(lambda app: api.log.info("App läuft"))
+```
+
+- `NAME`/`VERSION`/`BESCHREIBUNG` müssen **einfache Zeichenketten-Literale** auf oberster Ebene sein:
+  der Loader liest sie per `ast`, ohne die Mod auszuführen.
+- `install` wird **einmal vor dem App-Start** aufgerufen. Zu diesem Zeitpunkt gibt es noch keine
+  App-Instanz und keine Widgets: nur Hüllen anmelden. Alles, was die laufende App braucht, gehört in
+  `api.nach_app_start` oder in die Hüllen selbst.
+- `install()` ohne Parameter ist auch erlaubt (dann ohne `api`).
+
+### 1.2 Mehrere Dateien, eigene Daten
+
+`mod.py` wird als Paket `lernapp_mods.<ordnername>` geladen; relative Importe funktionieren:
+
+```python
+from .hilfen import formatiere          # mods/meinemod/hilfen.py
+DATEN = api.ordner / "daten" / "werte.json"
+```
+
+Statische Daten der Mod gehören in den Mod-Ordner (`api.ordner`). Laufzeitdaten (z. B. gespeicherte
+Auswahlen des Nutzers) gehören in den Datenordner der App (`api.daten_ordner() / "statistics" / ...`),
+damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
+
+### 1.3 Schnittstelle `api` (Klasse `ModAPI`)
+
+| Aufruf | Zweck |
+|--------|-------|
+| `api.name` | Ordnername der Mod |
+| `api.ordner` | Ordner der Mod (`pathlib.Path`) |
+| `api.app_ordner` | Ordner der gestarteten App |
+| `api.loader_version` | z. B. `"2.1"` |
+| `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
+| `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
+| `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (1.4); gibt das bisherige Original zurück |
+| `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
+| `api.app()` | laufende `MDApp` oder `None` |
+| `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
+| `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
+
+### 1.4 `api.wrap` im Detail
+
+```python
+def huelle(original, *args, **kwargs):
+    ...                                # vorher
+    ergebnis = original(*args, **kwargs)
+    ...                                # nachher
+    return ergebnis
+
+api.wrap(ziel, "name", huelle)
+```
+
+- `ziel`: Klasse oder Modul. `"name"`: Attribut darin.
+- Methoden: `args[0]` ist `self`. `classmethod`: `args[0]` ist die Klasse (wird erkannt und
+  beibehalten). `staticmethod` und Modulfunktionen ebenfalls unterstützt.
+- **Mehrere Mods an derselben Stelle** werden verschachtelt; die alphabetisch spätere Mod liegt außen.
+  Ruft eine Hülle `original` nicht auf, werden die inneren Hüllen (anderer Mods) übersprungen.
+
+#### Fehlerverhalten
+
+- Wirft die Hülle eine Exception, wird sie mit Traceback protokolliert. Dann: Wurde `original`
+  schon aufgerufen, wird dessen Ergebnis zurückgegeben, sonst wird `original` jetzt aufgerufen.
+  Wirft das **Original** einen Fehler, wird er unverändert an die App weitergegeben, genau wie ohne
+  Mod (die App reagiert also wie gewohnt darauf). Fängt die Hülle den Fehler des Originals selbst ab
+  und behandelt ihn, gilt das Ergebnis der Hülle. Wirft sie danach einen *anderen* Fehler, wird dieser
+  protokolliert und der ursprüngliche Fehler des Originals weitergegeben (seit Loader 2.1).
+- Wirft `install` eine Exception, wird die Mod nicht gezählt – **aber bereits angemeldete Hüllen
+  und `nach_app_start`-Funktionen bleiben aktiv.** Darum in `install` erst alles Fehleranfällige,
+  dann die `api.wrap`-Aufrufe.
+- Halb ausgeführte Hüllen können Zustand hinterlassen. Hüllen so schreiben, dass ein Fehler nach
+  `original(...)` keinen inkonsistenten Zustand erzeugt.
+
+#### Falle: `from modul import funktion`
+
+Übernimmt ein App-Modul eine Funktion per `from x import f`, hat es eine eigene Referenz. Dann
+**beide** Stellen umhüllen. Bekannter Fall: `learnscreen` importiert `reset_selection` aus `answer_item`.
+
+```python
+api.wrap(answer_item, "reset_selection", huelle)
+api.wrap(learnscreen, "reset_selection", huelle)
+```
+
+Prüfen: `learnscreen.reset_selection is answer_item.reset_selection` (vor dem Umhüllen) → `True`
+bedeutet, dass es eine zweite Referenz gibt.
+
+### 1.5 Muster
+
+- **Punkte ändern:** `AnswerItem.get_awarded_points` ist die zentrale Stelle; `calculate_total_points`,
+  Fortschritt, Statistik und „schwierige Fragen“ bauen darauf auf. Wer dort ansetzt, bekommt alle
+  Auswertungen automatisch richtig.
+- **Widgets ergänzen:** Methode umhüllen, die die Widgets baut (z. B. `LearnScreen._display_answer_items`),
+  zuerst `original` aufrufen, danach eigene Widgets in den Container einfügen. KivyMD-Widgets und
+  `app.theme_cls`-Farben verwenden, damit es zum Stil passt; Breiten an die Containerbreite binden,
+  damit nichts aus dem Bild ragt.
+- **Gespeicherte Objekte erweitern:** `to_dict`/`from_dict` umhüllen und eigene Schlüssel ergänzen.
+  Die App liest Schlüssel mit `.get` und ignoriert unbekannte (genutzt für `KlausurVersuch`).
+- **Text im Hauptmenü:** `app.footer_version_text` wird nur einmal in `build()` gesetzt; das Label bricht
+  nicht um → neue Zeile mit `\n` anhängen (so macht es der Loader).
+
+---
+
+## 2. Für Agenten: Regeln und Vorgehen
+
+### 2.1 Harte Regeln
 
 1. **Die App nie verändern.** Nichts in `~/.local/share/mst-lernapp/app` bearbeiten, ersetzen oder
    neu kompilieren. Jede Änderung am Verhalten wird als Mod umgesetzt.
@@ -48,14 +214,14 @@ Im Hauptmenü der App steht unter der Versionszeile zusätzlich z. B.
 
 Wo das Projekt gerade steht und was als Nächstes ansteht: [Abschnitt 12](#12-projektstand-und-nächste-schritte).
 
-### 1.2 Vorgehen bei einer neuen Mod
+### 2.2 Vorgehen bei einer neuen Mod
 
 1. `mods/_vorlage` nach `mods/<neuer_name>` kopieren (Name ohne `_`/`.` am Anfang, keine Leerzeichen).
 2. `NAME`, `VERSION`, `BESCHREIBUNG` in `mod.py` setzen.
 3. Die betroffene Stelle in der App finden ([Abschnitt 6](#6-die-app-verstehen)): Klasse, Methode,
    Signatur, Aufrufer. Prüfen, ob die Funktion per `from x import f` in weitere Module übernommen wurde.
 4. In `install(api)` erst alles vorbereiten, was fehlschlagen kann (Daten laden, Module holen),
-   **danach** die Hüllen mit `api.wrap` anmelden (Begründung in [5.4, Fehlerverhalten](#fehlerverhalten)).
+   **danach** die Hüllen mit `api.wrap` anmelden (Begründung in [1.4, Fehlerverhalten](#fehlerverhalten)).
 5. In jeder Hülle `original(...)` aufrufen und dessen Ergebnis zurückgeben, wenn nichts geändert werden soll.
 6. Testen nach [Abschnitt 7](#7-testen): Funktion, Statistik/Fortschritt, `--ohne-mods`, Zusammenspiel
    mit den anderen Mods (vor allem `teilpunktemod`), Fußzeilen-Zähler.
@@ -63,16 +229,16 @@ Wo das Projekt gerade steht und was als Nächstes ansteht: [Abschnitt 12](#12-pr
 8. Testreste entfernen (`__pycache__` in `mods/`, temporäre Test-Mods). Danach einmal
    `mst-lernapp --mods` ausführen, damit `mod_config.json` wieder sauber ist.
 
-### 1.3 Vorgehen bei Änderungen am Loader
+### 2.3 Vorgehen bei Änderungen am Loader
 
 `MSTModloader.py` wird von allen Mods benutzt. Bestehende API-Namen und -Verhalten nicht ändern,
 nur ergänzen. Bei Änderungen `LOADER_VERSION` erhöhen und danach mindestens testen:
 Start mit Mods, `--ohne-mods`, `loader_aktiv: false`, Fußzeile mit 0/1/2 Mods, Auto-Eintragen und
 -Austragen in `mod_config.json`, eine absichtlich kaputte Mod (App muss trotzdem starten).
 Danach den Linux-Installer (direkt aus dem Repository) in einem Test-HOME ausprobieren: einmal
-frisch, einmal bei schon vorhandener Installation (muss aktualisieren, Mods und Einstellungen bleiben). Pakete nur auf Anweisung bauen (1.5).
+frisch, einmal bei schon vorhandener Installation (muss aktualisieren, Mods und Einstellungen bleiben). Pakete nur auf Anweisung bauen (2.5).
 
-### 1.4 Wenn die App aktualisiert wurde
+### 2.4 Wenn die App aktualisiert wurde
 
 Neue App-Versionen können umhüllte Methoden umbenennen oder anders aufrufen. Dann:
 für jede Mod die umhüllten Stellen (`api.patches`, bzw. die `api.wrap`-Aufrufe in `mod.py`) gegen die
@@ -80,7 +246,7 @@ neue App prüfen ([Abschnitt 6](#6-die-app-verstehen)), alle Tests aus [Abschnit
 `api.wrap` wirft bei einer nicht mehr vorhandenen Methode einen Fehler → die Mod wird beim Start als
 „nicht geladen“ protokolliert und nicht mitgezählt.
 
-### 1.5 Repository und Issues
+### 2.5 Repository und Issues
 
 Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweig `main`) mit einem **privaten**
 GitHub-Repository als `origin` (`DergrosseMann/MSTModloader`). Zugriff über die GitHub-CLI `gh`
@@ -128,7 +294,7 @@ sein als der Code.
 
 ---
 
-## 2. Dateien und Pfade
+## 3. Dateien und Pfade
 
 ```
 Lernapp/MSTModloader/
@@ -137,7 +303,7 @@ Lernapp/MSTModloader/
 ├── mod_config.json       welche Mods geladen werden                  (automatisch gepflegt)
 ├── DOKUMENTATION.md      diese Datei
 ├── AGENTS.md             Verweis auf diese Datei (für Agenten; nur lokal, nicht im Repository, nicht verteilt)
-├── .github/ISSUE_TEMPLATE/  Vorlage für Issues (1.5)
+├── .github/ISSUE_TEMPLATE/  Vorlage für Issues (2.5)
 ├── .gitignore            schließt persönliche Configs, app/, python/ aus
 ├── README.md             für Menschen: Download-Links, Installation, Bedienung
 ├── Windows_installieren.bat   Installer Windows (ruft installer/install_windows.ps1)
@@ -171,7 +337,7 @@ Immer das venv-Python verwenden.
 
 ---
 
-## 3. Ablauf beim Start (`main()` in `MSTModloader.py`)
+## 4. Ablauf beim Start (`main()` in `MSTModloader.py`)
 
 1. `loader_config.json` lesen; fehlt sie, mit Standardwerten anlegen. Fehlerhaftes JSON → Meldung, Abbruch.
 2. Ist das laufende Python nicht das in `python` eingetragene, startet sich der Loader einmal damit neu
@@ -197,11 +363,11 @@ Immer das venv-Python verwenden.
 
 ---
 
-## 4. Konfiguration
+## 5. Konfiguration
 
 Beide Dateien sind JSON. Der Schlüssel `_hinweis` ist nur ein Kommentar.
 
-### 4.1 `loader_config.json`
+### 5.1 `loader_config.json`
 
 ```json
 {
@@ -222,7 +388,7 @@ Beide Dateien sind JSON. Der Schlüssel `_hinweis` ist nur ein Kommentar.
 Die Umgebungsvariable **`MST_LERNAPP_DIR`** hat Vorrang vor `app_ordner` (für Tests unverzichtbar,
 weil ein umgeleitetes `HOME` sonst auch den App-Pfad `~/...` umleitet).
 
-### 4.2 `mod_config.json`
+### 5.2 `mod_config.json`
 
 ```json
 {
@@ -245,125 +411,6 @@ Bei **jedem** Start (auch bei `--mods`, `--mod`) wird die Datei an `mods/` angep
 - `version`/`beschreibung` werden aus `mod.py` übernommen (nur Information)
 
 Als Mod gilt jeder Ordner in `mods/` mit einer Datei `mod.py`, dessen Name nicht mit `_` oder `.` beginnt.
-
----
-
-## 5. Eine Mod schreiben
-
-### 5.1 Grundgerüst
-
-```python
-NAME = "Meine Mod"               # optional
-VERSION = "1.0"                  # optional, erscheint in mod_config.json
-BESCHREIBUNG = "Was sie tut"     # optional, erscheint in mod_config.json
-
-
-def install(api):
-    learnscreen = api.modul("learnscreen")
-
-    def show_question(original, self, *args, **kwargs):
-        result = original(self, *args, **kwargs)   # Original zuerst
-        api.log.info("Frage angezeigt")            # dann ergänzen
-        return result
-
-    api.wrap(learnscreen.LearnScreen, "show_module_question", show_question)
-    api.nach_app_start(lambda app: api.log.info("App läuft"))
-```
-
-- `NAME`/`VERSION`/`BESCHREIBUNG` müssen **einfache Zeichenketten-Literale** auf oberster Ebene sein:
-  der Loader liest sie per `ast`, ohne die Mod auszuführen.
-- `install` wird **einmal vor dem App-Start** aufgerufen. Zu diesem Zeitpunkt gibt es noch keine
-  App-Instanz und keine Widgets: nur Hüllen anmelden. Alles, was die laufende App braucht, gehört in
-  `api.nach_app_start` oder in die Hüllen selbst.
-- `install()` ohne Parameter ist auch erlaubt (dann ohne `api`).
-
-### 5.2 Mehrere Dateien, eigene Daten
-
-`mod.py` wird als Paket `lernapp_mods.<ordnername>` geladen; relative Importe funktionieren:
-
-```python
-from .hilfen import formatiere          # mods/meinemod/hilfen.py
-DATEN = api.ordner / "daten" / "werte.json"
-```
-
-Statische Daten der Mod gehören in den Mod-Ordner (`api.ordner`). Laufzeitdaten (z. B. gespeicherte
-Auswahlen des Nutzers) gehören in den Datenordner der App (`api.daten_ordner() / "statistics" / ...`),
-damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
-
-### 5.3 Schnittstelle `api` (Klasse `ModAPI`)
-
-| Aufruf | Zweck |
-|--------|-------|
-| `api.name` | Ordnername der Mod |
-| `api.ordner` | Ordner der Mod (`pathlib.Path`) |
-| `api.app_ordner` | Ordner der gestarteten App |
-| `api.loader_version` | z. B. `"2.1"` |
-| `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
-| `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
-| `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (5.4); gibt das bisherige Original zurück |
-| `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
-| `api.app()` | laufende `MDApp` oder `None` |
-| `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
-| `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
-
-### 5.4 `api.wrap` im Detail
-
-```python
-def huelle(original, *args, **kwargs):
-    ...                                # vorher
-    ergebnis = original(*args, **kwargs)
-    ...                                # nachher
-    return ergebnis
-
-api.wrap(ziel, "name", huelle)
-```
-
-- `ziel`: Klasse oder Modul. `"name"`: Attribut darin.
-- Methoden: `args[0]` ist `self`. `classmethod`: `args[0]` ist die Klasse (wird erkannt und
-  beibehalten). `staticmethod` und Modulfunktionen ebenfalls unterstützt.
-- **Mehrere Mods an derselben Stelle** werden verschachtelt; die alphabetisch spätere Mod liegt außen.
-  Ruft eine Hülle `original` nicht auf, werden die inneren Hüllen (anderer Mods) übersprungen.
-
-#### Fehlerverhalten
-
-- Wirft die Hülle eine Exception, wird sie mit Traceback protokolliert. Dann: Wurde `original`
-  schon aufgerufen, wird dessen Ergebnis zurückgegeben, sonst wird `original` jetzt aufgerufen.
-  Wirft das **Original** einen Fehler, wird er unverändert an die App weitergegeben, genau wie ohne
-  Mod (die App reagiert also wie gewohnt darauf). Fängt die Hülle den Fehler des Originals selbst ab
-  und behandelt ihn, gilt das Ergebnis der Hülle. Wirft sie danach einen *anderen* Fehler, wird dieser
-  protokolliert und der ursprüngliche Fehler des Originals weitergegeben (seit Loader 2.1).
-- Wirft `install` eine Exception, wird die Mod nicht gezählt – **aber bereits angemeldete Hüllen
-  und `nach_app_start`-Funktionen bleiben aktiv.** Darum in `install` erst alles Fehleranfällige,
-  dann die `api.wrap`-Aufrufe.
-- Halb ausgeführte Hüllen können Zustand hinterlassen. Hüllen so schreiben, dass ein Fehler nach
-  `original(...)` keinen inkonsistenten Zustand erzeugt.
-
-#### Falle: `from modul import funktion`
-
-Übernimmt ein App-Modul eine Funktion per `from x import f`, hat es eine eigene Referenz. Dann
-**beide** Stellen umhüllen. Bekannter Fall: `learnscreen` importiert `reset_selection` aus `answer_item`.
-
-```python
-api.wrap(answer_item, "reset_selection", huelle)
-api.wrap(learnscreen, "reset_selection", huelle)
-```
-
-Prüfen: `learnscreen.reset_selection is answer_item.reset_selection` (vor dem Umhüllen) → `True`
-bedeutet, dass es eine zweite Referenz gibt.
-
-### 5.5 Muster
-
-- **Punkte ändern:** `AnswerItem.get_awarded_points` ist die zentrale Stelle; `calculate_total_points`,
-  Fortschritt, Statistik und „schwierige Fragen“ bauen darauf auf. Wer dort ansetzt, bekommt alle
-  Auswertungen automatisch richtig.
-- **Widgets ergänzen:** Methode umhüllen, die die Widgets baut (z. B. `LearnScreen._display_answer_items`),
-  zuerst `original` aufrufen, danach eigene Widgets in den Container einfügen. KivyMD-Widgets und
-  `app.theme_cls`-Farben verwenden, damit es zum Stil passt; Breiten an die Containerbreite binden,
-  damit nichts aus dem Bild ragt.
-- **Gespeicherte Objekte erweitern:** `to_dict`/`from_dict` umhüllen und eigene Schlüssel ergänzen.
-  Die App liest Schlüssel mit `.get` und ignoriert unbekannte (genutzt für `KlausurVersuch`).
-- **Text im Hauptmenü:** `app.footer_version_text` wird nur einmal in `build()` gesetzt; das Label bricht
-  nicht um → neue Zeile mit `\n` anhängen (so macht es der Loader).
 
 ---
 
