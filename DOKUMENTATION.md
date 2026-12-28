@@ -250,7 +250,7 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.1, braucht Loader 2.2). Das aktuelle
+App vollständig mit der Tastatur bedienen (Version 1.2, braucht Loader 2.2). Das aktuelle
 Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
@@ -293,6 +293,7 @@ im Textfeld bewegen den Cursor; Pfeil rechts bei sichtbarer Lösung speichert wi
 | `MSTModloader-<version>-Linux.zip` | wie Windows, aber mit `Linux_installieren.sh` statt der Windows-Skripte |
 | `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
+| `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.2) |
 
 ### 3.2 Was die Installer tun
 
@@ -402,6 +403,8 @@ Standardbibliotheks-Module im embeddable Python enthalten sind, die Prüfsumme d
 Auf echtem Windows hat der Nutzer getestet (Rückmeldung vom 28.12.2026): Es funktioniert alles wie
 gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTModloader.py` in einer
 Eingabeaufforderung starten, damit sie sichtbar sind.
+
+Dieser Test betraf Loader 2.1. Loader 2.2 und keyboardonly sind unter Windows noch nicht getestet (Issue #18).
 
 ---
 
@@ -732,16 +735,16 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.1 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. **`dist/` ist älter als der Code:** Die Loader-Pakete enthalten
-Loader 2.1, für keyboardonly gibt es noch kein Paket. Neu bauen nur auf Anweisung.
+**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.2 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle fünf Pakete am 28.12. neu gebaut;
+Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
 - Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
   `wrap` gibt App-Fehler weiter (#1)
 - teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
   identische Antworten (#13)
-- keyboardonly und `api.taste` (Loader 2.2), getestet unter Linux; unter Windows noch nicht
+- keyboardonly und `api.taste` (Loader 2.2), getestet unter Linux; unter Windows noch nicht (#18)
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
 - Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
@@ -759,6 +762,7 @@ Loader 2.1, für keyboardonly gibt es noch kein Paket. Neu bauen nur auf Anweisu
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
+| 18 | Windows: Loader 2.2 und keyboardonly ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).

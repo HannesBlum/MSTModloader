@@ -7,9 +7,10 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 | Paket | Kurz |
 |-------|------|
 | [MST-Lernapp-Linux-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.1.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| MSTModloader 2.1: 
-[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| MSTModloader 2.2: 
+[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.2-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.2-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
 | [teilpunktemod-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.2.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
+| [keyboardonly-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.2.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
 
 Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
@@ -24,16 +25,17 @@ Lade vorher die Pakete oben herunter. Unter Linux brauchst du außerdem deine An
 Dann kopiere diesen Prompt in deinen Agenten:
 
 ```text
-Installiere mir bitte die MST-Lernapp mit dem MSTModloader und der teilpunktemod. Du darfst dafür
+Installiere mir bitte die MST-Lernapp mit dem MSTModloader und den Mods, die ich heruntergeladen habe. Du darfst dafür
 Befehle auf meinem Rechner ausführen. Sag mir vor jedem Schritt kurz, was du vorhast.
 
 Die Pakete habe ich heruntergeladen, meist liegen sie in Downloads:
 - MST-Lernapp-Linux-<Version>.zip (nur für Linux)
 - MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip
-- teilpunktemod-<Version>.zip
+- Mods: teilpunktemod-<Version>.zip und/oder keyboardonly-<Version>.zip
 
 So gehst du vor:
-1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich.
+1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich
+   (von den Mods reicht eine).
 2. Nur Linux: Gibt es den Befehl mst-lernapp noch nicht, entpacke MST-Lernapp-Linux in einen eigenen
    Ordner und führe dort "bash MST-Lernapp_installieren.sh" aus. Der Installer sucht meine
    Android-Version der App (MST-Lernapp…Android.zip oder .apk). Findet er sie nicht, frag mich nach
@@ -43,11 +45,11 @@ So gehst du vor:
    - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File installer\install_windows.ps1
      (nicht die .bat, die wartet am Ende auf einen Tastendruck). Die MSTLernapp-exe muss vorher
      aus ihrer zip entpackt sein; findet der Installer sie nicht, frag mich, wo sie liegt.
-4. Entpacke teilpunktemod-<Version>.zip in den Ordner mods des installierten Loaders, sodass
+4. Entpacke jede Mod-zip in den Ordner mods des installierten Loaders, sodass z. B.
    mods/teilpunktemod/mod.py entsteht:
    - Linux: ~/.local/share/MSTModloader/mods
    - Windows: %LOCALAPPDATA%\MSTModloader\mods
-5. Prüfe, dass Loader und teilpunktemod als aktiv gemeldet werden:
+5. Prüfe, dass Loader und Mods als aktiv gemeldet werden:
    - Linux: mst-lernapp-mods --mods
    - Windows: "%LOCALAPPDATA%\MSTModloader\python\python.exe" "%LOCALAPPDATA%\MSTModloader\MSTModloader.py" --mods
 6. Sag mir am Ende, was installiert wurde und wie ich die App mit Mods starte.
@@ -153,23 +155,25 @@ Beim nächsten Start wird die Mod automatisch eingetragen und geladen, dann noch
 
 ## 4. Keyboardonly (keyboardonly)
 
-Die App vollständig ohne Maus bedienen. Das ausgewählte Element hat einen breiteren Rand in der Farbe der App.
+Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element hat einen breiteren Rand.
 
 | Taste | Wirkung |
 |-------|---------|
-| Pfeil hoch / runter | voriges / nächstes Element (Button, Kästchen, Feld, Bild, Listeneintrag); scrollt mit |
-| Enter | markiertes Element auslösen bzw. Textfeld öffnen. Im Notizfeld beim Lernen: Lösung anzeigen. In der Klausur: Antwort speichern und nächste Frage. In anderen Feldern: übernehmen und weiter |
-| Umschalt+Enter | Absatz im Antwortfeld |
-| Pfeil links / rechts | beim Lernen, in der Klausur und in der Bewertung: vorige / nächste Frage; auf anderen Seiten voriges / nächstes Element; im Textfeld: Cursor |
-| Esc | Textfeld verlassen, sonst Dialog schließen oder zurück |
-| Tab / Umschalt+Tab | nächstes / voriges Element, auch aus einem Textfeld heraus |
-| Bildzoom | Pfeile verschieben das Bild, Plus/Minus zoomen, Q/E drehen, 0 zurücksetzen, Tab wechselt zwischen den Buttons |
+| Pfeil hoch / runter | zum vorigen / nächsten Button, Kästchen oder Feld springen |
+| Pfeil links / rechts | vorige / nächste Frage |
+| Enter | Button auslösen, Kästchen abhaken oder Textfeld öffnen |
+| Enter im Antwortfeld | Lernen: Lösung anzeigen. Klausur: Antwort speichern und nächste Frage |
+| Umschalt+Enter | Absatz in der Antwort |
+| Esc | Textfeld verlassen, Dialog schließen oder zurück |
 
-Ist die Lösung sichtbar, speichert Pfeil rechts deine Häkchen als Bewertung und geht weiter, genau wie „Bestätigen“.
-Die Buchstabenkürzel der App (Übersicht mit Strg+H) und die Maus funktionieren weiter.
+- Beim Schreiben bewegen die Pfeiltasten den Cursor.
+- Ist die Lösung sichtbar, speichert Pfeil rechts deine Häkchen als Bewertung und geht weiter, genau wie „Bestätigen“.
+- Im Bildzoom verschieben die Pfeile das Bild. Zu den Buttons kommst du dort mit Tab.
+- Strg+H zeigt alle Tasten. Die Maus funktioniert weiter.
 
-**Installation:** den Ordner `keyboardonly` nach `mods/` legen. Braucht MSTModloader 2.2 oder neuer. Ein fertiges Paket gibt es
-noch nicht, die Mod liegt bisher nur in diesem Repository.
+**Installation:** [keyboardonly-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.2.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+`mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
+Braucht MSTModloader 2.2 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ---
 
@@ -177,4 +181,4 @@ Bekannte Einschränkungen stehen in den [Issues](https://github.com/DergrosseMan
 
 ---
 
-MSTModloader, Teilpunkte-Mod und Dokumentation wurden von **Claude** und **Hannes** erstellt.
+MSTModloader, Mods und Dokumentation wurden von **Claude** und **Hannes** erstellt.
