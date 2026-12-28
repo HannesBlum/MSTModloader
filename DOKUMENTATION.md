@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe), siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
+Loader-Version 2.2 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
 [Abschnitt 1](#1-eine-mod-schreiben).
@@ -19,7 +19,10 @@ der Datei, das Testen in Abschnitt 9. Projektstand: [Abschnitt 11](#11-projektst
    - [1.3 Schnittstelle api (Klasse ModAPI)](#13-schnittstelle-api-klasse-modapi)
    - [1.4 api.wrap im Detail](#14-apiwrap-im-detail)
    - [1.5 Muster](#15-muster)
-- [2. Bestehende Mod: teilpunktemod](#2-bestehende-mod-teilpunktemod)
+   - [1.6 Tasten mit api.taste](#16-tasten-mit-apitaste)
+- [2. Bestehende Mods](#2-bestehende-mods)
+   - [2.1 teilpunktemod](#21-teilpunktemod)
+   - [2.2 keyboardonly](#22-keyboardonly)
 - [3. Installation und Verteilung](#3-installation-und-verteilung)
    - [3.1 Was verteilt wird](#31-was-verteilt-wird)
    - [3.2 Was die Installer tun](#32-was-die-installer-tun)
@@ -118,11 +121,12 @@ damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
 | `api.name` | Ordnername der Mod |
 | `api.ordner` | Ordner der Mod (`pathlib.Path`) |
 | `api.app_ordner` | Ordner der gestarteten App |
-| `api.loader_version` | z. B. `"2.1"` |
+| `api.loader_version` | z. B. `"2.2"` |
 | `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
 | `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
 | `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (1.4); gibt das bisherige Original zurück |
 | `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
+| `api.taste(f)` | `f(taste, modifikatoren, gehalten)` bei jedem Tastendruck; `True` = verbraucht (1.6, seit Loader 2.2) |
 | `api.app()` | laufende `MDApp` oder `None` |
 | `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
 | `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
@@ -186,9 +190,33 @@ bedeutet, dass es eine zweite Referenz gibt.
 - **Text im Hauptmenü:** `app.footer_version_text` wird nur einmal in `build()` gesetzt; das Label bricht
   nicht um → neue Zeile mit `\n` anhängen (so macht es der Loader).
 
+### 1.6 Tasten mit `api.taste`
+
+```python
+def taste(taste, modifikatoren, gehalten):
+    if taste == "f2" and not gehalten:
+        api.log.info("F2 gedrückt")
+        return True                    # verbraucht: App, Textfelder und andere Mods sehen sie nicht
+    return False
+
+api.taste(taste)                       # in install(api) oder nach dem App-Start
+```
+
+- `taste`: Namen wie in der App: `enter` (auch Ziffernblock), `escape`, `space`, `backspace`, `tab`, `delete`, `up`,
+  `down`, `left`, `right`, `home`, `end`, `pageup`, `pagedown`, `f1`–`f12`, sonst das Zeichen klein geschrieben.
+- `modifikatoren`: Menge aus `shift`, `ctrl`, `alt`, `meta` (Feststell- und Num-Taste zählen nicht).
+- `gehalten`: `True` bei automatischer Wiederholung einer gehaltenen Taste.
+- Der Loader fragt die Mods **vor** Textfeldern und App-Kürzeln, alphabetisch spätere Mods zuerst. Fehler werden
+  protokolliert, die Taste gilt dann als nicht verbraucht.
+- Geschriebene Zeichen liefert Kivy getrennt (`on_textinput`). Sie landen auch dann im Textfeld, wenn die Taste
+  verbraucht ist. Enter, Pfeile, Rücktaste usw. dagegen nicht.
+- Die Tastenverteilung wird nur an das Fenster gebunden, wenn beim Aufbau der App eine Funktion angemeldet ist.
+
 ---
 
-## 2. Bestehende Mod: `teilpunktemod`
+## 2. Bestehende Mods
+
+### 2.1 teilpunktemod
 
 Bei Antworten, deren Punkte im Fragenkatalog als Summe notiert sind (z. B. „0,5 + 0,5“), zeigt die Mod
 unter der Antwort eingerückte Checkboxen je Teilpunkt mit Beschreibung (212 Antworten, 569 Teilpunkte in
@@ -219,6 +247,36 @@ geladen, danach die xlsx aus `daten/` in der App importieren. Zum Entfernen den 
   angepasst werden.
 
 Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod zusammen getestet werden.
+
+### 2.2 keyboardonly
+
+App vollständig mit der Tastatur bedienen (Version 1.0, braucht Loader 2.2). Ein oranger Rahmen markiert das
+aktuelle Element.
+
+| Taste | Wirkung |
+|-------|---------|
+| Pfeil hoch / runter | voriges / nächstes Element (Button, Kästchen, Feld, Bild, Listeneintrag); scrollt mit |
+| Enter | markiertes Element auslösen bzw. Textfeld öffnen. Im Notizfeld beim Lernen: Lösung anzeigen. In der Klausur: Antwort speichern und nächste Frage. In anderen Feldern: übernehmen und weiter |
+| Umschalt+Enter | Absatz im Antwortfeld |
+| Pfeil links / rechts | beim Lernen, in der Klausur und in der Bewertung: vorige / nächste Frage; auf anderen Seiten voriges / nächstes Element; im Textfeld: Cursor |
+| Esc | Textfeld verlassen, sonst Dialog schließen oder zurück |
+| Tab / Umschalt+Tab | nächstes / voriges Element, auch aus einem Textfeld heraus |
+| Bildzoom | Pfeile verschieben das Bild, Plus/Minus zoomen, Q/E drehen, 0 zurücksetzen, Tab wechselt zwischen den Buttons |
+
+Entscheidungen des Nutzers (28.12.2026): Enter im Notizfeld zeigt die Lösung bzw. geht in der Klausur weiter; Pfeile
+im Textfeld bewegen den Cursor; Pfeil rechts bei sichtbarer Lösung speichert wie bisher die Häkchen.
+
+- **Elemente** kommen bei jedem Tastendruck aus dem Widget-Baum (`Navigator.elemente`), es gibt keine Listen je
+  Seite. Bedienbar ist ein sichtbares, aktives Widget, das Kästchen, Schalter oder Textfeld ist oder eine Aktion auf
+  `on_release`/`on_press` hat. Neue Widgets anderer Mods werden so automatisch erreicht. Scrollbarer Text ohne
+  Bedienelemente ist selbst ein Halt.
+- **Vorauswahl** (`vorauswahl`): beim Lernen „Antwort“, nach der Lösung das erste Kästchen, in der Klausur das
+  Antwortfeld. In Dialogen nie eine Aktion wie „Löschen“, wenn es „Abbrechen“ o. Ä. gibt.
+- **Dialoge** schirmen ab: Kürzel der App wirken nicht auf die Seite dahinter (App-Fehler #17).
+- Gehaltenes Enter oder links/rechts löst nur einmal aus.
+- Umhüllt: `MSTLernapp.show_dialog` (ergänzt die Übersicht von Strg+H). Tasten über `api.taste`.
+- `app.keyboardonly` ist der `Navigator` (für Tests und andere Mods).
+- Datei-Auswahldialoge gehören zum System und haben ihre eigene Tastaturbedienung.
 
 ---
 
@@ -387,7 +445,8 @@ Lernapp/MSTModloader/
 ├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
 └── mods/
     ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
-    └── teilpunktemod/    Teilpunkte-Mod (Abschnitt 2)
+    ├── teilpunktemod/    Teilpunkte-Mod (2.1)
+    └── keyboardonly/     Bedienung ohne Maus (2.2)
 ```
 
 | Was | Pfad |
@@ -555,17 +614,19 @@ KIVY_NO_ARGS=1 HOME=$S/home MST_LERNAPP_DIR=$APP/app \
 
 ### 9.2 Automatisierte Tests
 
-**Fertige Testsuite:** `bash tests/alle_tests.sh` (ca. 1 Minute, braucht ein Display). Sie legt ein
-temporäres Test-HOME mit einer Kopie von `~/Documents/MST_Lernapp` an, startet die App mehrmals über
-den Loader und vergleicht mit festen Sollwerten. Am Ende prüft sie, dass die echten Lerndaten
+**Fertige Testsuite:** `bash tests/alle_tests.sh` (ca. 1 Minute). Mit `mutter` (GNOME) läuft sie auf einem
+eigenen, unsichtbaren Bildschirm und stört nicht; sonst oder mit `SICHTBAR=1` öffnen sich Fenster, dann währenddessen
+nicht tippen oder klicken (Issue #15). Sie startet die App mehrmals (bis zu 5-mal gleichzeitig) über den Loader, jeweils mit
+eigenem Test-HOME und einer Kopie von `~/Documents/MST_Lernapp`, und vergleicht mit festen Sollwerten. Am Ende prüft sie, dass die echten Lerndaten
 unverändert sind. Exit 0 = alles bestanden. Mit `LOADER=/pfad/MSTModloader.py` lässt sich eine
 installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HOME).
 
 | Datei | prüft |
 |-------|-------|
-| `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung (ohne App, System-Python reicht) |
-| `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • 1 Mod geladen“ |
+| `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung; `ModAPI.taste`: Namen, Wiederholung, Reihenfolge, Verbrauch, Fehler (ohne App, System-Python reicht) |
+| `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • N Mods geladen“ (N = Ordner in `mods/`) |
 | `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
+| `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (28 Prüfungen: Menü, Filter, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (12: Start bis Bewertung, Strg+H) |
 
 Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
 `tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
@@ -668,15 +729,16 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.1 · teilpunktemod 1.2 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle vier Pakete am 28.12. neu
-gebaut und getestet); die README und Doku in den Loader-Paketen sind älter als die im Repository.
+**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.0 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. **`dist/` ist älter als der Code:** Die Loader-Pakete enthalten
+Loader 2.1, für keyboardonly gibt es noch kein Paket. Neu bauen nur auf Anweisung.
 
 **Fertig und getestet:**
 - Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
   `wrap` gibt App-Fehler weiter (#1)
 - teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
   identische Antworten (#13)
+- keyboardonly und `api.taste` (Loader 2.2), getestet unter Linux; unter Windows noch nicht
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
 - Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
@@ -692,7 +754,8 @@ gebaut und getestet); die README und Doku in den Loader-Paketen sind älter als 
 | 6, 7, 8 | Katalog-Inhalt (14.1, 14.2 Gleichungen als Bild, abgeleitete Beschriftungen) | inhaltlich, nur auf Wunsch |
 | 10 | App: Kategorienfilter UND-verknüpft | upstream, nur als Hinweis dokumentiert |
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
-| 15 | Testsuite: `topic` schlägt sporadisch fehl | Ursache unbekannt; Suite wiederholen, nächster Schritt im Issue |
+| 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
+| 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).

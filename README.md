@@ -151,6 +151,28 @@ Die Mod braucht die mitgelieferte xlsx-Kopie, die die Teilpunkte beinhaltet, sie
 **Installation:** die zip in den Ordner `mods/` des MSTModloaders entpacken, sodass `mods/teilpunktemod/mod.py` entsteht.
 Beim nächsten Start wird die Mod automatisch eingetragen und geladen, dann noch die Daten importieren. Zum Entfernen den Ordner löschen.
 
+## 4. Keyboardonly (keyboardonly)
+
+Die App vollständig ohne Maus bedienen. Ein oranger Rahmen zeigt, welches Element gerade ausgewählt ist.
+
+| Taste | Wirkung |
+|-------|---------|
+| Pfeil hoch / runter | voriges / nächstes Element (Button, Kästchen, Feld, Bild, Listeneintrag); scrollt mit |
+| Enter | markiertes Element auslösen bzw. Textfeld öffnen. Im Notizfeld beim Lernen: Lösung anzeigen. In der Klausur: Antwort speichern und nächste Frage. In anderen Feldern: übernehmen und weiter |
+| Umschalt+Enter | Absatz im Antwortfeld |
+| Pfeil links / rechts | beim Lernen, in der Klausur und in der Bewertung: vorige / nächste Frage; auf anderen Seiten voriges / nächstes Element; im Textfeld: Cursor |
+| Esc | Textfeld verlassen, sonst Dialog schließen oder zurück |
+| Tab / Umschalt+Tab | nächstes / voriges Element, auch aus einem Textfeld heraus |
+| Bildzoom | Pfeile verschieben das Bild, Plus/Minus zoomen, Q/E drehen, 0 zurücksetzen, Tab wechselt zwischen den Buttons |
+
+Ist die Lösung sichtbar, speichert Pfeil rechts deine Häkchen als Bewertung und geht weiter, genau wie „Bestätigen“.
+Die Buchstabenkürzel der App (Übersicht mit Strg+H) und die Maus funktionieren weiter.
+
+**Installation:** den Ordner `keyboardonly` nach `mods/` legen. Braucht MSTModloader 2.2 oder neuer. Ein fertiges Paket gibt es
+noch nicht, die Mod liegt bisher nur in diesem Repository.
+
+---
+
 Bekannte Einschränkungen stehen in den [Issues](https://github.com/DergrosseMann/MSTModloader/issues).
 
 ---
