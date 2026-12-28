@@ -7,8 +7,7 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 | Paket | Kurz |
 |-------|------|
 | [MST-Lernapp-Linux-1.0.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.0.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| MSTModloader 2.1: 
-[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| MSTModloader 2.1: [Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
 | [teilpunktemod-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.1.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
 
 Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
