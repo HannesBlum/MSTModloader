@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) nur teilweise, siehe [11.4](#114-teststand-windows) · Stand 28.12.2026
+Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) nur teilweise, siehe [11.4](#114-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 12](#12-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Agenten: zuerst
 [Abschnitt 1](#1-für-agenten-regeln-und-vorgehen) vollständig lesen, bevor irgendetwas geändert oder gestartet wird.
@@ -38,7 +38,15 @@ Im Hauptmenü der App steht unter der Versionszeile zusätzlich z. B.
 4. **Bestehende Mods nicht umbenennen.** Der Ordnername ist der Schlüssel in `mod_config.json`.
 5. **Keine Dateien löschen oder verschieben, die der Nutzer angelegt oder verschoben hat**, ohne zu fragen.
 6. **Ergebnisse belegen.** Eine Änderung gilt erst als fertig, wenn sie in der echten App (mit Testdaten)
-   nachweislich funktioniert und `--ohne-mods` die unveränderte App liefert.
+   nachweislich funktioniert und `--ohne-mods` die unveränderte App liefert. Vor jedem Commit
+   `bash tests/alle_tests.sh` laufen lassen ([7.2](#72-automatisierte-tests)).
+7. **Änderungen des Nutzers nicht „korrigieren“.** Was der Nutzer selbst ändert (z. B. direkt auf
+   GitHub), wird nicht ungefragt zurückgebaut, auch wenn es nach einem Fehler aussieht – nur melden
+   und fragen. Beispiel: Der Zeilenumbruch in der MSTModloader-Zeile der README-Downloadtabelle ist
+   absichtlich.
+8. **Pakete in `dist/` nur auf ausdrückliche Anweisung neu bauen** ([11.3](#113-pakete-bauen)).
+
+Wo das Projekt gerade steht und was als Nächstes ansteht: [Abschnitt 12](#12-projektstand-und-nächste-schritte).
 
 ### 1.2 Vorgehen bei einer neuen Mod
 
@@ -75,7 +83,9 @@ neue App prüfen ([Abschnitt 6](#6-die-app-verstehen)), alle Tests aus [Abschnit
 ### 1.5 Repository und Issues
 
 Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweig `main`) mit einem **privaten**
-GitHub-Repository als `origin`. Zugriff über die GitHub-CLI `gh` (`gh auth status`).
+GitHub-Repository als `origin` (`DergrosseMann/MSTModloader`). Zugriff über die GitHub-CLI `gh`
+(`gh auth status`). **Vor Arbeitsbeginn `git pull --rebase`**: Der Nutzer bearbeitet Dateien auch
+direkt auf GitHub. Nach jedem Commit `git push`.
 
 **Jeder gefundene Fehler und jede bekannte Einschränkung wird als GitHub-Issue dokumentiert**, auch
 wenn er sofort behoben wird. Vorlage: `.github/ISSUE_TEMPLATE/fehler.md`. Pflichtinhalt:
@@ -137,6 +147,7 @@ Lernapp/MSTModloader/
 │   ├── mst_exe_entpacken.py   entpackt die PyInstaller-exe der Windows-App
 │   └── pakete_bauen.py        baut die zip-Pakete nach dist/
 ├── app-installer-linux/       Installer für die App selbst unter Linux (aus der eigenen APK)
+├── tests/                 alle_tests.sh + Testskripte (7.2), werden nicht verteilt
 ├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
 └── mods/
     ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
@@ -427,7 +438,24 @@ KIVY_NO_ARGS=1 HOME=$S/home MST_LERNAPP_DIR=$APP/app \
 
 ### 7.2 Automatisierte Tests
 
-Ein Testskript startet den Loader per `runpy` und steuert die App mit zeitversetzten `Clock`-Aufrufen.
+**Fertige Testsuite:** `bash tests/alle_tests.sh` (ca. 1 Minute, braucht ein Display). Sie legt ein
+temporäres Test-HOME mit einer Kopie von `~/Documents/MST_Lernapp` an, startet die App mehrmals über
+den Loader und vergleicht mit festen Sollwerten. Am Ende prüft sie, dass die echten Lerndaten
+unverändert sind. Exit 0 = alles bestanden. Mit `LOADER=/pfad/MSTModloader.py` lässt sich eine
+installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HOME).
+
+| Datei | prüft |
+|-------|-------|
+| `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung (ohne App, System-Python reicht) |
+| `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • 1 Mod geladen“ |
+| `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
+
+Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
+`tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
+bekommen einen neuen Test im selben Stil. Gegenprobe, dass die Suite Fehler erkennt: mit der alten
+`mod.py` aus Commit `d7299c0~1` schlägt `voll` fehl.
+
+**Eigene Testskripte** nach diesem Muster: Ein Testskript startet den Loader per `runpy` und steuert die App mit zeitversetzten `Clock`-Aufrufen.
 Ergebnisse als JSON schreiben, Screenshots mit `Window.screenshot`:
 
 ```python
@@ -655,7 +683,7 @@ vorhanden. Harmlose Warnungen im Log: `libmtdev` (Touch-Geräte), `xclip`/`xsel`
 
 Test-Skript für die Container (zum Wiederholen): jeweils Desktop-Grundpakete (curl, Mesa, Xvfb)
 installieren, `MST-Lernapp_installieren.sh` mit einer Android-zip in `~/Downloads`, dann
-`Linux_installieren.sh`, teilpunktemod entpacken und `test_all.py` (Abschnitt 7.2) unter `xvfb-run` starten.
+`Linux_installieren.sh`, teilpunktemod entpacken und `tests/test_app.py` (Abschnitt 7.2) unter `xvfb-run` starten.
 
 ### 11.3 Pakete bauen
 
@@ -666,11 +694,18 @@ python3 installer/pakete_bauen.py app-linux                      # nur den App-I
 python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods (kombinierbar)
 ```
 
-Ausgabe nach `dist/` (wird mit eingecheckt). Ändert sich dabei ein Dateiname (neue Version), die
-Download-Links oben in `README.md` anpassen und alte Pakete aus `dist/` entfernen. Ändern sich Installationspfade, Installer-Namen oder Befehle, auch den Agenten-Prompt in
-Abschnitt 0 der `README.md` anpassen, Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
-erhalten Windows-Zeilenenden, `.sh` das Ausführrecht. Neue Dateien, die mit dem Loader verteilt werden
-sollen, in `GEMEINSAM` bzw. `PLATTFORMEN` eintragen.
+Ausgabe nach `dist/` (wird mit eingecheckt), Dateinamen mit `LOADER_VERSION`, `INSTALLER_VERSION`
+bzw. `VERSION` der Mod. `.bat`/`.ps1` erhalten Windows-Zeilenenden, `.sh` das Ausführrecht. Neue
+Dateien, die mit dem Loader verteilt werden sollen, in `GEMEINSAM` bzw. `PLATTFORMEN` eintragen.
+
+Nach dem Bauen:
+- Ändert sich ein Dateiname (neue Version): Download-Links oben in `README.md` anpassen und das alte
+  Paket aus `dist/` mit `git rm` entfernen.
+- Ändern sich Installationspfade, Installer-Namen oder Befehle: auch den Agenten-Prompt in
+  Abschnitt 0 der `README.md` anpassen.
+- Die README steckt in den Loader-Paketen: nach README-Änderungen die Loader-Pakete **zuletzt** bauen.
+- Inhalt prüfen (`unzip -p <zip> <pfad> | cmp - <datei>`) und unter Linux einmal aus den zips in ein
+  Test-HOME installieren, dann `LOADER=<testhome>/.local/share/MSTModloader/MSTModloader.py bash tests/alle_tests.sh`.
 
 ### 11.4 Teststand Windows
 
@@ -681,6 +716,47 @@ Standardbibliotheks-Module im embeddable Python enthalten sind, die Prüfsumme d
 **Nicht** geprüft: der PowerShell-Installer selbst und der tatsächliche Start der App unter Windows.
 Wer das auf Windows testet: zuerst `python\python.exe MSTModloader.py` in einer Eingabeaufforderung
 starten, damit Fehler sichtbar sind.
+
+---
+
+## 12. Projektstand und nächste Schritte
+
+Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
+
+**Versionen:** Loader 2.1 · teilpunktemod 1.2 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle vier Pakete am 28.12. neu
+gebaut und getestet).
+
+**Fertig und getestet:**
+- Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
+  `wrap` gibt App-Fehler weiter (#1)
+- teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
+  identische Antworten (#13)
+- Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
+  Tumbleweed (x86_64) in Containern (11.2)
+- Windows: Entpacken der exe und PyInstaller-Umgebung nur unter Linux geprüft (11.4)
+- README mit Download-Links und Agenten-Prompt (Abschnitt 0 der README); Testsuite `tests/`
+
+**Offene Issues** (aktueller Stand immer mit `gh issue list`):
+
+| # | Thema | Was zu tun ist |
+|---|-------|----------------|
+| 4 | Windows nicht auf echtem Windows getestet | **Der Nutzer testet selbst** auf seinem Windows-PC. Auf seine Rückmeldung warten, gemeldete Fehler als Issues anlegen und beheben |
+| 5 | fehlschlagendes `install()` lässt Hüllen aktiv | Loader: Hüllen einer Mod sammeln und bei Fehler in `install()` zurücknehmen; Fix-Vorschlag im Issue |
+| 9 | neuer Katalog: geänderte Antworten verlieren Teilpunkte | erst bei neuem Katalog relevant: `quelle/build_teilpunkte.py` erneut ausführen |
+| 14 | App: gleiche Fragetexte überschreiben sich (15.9) | upstream; nur im Katalog oder per Mod lösbar, Vorschläge im Issue; nicht ohne Rückfrage angehen (ändert Fragen-IDs) |
+| 6, 7, 8 | Katalog-Inhalt (14.1, 14.2 Gleichungen als Bild, abgeleitete Beschriftungen) | inhaltlich, nur auf Wunsch |
+| 10 | App: Kategorienfilter UND-verknüpft | upstream, nur als Hinweis dokumentiert |
+| 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
+
+**Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
+- Android wird nicht unterstützt (kein Umbau des APK).
+- Installer brechen ab, wenn keine App gefunden wird; ist der Loader schon installiert, wird
+  **aktualisiert** (kein Abbruch). Bei mehreren Apps wird die erste genommen.
+- `AGENTS.md` wird nie committet (nur lokal). Sie steckt noch in den ersten Commits der Historie;
+  ob die Historie bereinigt werden soll, hat der Nutzer noch nicht entschieden.
+- Das Repository bleibt privat; Download-Links funktionieren daher nur angemeldet.
+- Die xlsx-Kopie bleibt in der teilpunktemod-zip (nur zum Nachlesen, die Mod braucht sie nicht).
 
 ---
 
