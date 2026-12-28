@@ -753,8 +753,8 @@ gebaut und getestet).
 - Android wird nicht unterstützt (kein Umbau des APK).
 - Installer brechen ab, wenn keine App gefunden wird; ist der Loader schon installiert, wird
   **aktualisiert** (kein Abbruch). Bei mehreren Apps wird die erste genommen.
-- `AGENTS.md` wird nie committet (nur lokal). Sie steckt noch in den ersten Commits der Historie;
-  ob die Historie bereinigt werden soll, hat der Nutzer noch nicht entschieden.
+- `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
+  bestehen – **die Historie wird nicht umgeschrieben** (Entscheidung vom 28.12.2026).
 - Das Repository bleibt privat; Download-Links funktionieren daher nur angemeldet.
 - Die xlsx-Kopie bleibt in der teilpunktemod-zip (nur zum Nachlesen, die Mod braucht sie nicht).
 
