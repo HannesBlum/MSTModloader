@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 NAME = "Teilpunkte"
-VERSION = "1.1"
+VERSION = "1.2"
 BESCHREIBUNG = "Teilpunkte einzeln abhaken (Lernen und Klausur-Bewertung)"
 SELECTION_FILE = "teilpunkte_auswahl.json"
 
@@ -208,15 +208,25 @@ def _learn_add_subrows(screen, question):
     if entry is not None and getattr(entry, "selected_answer_indices", None):
         stored = _load_selection(app).get(str(question.id), {})
 
+    # Hauptzeilen ueber ihre Reihenfolge zuordnen: answer_checkbox_widgets hat AnswerItem
+    # (Dataclass, eq=True) als Schluessel, gleiche Antworten fallen dort zusammen (Issue #13).
+    from kivymd.uix.selectioncontrol import MDCheckbox
+    rows = list(reversed(layout.children))
+    nach_reihenfolge = len(rows) == len(items)
+
     for idx, item in enumerate(items):
         parts = CATALOG.lookup(question.thema_nr, idx, item.text, item.points)
-        cb = cbs.get(item)
-        if not parts or cb is None:
+        if not parts:
+            continue
+        if nach_reihenfolge:
+            main_row = rows[idx]
+            cb = next((w for w in main_row.walk(restrict=True) if isinstance(w, MDCheckbox)), None)
+        else:
+            cb = cbs.get(item)
+            main_row = cb.parent.parent if cb is not None and cb.parent is not None else None
+        if cb is None or main_row is None or main_row not in layout.children:
             continue
         main_cont = cb.parent
-        main_row = main_cont.parent if main_cont is not None else None
-        if main_row is None or main_row not in layout.children:
-            continue
         main_label = next((w for w in main_row.children if w is not main_cont), None)
         if main_label is None:
             continue

@@ -392,7 +392,8 @@ Python-Version) scheitert an 3.11-Bytecode – immer das venv-Python nehmen.
 | `question.Question` | Dataclass `kap_nr`, `kap_titel`, `thema_nr`, `thema_titel`, `frage`, `antworten`, `punkte_max`, `punkte_detail`, `id`, `fragenskizze`, `musterskizze` |
 | `progress.Progress.record_attempt(question, is_correct, points_awarded, selected_indices=None)` | speichert einen Versuch; `selected_indices` ist eine Liste von bool |
 | `progress.Progress.get_entry(question)` | `ProgressEntry` (`maximum`, `score` (Liste), `last_marked`, `last_marked_time`, `selected_answer_indices`, `user_notes`) |
-| `LearnScreen._display_answer_items(question)` | baut die Antwortzeilen in `answer_items_layout`; Checkboxen in `answer_checkbox_widgets` |
+| `LearnScreen._display_answer_items(question)` | baut die Antwortzeilen in `answer_items_layout`; Checkboxen in `answer_checkbox_widgets`. **Falle:** Dieses Verzeichnis hat `AnswerItem` (Dataclass, `eq=True`) als Schlüssel, gleiche Antworten (z. B. 14.2 zweimal „Gleichungen“) fallen darin zusammen. Zeilen deshalb über ihre Reihenfolge in `answer_items_layout` zuordnen (Issue #13) |
+| Fragen-ID (`question.QuestionID`) | aus Thema und Fragetext gebildet; gleiche Fragetexte im selben Thema überschreiben sich, die App zeigt 329 von 331 Fragen (Issue #14, upstream) |
 | `LearnScreen._sync_answer_item_row` | Labelbreite = Zeilenbreite − Checkbox − dp(24) |
 | `LearnScreen.record_module_answer_and_next` / `record_topic_answer_and_next` | übernehmen die Antwort in den Fortschritt (Lernen / Themen-Lernen) |
 | `LearnScreen.show_module_question` / `show_module_answer` (bzw. `show_topic_*`) | Frage/Antwort anzeigen |
@@ -505,7 +506,13 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 ## 8. Bestehende Mod: `teilpunktemod`
 
 Bei Antworten, deren Punkte im Fragenkatalog als Summe notiert sind (z. B. „0,5 + 0,5“), zeigt die Mod
-unter der Antwort eingerückte Checkboxen je Teilpunkt mit Beschreibung (212 Antworten, 569 Teilpunkte).
+unter der Antwort eingerückte Checkboxen je Teilpunkt mit Beschreibung (212 Antworten, 569 Teilpunkte in
+den Daten; die App zeigt davon 211 Antworten mit 566 Teilpunkten, weil sie eine Frage in 15.9 gar nicht
+lädt, Issue #14).
+
+Die Mod braucht nur `daten/teilpunkte.json` und den **originalen**, in die App importierten Katalog; die
+xlsx-Kopie ist nur zum Nachlesen. Geprüft (teilpunktemod 1.2): frischer Datenordner mit nur dem
+Original-Katalog, für alle 329 Fragen stehen unter jeder Antwort genau ihre Teilpunkte mit Beschreibung.
 
 - Haken an der Antwort setzt alle Teilpunkte; alle Teilpunkte gesetzt ⇔ Antwort-Haken gesetzt.
 - Umhüllt: `AnswerItem.get_awarded_points`, `reset_selection` (in `answer_item` **und** `learnscreen`),
