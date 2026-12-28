@@ -21,6 +21,11 @@ abbruch() { echo; echo "ABBRUCH: $*" >&2; exit 1; }
 
 echo "=== MSTModloader - Installation fuer Linux ==="
 
+# ---------------------------------------------------------------- benoetigte Werkzeuge
+fehlend=()
+for w in find awk sort od head tr; do command -v "$w" >/dev/null 2>&1 || fehlend+=("$w"); done
+[ ${#fehlend[@]} -eq 0 ] || abbruch "Benoetigte Programme fehlen: ${fehlend[*]}. Bitte ueber die Paketverwaltung installieren (meist in den Paketen findutils, coreutils, gawk, tar, curl)."
+
 
 # ---------------------------------------------------------------- 1. App + Python suchen
 # Gibt das Python aus, das main.pyc im Ordner $1 ausfuehren kann (oder nichts).

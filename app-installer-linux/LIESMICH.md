@@ -40,5 +40,7 @@ Zum Deinstallieren `~/.local/share/mst-lernapp`, `~/.local/bin/mst-lernapp` und
 
 ## Voraussetzungen
 
-Linux auf x86_64 oder aarch64 (getestet: Fedora, x86_64), grafische Oberfläche mit OpenGL, sowie
-`bash`, `tar`, `sha256sum` und `curl` oder `wget`.
+Linux mit glibc auf x86_64. Getestet mit Fedora, Ubuntu 24.04, Debian 12, Arch Linux und
+openSUSE Tumbleweed. aarch64 ist vorgesehen, aber ungetestet; Alpine (musl) und NixOS werden nicht
+unterstützt. Außerdem nötig: eine grafische Oberfläche mit OpenGL sowie `bash`, `find`, `awk`, `tar`,
+`sha256sum` und `curl` oder `wget`. Fehlt etwas davon, nennt der Installer es.

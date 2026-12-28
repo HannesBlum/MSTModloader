@@ -626,9 +626,29 @@ Ziel `~/.local/share/mst-lernapp`, also genau dort, wo der Loader-Installer zuer
 5. Starter `~/.local/bin/mst-lernapp` und `mst-lernapp.desktop` (Symbol `app/icon.png`). Startet ein
    vorhandener `mst-lernapp` schon über den MSTModloader, bleibt er unverändert.
 
-Ein erneuter Aufruf aktualisiert (z. B. neuere APK), Lerndaten werden nicht angefasst. Getestet in einem
-leeren HOME ohne uv: Abbruch ohne APK, Neuinstallation (ca. 20 s), danach Loader-Installer und
-teilpunktemod, App-Tests wie in Abschnitt 7, Aktualisierung. Nicht getestet: aarch64, andere Distributionen.
+Ein erneuter Aufruf aktualisiert (z. B. neuere APK), Lerndaten werden nicht angefasst.
+
+Beide Linux-Installer prüfen zuerst, ob die benötigten Programme vorhanden sind (`find`, `awk`, `sort`,
+`tar`, `sha256sum`, `curl` oder `wget` bzw. `od`, `head`, `tr`), und nennen fehlende ausdrücklich.
+
+**Getestete Distributionen** (x86_64; App-Installer → Loader-Installer → teilpunktemod → App-Test
+„Lernen“ unter Xvfb, jeweils bestanden):
+
+| Distribution | glibc | Testart |
+|--------------|-------|---------|
+| Fedora (Entwicklerrechner) | – | echte Oberfläche, leeres Test-HOME ohne uv |
+| Ubuntu 24.04 LTS | 2.39 | podman-Container + Xvfb |
+| Debian 12 | 2.36 | podman-Container + Xvfb |
+| Arch Linux | 2.44 | podman-Container + Xvfb |
+| openSUSE Tumbleweed | 2.44 | podman-Container + Xvfb |
+
+Voraussetzung ist glibc ≥ 2.17 (Kivy-Wheel `manylinux2014`) sowie OpenGL (Mesa), auf Desktops
+vorhanden. Harmlose Warnungen im Log: `libmtdev` (Touch-Geräte), `xclip`/`xsel` (Zwischenablage).
+**Nicht unterstützt/getestet:** Distributionen mit musl statt glibc (Alpine), NixOS, aarch64.
+
+Test-Skript für die Container (zum Wiederholen): jeweils Desktop-Grundpakete (curl, Mesa, Xvfb)
+installieren, `MST-Lernapp_installieren.sh` mit einer Android-zip in `~/Downloads`, dann
+`Linux_installieren.sh`, teilpunktemod entpacken und `test_all.py` (Abschnitt 7.2) unter `xvfb-run` starten.
 
 ### 11.3 Pakete bauen
 

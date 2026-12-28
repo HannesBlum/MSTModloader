@@ -18,7 +18,7 @@
 # Alles wird im Benutzerordner installiert, ohne Administratorrechte.
 set -euo pipefail
 
-INSTALLER_VERSION="1.0"
+INSTALLER_VERSION="1.1"
 UV_VERSION="0.14.0"
 declare -A UV_SHA256=(
     [x86_64]="5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
@@ -35,6 +35,12 @@ abbruch() { echo; echo "ABBRUCH: $*" >&2; exit 1; }
 schritt() { echo; echo "== $*"; }
 
 echo "=== MST-Lernapp - Installation fuer Linux (Installer $INSTALLER_VERSION) ==="
+
+# ---------------------------------------------------------------- benoetigte Werkzeuge
+fehlend=()
+for w in find awk sort tar sha256sum mktemp uname; do command -v "$w" >/dev/null 2>&1 || fehlend+=("$w"); done
+command -v curl >/dev/null 2>&1 || command -v wget >/dev/null 2>&1 || fehlend+=("curl oder wget")
+[ ${#fehlend[@]} -eq 0 ] || abbruch "Benoetigte Programme fehlen: ${fehlend[*]}. Bitte ueber die Paketverwaltung installieren (meist in den Paketen findutils, coreutils, gawk, tar, curl)."
 
 # ---------------------------------------------------------------- 1. Android-Version suchen
 schritt "Suche die Android-Version der Lernapp ..."
