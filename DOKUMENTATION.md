@@ -126,10 +126,10 @@ Lernapp/MSTModloader/
 ├── loader_config.json    welche App, welches Python, Loader an/aus   (von Hand bearbeiten)
 ├── mod_config.json       welche Mods geladen werden                  (automatisch gepflegt)
 ├── DOKUMENTATION.md      diese Datei
-├── AGENTS.md             Verweis auf diese Datei (für Agenten, wird NICHT verteilt)
+├── AGENTS.md             Verweis auf diese Datei (für Agenten; nur lokal, nicht im Repository, nicht verteilt)
 ├── .github/ISSUE_TEMPLATE/  Vorlage für Issues (1.5)
 ├── .gitignore            schließt persönliche Configs, app/, python/ aus
-├── README.md             Kurzfassung für Menschen (Installation, Bedienung)
+├── README.md             für Menschen: Download-Links, Installation, Bedienung
 ├── Windows_installieren.bat   Installer Windows (ruft installer/install_windows.ps1)
 ├── Linux_installieren.sh      Installer Linux
 ├── installer/
@@ -659,7 +659,8 @@ python3 installer/pakete_bauen.py app-linux                      # nur den App-I
 python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods (kombinierbar)
 ```
 
-Ausgabe nach `dist/` (wird mit eingecheckt), Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
+Ausgabe nach `dist/` (wird mit eingecheckt). Ändert sich dabei ein Dateiname (neue Version), die
+Download-Links oben in `README.md` anpassen und alte Pakete aus `dist/` entfernen, Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
 erhalten Windows-Zeilenenden, `.sh` das Ausführrecht. Neue Dateien, die mit dem Loader verteilt werden
 sollen, in `GEMEINSAM` bzw. `PLATTFORMEN` eintragen.
 
