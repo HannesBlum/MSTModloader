@@ -9,7 +9,7 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.1"
+VERSION = "1.2"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
@@ -263,26 +263,26 @@ class Navigator:
         return x, y, r, o
 
     def rand(self, w):
-        """(Rechteck, Radius, Farbe) des breiteren Rands: moeglichst der eigene Rand des Widgets."""
+        """(Rechteck, Radius, Farbe, Breite) des breiteren Rands: moeglichst der eigene Rand des Widgets."""
         dp, primaer = self.dp, self.app.theme_cls.primaryColor
         x, y, r, o = self.rechteck(w)
         if isinstance(w, self.Haken):               # das gezeichnete Kaestchen im 24er-Icon
             mx, my, h = (x + r) / 2, (y + o) / 2, w.font_size * 0.36 + (dp(4) if w.active else 0)
-            return (mx - h, my - h, mx + h, my + h), dp(5 if w.active else 2), w.color
+            return (mx - h, my - h, mx + h, my + h), dp(5 if w.active else 2), w.color, dp(3)
         radius = getattr(w, "radius", None) or 0
         radius = radius if isinstance(radius, (int, float)) else max(radius)
         linie = getattr(w, "line_color", None)
         voll = getattr(w, "style", None) == "filled" or isinstance(w, self.Schalter) and w.active
         if linie and linie[3] > 0 and not voll:     # hat einen Rand: genau dort, gleiche Farbe
-            return (x, y, r, o), radius, linie
+            return (x, y, r, o), radius, linie, dp(5)       # oft grau, deshalb am breitesten
         if isinstance(w, self.Text):
-            return (x, y, r, o), radius, primaer
+            return (x, y, r, o), radius, primaer, dp(4)
         if voll:                                    # Rand in Fuellfarbe braucht Abstand
-            a = dp(4)
-            return (x - a, y - a, r + a, o + a), radius + a, primaer
+            a = dp(5)
+            return (x - a, y - a, r + a, o + a), radius + a, primaer, dp(4)
         if isinstance(w, self.Icon):                # Symbolknopf: Farbe des Symbols
-            return (x, y, r, o), radius, w.color
-        return (x, y, r, o), radius or dp(8), primaer
+            return (x, y, r, o), radius, w.color, dp(4)
+        return (x, y, r, o), radius or dp(8), primaer, dp(4)
 
     def tick(self, _dt=0):
         try:
@@ -320,7 +320,7 @@ class Navigator:
         if w is None or self._maus:
             self._farbe.a = 0
             return
-        (x, y, r, o), radius, farbe = self.rand(w)
+        (x, y, r, o), radius, farbe, breite = self.rand(w)
         sv = self._vorfahr(w, self.Scroll)
         if sv is not None:
             _x, su, _r, so = self.rechteck(sv)
@@ -328,7 +328,7 @@ class Navigator:
             if o - y < 2:
                 self._farbe.a = 0
                 return
-        a = self.dp(1.5)                        # halbe Strichbreite, am Fensterrand nichts abschneiden
+        a = breite / 2                        # halbe Strichbreite, am Fensterrand nichts abschneiden
         x, y = max(x, a), max(y, a)
         r, o = min(r, self.window.width - a), min(o, self.window.height - a)
         b, h = max(r - x, 1), max(o - y, 1)
@@ -336,6 +336,8 @@ class Navigator:
         if neu != self._letztes:
             self._letztes = neu
             self._linie.rounded_rectangle = neu
+        if self._linie.width != a:              # Kivy zaehlt die halbe Breite
+            self._linie.width = a
         self._farbe.rgba = farbe
 
     def _touch(self, *_a):
