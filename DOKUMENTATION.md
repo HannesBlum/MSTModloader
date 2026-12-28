@@ -667,7 +667,8 @@ python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mod
 ```
 
 Ausgabe nach `dist/` (wird mit eingecheckt). Ändert sich dabei ein Dateiname (neue Version), die
-Download-Links oben in `README.md` anpassen und alte Pakete aus `dist/` entfernen, Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
+Download-Links oben in `README.md` anpassen und alte Pakete aus `dist/` entfernen. Ändern sich Installationspfade, Installer-Namen oder Befehle, auch den Agenten-Prompt in
+Abschnitt 0 der `README.md` anpassen, Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
 erhalten Windows-Zeilenenden, `.sh` das Ausführrecht. Neue Dateien, die mit dem Loader verteilt werden
 sollen, in `GEMEINSAM` bzw. `PLATTFORMEN` eintragen.
 

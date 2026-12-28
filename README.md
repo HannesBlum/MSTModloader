@@ -9,12 +9,53 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 | [MST-Lernapp-Linux-1.0.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.0.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
 | MSTModloader 2.1: 
 [Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.1-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
-| [teilpunktemod-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.1.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
+| [teilpunktemod-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.2.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
 
 Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
 
 ---
+
+## 0. Installation mit einem KI-Agenten
+
+Statt selbst zu installieren, kann ein KI-Agent mit Zugriff auf deinen Rechner das erledigen, z. B. Claude Code
+oder ein anderer Coding-Agent im Terminal. Ein reiner Chat ohne Terminal kann nichts installieren.
+Lade vorher die Pakete oben herunter. Unter Linux brauchst du außerdem deine Android-Version der Lernapp, unter Windows die entpackte `MSTLernapp….exe`.
+Dann kopiere diesen Prompt in deinen Agenten:
+
+```text
+Installiere mir bitte die MST-Lernapp mit dem MSTModloader und der teilpunktemod. Du darfst dafür
+Befehle auf meinem Rechner ausführen. Sag mir vor jedem Schritt kurz, was du vorhast.
+
+Die Pakete habe ich heruntergeladen, meist liegen sie in Downloads:
+- MST-Lernapp-Linux-<Version>.zip (nur für Linux)
+- MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip
+- teilpunktemod-<Version>.zip
+
+So gehst du vor:
+1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich.
+2. Nur Linux: Gibt es den Befehl mst-lernapp noch nicht, entpacke MST-Lernapp-Linux in einen eigenen
+   Ordner und führe dort "bash MST-Lernapp_installieren.sh" aus. Der Installer sucht meine
+   Android-Version der App (MST-Lernapp…Android.zip oder .apk). Findet er sie nicht, frag mich nach
+   dem Pfad und übergib ihn als Argument.
+3. Entpacke den MSTModloader in einen eigenen Ordner und führe den Installer aus:
+   - Linux: bash Linux_installieren.sh
+   - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File installer\install_windows.ps1
+     (nicht die .bat, die wartet am Ende auf einen Tastendruck). Die MSTLernapp-exe muss vorher
+     aus ihrer zip entpackt sein; findet der Installer sie nicht, frag mich, wo sie liegt.
+4. Entpacke teilpunktemod-<Version>.zip in den Ordner mods des installierten Loaders, sodass
+   mods/teilpunktemod/mod.py entsteht:
+   - Linux: ~/.local/share/MSTModloader/mods
+   - Windows: %LOCALAPPDATA%\MSTModloader\mods
+5. Prüfe, dass Loader und teilpunktemod als aktiv gemeldet werden:
+   - Linux: mst-lernapp-mods --mods
+   - Windows: "%LOCALAPPDATA%\MSTModloader\python\python.exe" "%LOCALAPPDATA%\MSTModloader\MSTModloader.py" --mods
+6. Sag mir am Ende, was installiert wurde und wie ich die App mit Mods starte.
+
+Wichtig: Lösche oder ändere nichts in Dokumente/MST_Lernapp (meine Lerndaten) und nichts an der
+originalen App. Verwende keine Administratorrechte. Bricht ein Installer ab, zeig mir die Meldung,
+statt sie zu umgehen.
+```
 
 ## 1. Lernapp unter Linux (MST-Lernapp-Linux)
 
