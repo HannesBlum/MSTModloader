@@ -102,7 +102,17 @@ gh issue close 12 --reason completed                                 # falls nic
 Ein Issue gilt erst als behoben, wenn der Fix getestet ist ([Abschnitt 7](#7-testen)). Im
 Schließ-Kommentar stehen Commit, Version und wie getestet wurde.
 
-**Commits:** Jede Code- oder Doku-Änderung wird committet. **Die Pakete in `dist/` werden nur auf
+**Commits:** Jede Code- oder Doku-Änderung wird committet, mit einer lesbaren Nachricht auf Deutsch:
+
+```
+Bereich: kurz, was geändert wurde (z. B. „Loader: Fehler der App werden weitergegeben (fixes #1)“)
+
+Warum:        Anlass / Problem
+Was geändert: Dateien und Änderungen in Stichpunkten
+Getestet:     wie geprüft wurde
+```
+
+Bereiche: `Loader`, `Teilpunktemod`, `Windows`, `Linux`, `Doku`, `Pakete`. **Die Pakete in `dist/` werden nur auf
 ausdrückliche Anweisung des Nutzers neu gebaut** ([11.3](#113-pakete-bauen)); sie können also älter
 sein als der Code.
 
