@@ -126,6 +126,7 @@ Lernapp/MSTModloader/
 │   ├── install_windows.ps1    eigentlicher Windows-Installer (PowerShell 5.1, nur ASCII-Text)
 │   ├── mst_exe_entpacken.py   entpackt die PyInstaller-exe der Windows-App
 │   └── pakete_bauen.py        baut die zip-Pakete nach dist/
+├── app-installer-linux/       Installer für die App selbst unter Linux (aus der eigenen APK)
 ├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
 └── mods/
     ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
@@ -560,6 +561,7 @@ Installer eingerichtete Systeme haben `mst-lernapp-mods` (Linux) bzw. Verknüpfu
 |-------|--------|
 | `MSTModloader-<version>-Windows.zip` | `MSTModloader.py`, `README.md`, `DOKUMENTATION.md`, `Windows_installieren.bat`, `installer/install_windows.ps1`, `installer/mst_exe_entpacken.py`, `mods/_vorlage`. **Nicht** enthalten: `AGENTS.md`, Konfigurationsdateien, Mods |
 | `MSTModloader-<version>-Linux.zip` | wie Windows, aber mit `Linux_installieren.sh` statt der Windows-Skripte |
+| `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
 
 ### 11.2 Was die Installer tun
@@ -597,14 +599,34 @@ das Hauptskript wird `main.pyc`, die Laufzeit-Hooks landen in `_rthooks/`. Die e
    `mst-lernapp-mods.desktop` (Aktionen wie beim Original). Ein bestehender Starter `mst-lernapp`
    wird nicht angefasst.
 
-Eine offizielle Linux-Version der App gibt es nicht; auf dem Entwicklerrechner wurde sie aus dem APK
-(Python-3.11-Bytecode) mit einer passenden venv eingerichtet.
+Eine offizielle Linux-Version der App gibt es nicht. Dafür gibt es den App-Installer:
+
+**App-Installer Linux** (`app-installer-linux/MST-Lernapp_installieren.sh`, Version in `INSTALLER_VERSION`,
+Ziel `~/.local/share/mst-lernapp`, also genau dort, wo der Loader-Installer zuerst sucht):
+1. Sucht `MST-Lernapp*Android*.zip` oder `mst*lernapp*.apk` (Tiefe 4) im Paketordner und dessen
+   Elternordner, `~/Downloads`, `~/Desktop`, `~/Schreibtisch`, `~/Documents`, `~/Dokumente`, `~`; oder den
+   als Argument übergebenen Pfad. Ohne Fund: Abbruch, noch vor jedem Download.
+2. `uv`: vorhandenes aus dem PATH, sonst eines aus einer früheren Installation (`uv/`), sonst uv 0.14.0
+   von GitHub (x86_64/aarch64, SHA-256 fest im Skript).
+3. Python 3.11 (`UV_PYTHON_INSTALL_DIR=…/python`) und venv `…/venv`; Pakete exakt nach
+   `requirements.txt` (KivyMD als Commit-Archiv, kein git nötig). Systemweites Python wird nicht gebraucht.
+4. Mit dem venv-Python: erste gültige Datei nehmen (APK direkt oder erste `.apk` in der zip),
+   `assets/private.tar` prüfen (`main.pyc`, `app.kv`, Magic von Python 3.11) und nach `app/` entpacken
+   (über `app.neu`, dann Austausch).
+5. Starter `~/.local/bin/mst-lernapp` und `mst-lernapp.desktop` (Symbol `app/icon.png`). Startet ein
+   vorhandener `mst-lernapp` schon über den MSTModloader, bleibt er unverändert.
+
+Ein erneuter Aufruf aktualisiert (z. B. neuere APK), Lerndaten werden nicht angefasst. Getestet in einem
+leeren HOME ohne uv: Abbruch ohne APK, Neuinstallation (ca. 20 s), danach Loader-Installer und
+teilpunktemod, App-Tests wie in Abschnitt 7, Aktualisierung. Nicht getestet: aarch64, andere Distributionen.
 
 ### 11.3 Pakete bauen
 
 ```bash
-cd MSTModloader && python3 installer/pakete_bauen.py            # Loader + teilpunktemod
-python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods
+cd MSTModloader && python3 installer/pakete_bauen.py            # alles
+python3 installer/pakete_bauen.py loader                         # nur die zwei Loader-Pakete
+python3 installer/pakete_bauen.py app-linux                      # nur den App-Installer Linux
+python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods (kombinierbar)
 ```
 
 Ausgabe nach `dist/` (wird mit eingecheckt), Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`

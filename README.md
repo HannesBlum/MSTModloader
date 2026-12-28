@@ -21,6 +21,9 @@ Gibt es mehrere, nimmt er die erste gefundene. Welche das ist, steht danach in `
      *ohne Mods*, *MSTModloader ein-aus* und *Mod-Ordner öffnen*.
 
 **Linux**
+0. Die Lernapp gibt es offiziell nicht für Linux. Ist sie noch nicht eingerichtet, zuerst das Paket
+   `MST-Lernapp-Linux-….zip` verwenden: Es richtet die App aus der eigenen Android-Version
+   (`MST-Lernapp … Android.zip`) nativ ein, Python wird dabei automatisch mitinstalliert (siehe dessen `LIESMICH.md`).
 1. zip entpacken, dann `bash Linux_installieren.sh` ausführen.
    - Gesucht wird ein App-Ordner mit `main.pyc` und `app.kv` sowie ein passendes Python mit kivy/kivymd.
    - Installiert wird nach `~/.local/share/MSTModloader`, mit dem Starter `mst-lernapp-mods` und dem Menüeintrag **MST Lernapp (Mods)**.

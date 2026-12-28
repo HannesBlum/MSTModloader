@@ -1,0 +1,21 @@
+# Python-Pakete fuer die MST-Lernapp 2.3.2 unter Linux (Python 3.11).
+# Genau die Versionen, mit denen die App getestet wurde.
+asyncgui==0.6.3
+asynckivy==0.6.4
+certifi==2026.11.20
+charset-normalizer==3.5.3
+docutils==0.23.2
+et-xmlfile==2.0.0
+filetype==1.2.0
+idna==3.22
+kivy==2.3.2
+kivy-garden==0.1.5
+kivymd @ https://github.com/kivymd/KivyMD/archive/dfc0d6ec7af47949be3d8512def42a6326eda729.zip
+materialshapes==1.2
+materialyoucolor==3.1.2
+openpyxl==3.1.5
+pillow==10.4.0
+plyer==2.1.0
+pygments==2.21.1
+requests==2.34.2
+urllib3==2.8.1

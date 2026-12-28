@@ -2,9 +2,13 @@
 
   MSTModloader-<version>-Windows.zip   Loader + Windows-Installer (ohne Mods, ohne AGENTS.md)
   MSTModloader-<version>-Linux.zip     Loader + Linux-Installer   (ohne Mods, ohne AGENTS.md)
+  MST-Lernapp-Linux-<version>.zip      Installer fuer die App selbst unter Linux (aus der eigenen APK)
   <mod>-<version>.zip                  je Mod ein Paket (Standard: teilpunktemod), zum Entpacken nach mods/
 
-  python3 installer/pakete_bauen.py [mod ...]
+  python3 installer/pakete_bauen.py                 alles bauen
+  python3 installer/pakete_bauen.py loader          nur die beiden Loader-Pakete
+  python3 installer/pakete_bauen.py app-linux       nur den App-Installer fuer Linux
+  python3 installer/pakete_bauen.py teilpunktemod   nur bestimmte Mods (mehrere moeglich, kombinierbar)
 """
 import ast
 import sys
@@ -25,6 +29,7 @@ PLATTFORMEN = {
     "Windows": GEMEINSAM + ["Windows_installieren.bat", "installer/install_windows.ps1"],
     "Linux": GEMEINSAM + ["Linux_installieren.sh"],
 }
+APP_LINUX = ["MST-Lernapp_installieren.sh", "requirements.txt", "LIESMICH.md"]
 CRLF = {".bat", ".ps1"}                 # Windows-Skripte mit Windows-Zeilenenden
 AUSFUEHRBAR = {".sh"}
 IGNORIEREN = {"__pycache__", ".DS_Store"}
@@ -60,6 +65,23 @@ def loader_pakete():
     return ziele
 
 
+def app_linux_paket():
+    ordner = ML / "app-installer-linux"
+    version = _konstante_sh(ordner / "MST-Lernapp_installieren.sh", "INSTALLER_VERSION")
+    ziel = AUSGABE / f"MST-Lernapp-Linux-{version}.zip"
+    with zipfile.ZipFile(ziel, "w") as z:
+        for rel in APP_LINUX:
+            _schreibe(z, ordner / rel, f"MST-Lernapp-Linux/{rel}")
+    return ziel
+
+
+def _konstante_sh(datei, name):
+    for zeile in datei.read_text(encoding="utf-8").splitlines():
+        if zeile.startswith(f"{name}="):
+            return zeile.split("=", 1)[1].strip().strip('"')
+    return "0"
+
+
 def mod_paket(name):
     ordner = ML / "mods" / name
     if not (ordner / "mod.py").is_file():
@@ -75,6 +97,15 @@ def mod_paket(name):
 
 if __name__ == "__main__":
     AUSGABE.mkdir(exist_ok=True)
-    for p in loader_pakete() + [mod_paket(m) for m in (sys.argv[1:] or ["teilpunktemod"])]:
+    ziele = sys.argv[1:] or ["loader", "app-linux", "teilpunktemod"]
+    pakete = []
+    for z in ziele:
+        if z == "loader":
+            pakete += loader_pakete()
+        elif z == "app-linux":
+            pakete.append(app_linux_paket())
+        else:
+            pakete.append(mod_paket(z))
+    for p in pakete:
         with zipfile.ZipFile(p) as z:
             print(f"{p}  ({p.stat().st_size // 1024} KB, {len(z.namelist())} Dateien)")
