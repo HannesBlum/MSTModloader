@@ -143,7 +143,7 @@ Die Lerndaten liegen bei der App in „Dokumente/MST_Lernapp“ und bleiben erha
 Bei Antworten, deren Punkte im Fragenkatalog als Summe angegeben sind (z. B. „0,5 + 0,5“), zeigt die Mod unter der
 Antwort eingerückte Checkboxen für jeden Teilpunkt, mit einer kurzen Beschreibung, wofür es ihn gibt. Das betrifft
 212 Antworten mit zusammen 569 Teilpunkten (211 davon zeigt die App an, siehe Issue #14).
-Die Mod braucht die mitgelieferte xlsx-Kopie, die die Teilpunkte beinhaltet, sie liegt in /daten und muss importiert werden.
+Die Mod braucht die mitgelieferte xlsx-Kopie, die die Teilpunkte beinhaltet, sie liegt in `daten/` und muss importiert werden.
 - Der Haken an der Antwort setzt alle Teilpunkte. Einzelne Teilpunkte zählen nur ihren Anteil.
 - Das gilt beim Lernen, beim Themen-Lernen und in der Klausur-Bewertung.
 - Statistik und die Erkennung schwieriger Fragen bekommen die genaue Punktzahl.
