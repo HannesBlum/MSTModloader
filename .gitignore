@@ -17,3 +17,6 @@ python/
 
 # Nur lokal (Hinweise fuer KI-Agenten), nie committen
 AGENTS.md
+
+# Nur lokal: Übergabe-Prompt für neue Agenten (enthält persönliche Pfade)
+Claude Prompt
