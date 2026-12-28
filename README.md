@@ -149,7 +149,7 @@ Die Mod braucht die mitgelieferte xlsx-Kopie, die die Teilpunkte beinhaltet, sie
 - Statistik und die Erkennung schwieriger Fragen bekommen die genaue Punktzahl.
 
 **Installation:** die zip in den Ordner `mods/` des MSTModloaders entpacken, sodass `mods/teilpunktemod/mod.py` entsteht.
-Beim nächsten Start wird die Mod automatisch eingetragen und geladen. Zum Entfernen den Ordner löschen.
+Beim nächsten Start wird die Mod automatisch eingetragen und geladen, dann noch die Daten importieren. Zum Entfernen den Ordner löschen.
 
 Bekannte Einschränkungen stehen in den [Issues](https://github.com/DergrosseMann/MSTModloader/issues).
 
