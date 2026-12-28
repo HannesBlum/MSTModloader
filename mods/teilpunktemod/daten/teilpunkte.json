@@ -1,0 +1,3978 @@
+{
+ "version": 1,
+ "quelle": "MST_Fragenkatalog mit Anworten - fuer Lern-App - 2026-11-05.xlsx",
+ "eintraege": [
+  {
+   "thema": "1.1",
+   "frage": "b. Wie kommt beim Raster-Elektronenmikroskop ein Bild zustande?",
+   "antwort_index": 0,
+   "antwort": "• Fokussierte Primärelektronen erzeugen an der Probenoberfläche Sekundärelektronen,",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Fokussierte Primärelektronen treffen auf die Probe"
+    },
+    {
+     "punkte": 0.5,
+     "text": "erzeugen Sekundärelektronen"
+    }
+   ]
+  },
+  {
+   "thema": "1.2",
+   "frage": "a. Was ist ein Transistor und wozu ist er gut?",
+   "antwort_index": 0,
+   "antwort": "Ein Transistor ist ein elektronisches Halbleiter-Bauelement das zum Schalten und/oder Verstärken von elektrischem Strom verwendet wird Auch andere beschreibende Arten für einen Transistor sind möglich und erlaubt.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Elektronisches Halbleiter-Bauelement"
+    },
+    {
+     "punkte": 1.0,
+     "text": "zum Schalten und/oder Verstärken von elektrischem Strom"
+    }
+   ]
+  },
+  {
+   "thema": "1.3",
+   "frage": "a. Was besagt das „Mooresche Gesetz“?",
+   "antwort_index": 0,
+   "antwort": "... bezieht sich auf die empirische Beobachtung, dass sich durch den technischen Fortschritt die Komplexität von integrierten Schaltkreisen etwa alle 18 Monate verdoppelt Das Mooresche Gesetz (engl. Moore's Law; Law;„Gesetz“ im Sinne von „Gesetzmäßigkeit“) sagt aus, dass sich die Komplexität integrierter Schaltkreise mit minimalen Komponentenkosten etwa alle zwei Jahre verdoppelt. Unter Komplexität verstand Gordon Moore, der das Gesetz 1965 formulierte, die Anzahl der Schaltkreiskomponenten auf einem Computerchip. Nach der heute vorherrschenden, abgewandelten Auslegung sagt das Mooresche Gesetz aus, dass sich die Anzahl an Transistoren auf einem handelsüblichen Prozessor alle achtzehn Monate verdoppelt. Gelegentlich ist auch von einer Verdoppelung der Integrationsdichte die Rede.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Komplexität integrierter Schaltkreise"
+    },
+    {
+     "punkte": 1.0,
+     "text": "verdoppelt sich etwa alle 18 Monate"
+    }
+   ]
+  },
+  {
+   "thema": "1.3",
+   "frage": "b. Was bedeutet „More than Moore“?",
+   "antwort_index": 0,
+   "antwort": "„Integrierte Mikrosysteme“ anstelle nur mehr „Rechenleistung“",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "„Integrierte Mikrosysteme“"
+    },
+    {
+     "punkte": 1.0,
+     "text": "anstelle nur mehr „Rechenleistung“"
+    }
+   ]
+  },
+  {
+   "thema": "1.5",
+   "frage": "a. DVD (Rastermaß, ungefähre Anzahl an Atomen pro Bit)",
+   "antwort_index": 0,
+   "antwort": "Raster: 0,7 µm, Atome/Bit: 1.000.000.000",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Rastermaß: 0,7 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Atome/Bit: ca. 1.000.000.000"
+    }
+   ]
+  },
+  {
+   "thema": "1.5",
+   "frage": "b. Festplatte (Rastermaß, ungefähre Anzahl an Atomen pro Bit)",
+   "antwort_index": 0,
+   "antwort": "Raster: 0,2 µm, Atome/Bit: 1.000.000",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Rastermaß: 0,2 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Atome/Bit: ca. 1.000.000"
+    }
+   ]
+  },
+  {
+   "thema": "1.5",
+   "frage": "c. DNA (Rastermaß, ungefähre Anzahl an Atomen pro Bit)",
+   "antwort_index": 0,
+   "antwort": "Raster: 0,003 µm, Atome/Bit: 50",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Rastermaß: 0,003 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Atome/Bit: ca. 50"
+    }
+   ]
+  },
+  {
+   "thema": "1.8",
+   "frage": "a. Wie lautet eine der gebräuchlichen Definitionen von „Mikrosystemtechnik“?",
+   "antwort_index": 0,
+   "antwort": "Die Mikrosystemtechnik (MST) erstellt technische (Sub-) Systeme, deren funktionsbestimmende Strukturen Abmessungen im Mikrometerbereich haben. Sie grenzt sich ab von der Nanotechnologie, die sich mit funktionsbestimmenden Strukturen beschäftigt, deren laterale Abmessungen im Nanometerbereich liegen.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Technische (Sub-)Systeme"
+    },
+    {
+     "punkte": 1.0,
+     "text": "funktionsbestimmende Strukturen mit Abmessungen im Mikrometerbereich"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abgrenzung zur Nanotechnologie (Nanometerbereich)"
+    }
+   ]
+  },
+  {
+   "thema": "1.8",
+   "frage": "a. Wie lautet eine der gebräuchlichen Definitionen von „Mikrosystemtechnik“?",
+   "antwort_index": 1,
+   "antwort": "Ebenfalls als Antwort akzeptabel wäre: Mikrosystemtechnik ist eine Kombination aus Aktorik, Sensorik und Informationstechnik … mit funktionsbestimmenden Strukturen im Bereich von Mikrometern",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Aktorik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Sensorik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Informationstechnik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "funktionsbestimmende Strukturen im Mikrometerbereich"
+    }
+   ]
+  },
+  {
+   "thema": "1.9",
+   "frage": "Nennen Sie beispielhaft 4 Mikrosystemtechnik-Produkte sowie deren technologischen Treiber (= neue Anwendungen), die im Zeitraum 1970 bis 2020 die Entwicklung der Mikrosystemtechnik vorangebracht haben.",
+   "antwort_index": 0,
+   "antwort": "• Produkt: Tintendruckkopf --> Treiber: Fotos ausdrucken",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Produkt: Tintendruckkopf"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Treiber: Fotos ausdrucken"
+    }
+   ]
+  },
+  {
+   "thema": "1.9",
+   "frage": "Nennen Sie beispielhaft 4 Mikrosystemtechnik-Produkte sowie deren technologischen Treiber (= neue Anwendungen), die im Zeitraum 1970 bis 2020 die Entwicklung der Mikrosystemtechnik vorangebracht haben.",
+   "antwort_index": 1,
+   "antwort": "• Produkt: Drehratensensor, Beschleunigungssensor… --> Treiber: Automobilindustrie, interaktive Spielkonsolen",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Produkt: Drehraten-/Beschleunigungssensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Treiber: Automobilindustrie, Spielkonsolen"
+    }
+   ]
+  },
+  {
+   "thema": "1.9",
+   "frage": "Nennen Sie beispielhaft 4 Mikrosystemtechnik-Produkte sowie deren technologischen Treiber (= neue Anwendungen), die im Zeitraum 1970 bis 2020 die Entwicklung der Mikrosystemtechnik vorangebracht haben.",
+   "antwort_index": 2,
+   "antwort": "• Produkt: Mikrospiegelchips --> Treiber: Digitalisierung von Kinos und/oder Heimkino",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Produkt: Mikrospiegelchips"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Treiber: Digitalisierung von Kino/Heimkino"
+    }
+   ]
+  },
+  {
+   "thema": "1.9",
+   "frage": "Nennen Sie beispielhaft 4 Mikrosystemtechnik-Produkte sowie deren technologischen Treiber (= neue Anwendungen), die im Zeitraum 1970 bis 2020 die Entwicklung der Mikrosystemtechnik vorangebracht haben.",
+   "antwort_index": 3,
+   "antwort": "• Fingerprint-Sensoren --> Authentifizierung",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Produkt: Fingerprint-Sensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Treiber: Authentifizierung"
+    }
+   ]
+  },
+  {
+   "thema": "1.9",
+   "frage": "Nennen Sie beispielhaft 4 Mikrosystemtechnik-Produkte sowie deren technologischen Treiber (= neue Anwendungen), die im Zeitraum 1970 bis 2020 die Entwicklung der Mikrosystemtechnik vorangebracht haben.",
+   "antwort_index": 4,
+   "antwort": "• MEMS Mikrofone --> Smartphones / Tablets / Notebooks",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Produkt: MEMS-Mikrofon"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Treiber: Smartphones/Tablets/Notebooks"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 0,
+   "antwort": "• Drucksensoren --> Blutdruckmessgeräte",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Drucksensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Blutdruckmessgerät"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 1,
+   "antwort": "• Mikroelektroden --> Retina Implantat",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Mikroelektroden"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Retina-Implantat"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 2,
+   "antwort": "• Lab-on-a-Chip / Kartuschen --> Molekulare Diagnostik, Point-of-Care Diagnostik, etc.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Lab-on-a-Chip / Kartusche"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: molekulare bzw. Point-of-Care-Diagnostik"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 3,
+   "antwort": "• Mikroelektroden --> Cochlea-Implantat",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Mikroelektroden"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Cochlea-Implantat"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 4,
+   "antwort": "• Neurostimulation --> Baroloop Implantat für Blutdruckkontrolle",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Neurostimulation"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Baroloop-Implantat (Blutdruckkontrolle)"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 5,
+   "antwort": "• Brain-Machine Schnittstelle --> Cortec / Epillepsie",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Brain-Machine-Schnittstelle"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Cortec / Epilepsie"
+    }
+   ]
+  },
+  {
+   "thema": "1.10",
+   "frage": "Nennen Sie mindestens 2 Mikrosystemtechnik-Komponenten zusammen mit den dazugehörigen Anwendungsbeispielen in der Medizin.",
+   "antwort_index": 6,
+   "antwort": "• Nanoporen --> Sequenzierung",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Nanoporen"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendung: Sequenzierung"
+    }
+   ]
+  },
+  {
+   "thema": "1.11",
+   "frage": "Nennen Sie 2 Mikrosystemtechnik-Komponenten zusammen mit deren Einsatzgebiet aus dem Bereich „Computer & Informationstechnik“.",
+   "antwort_index": 0,
+   "antwort": "• Schreib-Leseköpfe --> Festplatten; CD oder DVD Player",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Schreib-Leseköpfe"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Festplatten, CD-/DVD-Player"
+    }
+   ]
+  },
+  {
+   "thema": "1.11",
+   "frage": "Nennen Sie 2 Mikrosystemtechnik-Komponenten zusammen mit deren Einsatzgebiet aus dem Bereich „Computer & Informationstechnik“.",
+   "antwort_index": 1,
+   "antwort": "• Tintendruckköpfe --> Drucker",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: Tintendruckköpfe"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Drucker"
+    }
+   ]
+  },
+  {
+   "thema": "1.11",
+   "frage": "Nennen Sie 2 Mikrosystemtechnik-Komponenten zusammen mit deren Einsatzgebiet aus dem Bereich „Computer & Informationstechnik“.",
+   "antwort_index": 2,
+   "antwort": "• DMD-Chip --> Beamer",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Komponente: DMD-Chip"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Beamer"
+    }
+   ]
+  },
+  {
+   "thema": "1.12",
+   "frage": "Nennen Sie mindestens 3 Mikrosystemtechnik-Sensoren zusammen mit deren Einsatzgebiet aus dem Bereich der „Automobilindustrie“.",
+   "antwort_index": 0,
+   "antwort": "• Beschleunigungssensoren --> Airbag",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Sensor: Beschleunigungssensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Airbag"
+    }
+   ]
+  },
+  {
+   "thema": "1.12",
+   "frage": "Nennen Sie mindestens 3 Mikrosystemtechnik-Sensoren zusammen mit deren Einsatzgebiet aus dem Bereich der „Automobilindustrie“.",
+   "antwort_index": 1,
+   "antwort": "• Drehraten-Sensoren --> Navigationssysteme oder ESP (Elektronisches Stabilitätssystem)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Sensor: Drehratensensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Navigation oder ESP"
+    }
+   ]
+  },
+  {
+   "thema": "1.12",
+   "frage": "Nennen Sie mindestens 3 Mikrosystemtechnik-Sensoren zusammen mit deren Einsatzgebiet aus dem Bereich der „Automobilindustrie“.",
+   "antwort_index": 2,
+   "antwort": "• Drucksensoren --> Ansaugdruck beim Motor oder Messung des Reifendrucks",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Sensor: Drucksensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Ansaugdruck Motor oder Reifendruck"
+    }
+   ]
+  },
+  {
+   "thema": "1.12",
+   "frage": "Nennen Sie mindestens 3 Mikrosystemtechnik-Sensoren zusammen mit deren Einsatzgebiet aus dem Bereich der „Automobilindustrie“.",
+   "antwort_index": 3,
+   "antwort": "• Strömungssensoren --> Mischung des Kraftstoffes beim Einspritzen",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Sensor: Strömungssensor"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Einsatzgebiet: Kraftstoffmischung beim Einspritzen"
+    }
+   ]
+  },
+  {
+   "thema": "2.1",
+   "frage": "b. Nennen Sie mindestens 2 weitere Gründe, warum sich Silizium auch in der Mikrosystemtechnik etabliert hat.",
+   "antwort_index": 0,
+   "antwort": "• Technologien zur Bearbeitung sind durch Mikroelektronik bestens etabliert",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bearbeitungstechnologien bestens etabliert"
+    },
+    {
+     "punkte": 0.5,
+     "text": "durch die Mikroelektronik"
+    }
+   ]
+  },
+  {
+   "thema": "2.1",
+   "frage": "b. Nennen Sie mindestens 2 weitere Gründe, warum sich Silizium auch in der Mikrosystemtechnik etabliert hat.",
+   "antwort_index": 1,
+   "antwort": "• Chemische Gründe: Dreidimensionale Mikrostrukturierung durch Ätzverfahren möglich",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Chemischer Grund: 3D-Mikrostrukturierung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "durch Ätzverfahren"
+    }
+   ]
+  },
+  {
+   "thema": "2.1",
+   "frage": "b. Nennen Sie mindestens 2 weitere Gründe, warum sich Silizium auch in der Mikrosystemtechnik etabliert hat.",
+   "antwort_index": 2,
+   "antwort": "• Mechanischer Grund: Absolut elastisches Verhalten (Drucksensoren, ...)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Mechanischer Grund: absolut elastisches Verhalten"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anwendungsbeispiel (z. B. Drucksensoren)"
+    }
+   ]
+  },
+  {
+   "thema": "2.1",
+   "frage": "b. Nennen Sie mindestens 2 weitere Gründe, warum sich Silizium auch in der Mikrosystemtechnik etabliert hat.",
+   "antwort_index": 3,
+   "antwort": "• Silizium bietet die Option der Kombination von Mechanik & Elektronik auf einem Chip („monolithische Integration“)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Kombination von Mechanik & Elektronik auf einem Chip"
+    },
+    {
+     "punkte": 0.5,
+     "text": "„monolithische Integration“"
+    }
+   ]
+  },
+  {
+   "thema": "2.2",
+   "frage": "In welcher Hauptgruppe (Spalte) und in welcher Periode (Zeile) steht Silizium im Periodensystem?",
+   "antwort_index": 0,
+   "antwort": "--> 4. Hauptgruppe; 3. Periode",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "4. Hauptgruppe"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Periode"
+    }
+   ]
+  },
+  {
+   "thema": "2.2",
+   "frage": "Nennen Sie die Elemente, die a. über & unter Silizium bzw.",
+   "antwort_index": 0,
+   "antwort": "über: C (Kohlenstoff) unter: Ge (Germanium)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "über: C (Kohlenstoff)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "unter: Ge (Germanium)"
+    }
+   ]
+  },
+  {
+   "thema": "2.2",
+   "frage": "Nennen Sie die Elemente, die b. links & rechts von Silizium stehen",
+   "antwort_index": 0,
+   "antwort": "links: Al (Aluminium) rechts: P (Phosphor)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "links: Al (Aluminium)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "rechts: P (Phosphor)"
+    }
+   ]
+  },
+  {
+   "thema": "2.4",
+   "frage": "Welches Kristallgitter besitzt Silizium und wie sind die äußeren Elektronen eines Siliziumatoms im Kristallgitter angeordnet?",
+   "antwort_index": 0,
+   "antwort": "• Kristallgitter entspricht der Diamantstruktur, d.h. zwei kubisch flächenzentrierte Gitter jeweils um ein Viertel entlang der Diagonale",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Diamantstruktur"
+    },
+    {
+     "punkte": 0.5,
+     "text": "zwei kubisch flächenzentrierte Gitter"
+    },
+    {
+     "punkte": 0.5,
+     "text": "um ein Viertel entlang der Diagonale"
+    },
+    {
+     "punkte": 0.5,
+     "text": "verschoben"
+    }
+   ]
+  },
+  {
+   "thema": "2.5",
+   "frage": "Nennen Sie drei der wichtigsten Siliziumverbindungen und dazu jeweils zwei typische Anwendungsfelder.",
+   "antwort_index": 0,
+   "antwort": "• SiO2: Ätzstopp, elektrische Isolation, Haftschicht, Stressausgleich, Opferschicht",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Verbindung SiO₂"
+    },
+    {
+     "punkte": 0.5,
+     "text": "1. Anwendung (z. B. Ätzstopp, elektrische Isolation)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "2. Anwendung (z. B. Haftschicht, Opferschicht)"
+    }
+   ]
+  },
+  {
+   "thema": "2.5",
+   "frage": "Nennen Sie drei der wichtigsten Siliziumverbindungen und dazu jeweils zwei typische Anwendungsfelder.",
+   "antwort_index": 1,
+   "antwort": "• Si3N4: Ätzmaskierung, elektrische Isolation; Passivierung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Verbindung Si₃N₄"
+    },
+    {
+     "punkte": 0.5,
+     "text": "1. Anwendung (z. B. Ätzmaskierung)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "2. Anwendung (z. B. elektrische Isolation, Passivierung)"
+    }
+   ]
+  },
+  {
+   "thema": "2.5",
+   "frage": "Nennen Sie drei der wichtigsten Siliziumverbindungen und dazu jeweils zwei typische Anwendungsfelder.",
+   "antwort_index": 2,
+   "antwort": "• SiC: Schleifmittel, Maskierung, elektrische Isolation; Passivierung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Verbindung SiC"
+    },
+    {
+     "punkte": 0.5,
+     "text": "1. Anwendung (z. B. Schleifmittel, Maskierung)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "2. Anwendung (z. B. elektrische Isolation, Passivierung)"
+    }
+   ]
+  },
+  {
+   "thema": "2.7",
+   "frage": "Kristallebene",
+   "antwort_index": 0,
+   "antwort": "(100)-Ebene",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Miller-Index h = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Miller-Index k = 0"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Miller-Index l = 0"
+    }
+   ]
+  },
+  {
+   "thema": "2.7",
+   "frage": "Kristallebene",
+   "antwort_index": 0,
+   "antwort": "(2 0 0) Ebene",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Miller-Index h = 2"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Miller-Index k = 0"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Miller-Index l = 0"
+    }
+   ]
+  },
+  {
+   "thema": "2.7",
+   "frage": "Kristallebene",
+   "antwort_index": 0,
+   "antwort": "(1 1 0) Ebene",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Miller-Index h = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Miller-Index k = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Miller-Index l = 0"
+    }
+   ]
+  },
+  {
+   "thema": "2.7",
+   "frage": "Kristallebene",
+   "antwort_index": 0,
+   "antwort": "(1 1 1) Ebene",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Miller-Index h = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Miller-Index k = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Miller-Index l = 1"
+    }
+   ]
+  },
+  {
+   "thema": "2.7",
+   "frage": "Kristallebene",
+   "antwort_index": 0,
+   "antwort": "(100) Ebene",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Miller-Index h = 1"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Miller-Index k = 0"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Miller-Index l = 0"
+    }
+   ]
+  },
+  {
+   "thema": "2.10",
+   "frage": "a. Welches Gesetz beschreibt im eindimensionalen Fall den Zusammenhang zwischen der Längenänderung eines Materials und der dafür notwendigen mechanischen Spannung? Nennen Sie bitte Name und Formel.",
+   "antwort_index": 0,
+   "antwort": "Hook’sches Gesetz E = Elastizitätsmodul σ = Zug- / Druckspannung = F/A ODER F=D*ΔL F=Kraft D= Federkonstante ΔL= Längenänderung je 1 Punkt für Formel, σ, E und Δl/lo",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Formel (Hooke’sches Gesetz)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "σ = Zug-/Druckspannung (F/A)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "E = Elastizitätsmodul"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Δl/l₀ = relative Längenänderung"
+    }
+   ]
+  },
+  {
+   "thema": "2.17",
+   "frage": "(i) Piezoeffekt: Welche physikalische Größe wird in welche andere physikalische Größe umgewandelt?",
+   "antwort_index": 0,
+   "antwort": "• Piezoeffekt = Umwandlung einer mechanischen Spannung in eine elektrische Spannung",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "mechanische Spannung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Umwandlung in elektrische Spannung"
+    }
+   ]
+  },
+  {
+   "thema": "2.17",
+   "frage": "(ii) Elektrostriktion: Welche physikalische Größe wird in welche andere physikalische Größe umgewandelt?",
+   "antwort_index": 0,
+   "antwort": "• Elektrostriktion = inverser Piezoeffekt = Umwandlung einer elektrischen Spannung in eine mechanische Deformation",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "elektrische Spannung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Umwandlung in mechanische Deformation"
+    }
+   ]
+  },
+  {
+   "thema": "2.17",
+   "frage": "(iii) Piezoresistivität: Welche physikalische Größe wird in welche andere physikalische Größe umgewandelt?",
+   "antwort_index": 0,
+   "antwort": "• Piezoresistivität = Umwandlung einer mechanischen Spannung in eine Änderung des elektrischen Widerstands",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "mechanische Spannung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Umwandlung in Änderung des elektrischen Widerstands"
+    }
+   ]
+  },
+  {
+   "thema": "2.17",
+   "frage": "b. Welche dieser Eigenschaften liegen bei Silizium vor, welche nicht?",
+   "antwort_index": 0,
+   "antwort": "• Silizium ist piezoresistiv, aber nicht piezoelektrisch und auch nicht elektrostriktiv",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Silizium ist piezoresistiv"
+    },
+    {
+     "punkte": 0.5,
+     "text": "aber nicht piezoelektrisch und nicht elektrostriktiv"
+    }
+   ]
+  },
+  {
+   "thema": "2.19",
+   "frage": "a. Vervollständigen Sie die nachfolgende Formel zur Berechnung der Wärmestromdichte jQ und führen Sie dabei die thermischen Leitfähigkeit λ ein (achten Sie dabei auch auf das Vorzeichen): jQ = ...",
+   "antwort_index": 0,
+   "antwort": "jQ = - λ dT/dx mit dem Temperaturgradienten dT/dx • ein Punkt für Minuszeichen • ein Punkt für Temperaturgradient • ein Punkt für λ",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Minuszeichen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Temperaturgradient dT/dx"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wärmeleitfähigkeit λ"
+    }
+   ]
+  },
+  {
+   "thema": "2.21",
+   "frage": "a. Was versteht man unter „Thermoelektrizität“?",
+   "antwort_index": 0,
+   "antwort": "Unter Thermoelektrizität versteht man die Umsetzung und gegenseitige Beeinflussung von Temperatur und Elektrizität",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Temperatur"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Elektrizität (gegenseitige Beeinflussung)"
+    }
+   ]
+  },
+  {
+   "thema": "2.21",
+   "frage": "b. Was ist der Seebeck-Effekt?",
+   "antwort_index": 0,
+   "antwort": "Herrschen zwischen zwei Punkten eines elektrischen Leiters eine unterschiedliche Temperatur (= Ursache) resultiert daraus eine elektrischen Spannung (= Wirkung)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Ursache: unterschiedliche Temperatur im Leiter"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Wirkung: elektrische Spannung"
+    }
+   ]
+  },
+  {
+   "thema": "2.21",
+   "frage": "c. Was ist der Peltier-Effekt?",
+   "antwort_index": 0,
+   "antwort": "Fließt ein elektrischer Strom durch über die Berührungsfläche zweier elektrischer Leiter (= Ursache) so ändert sich die Temperatur an dieser Berührungsfläche (= Effekt).",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Ursache: elektrischer Strom über Kontaktfläche zweier Leiter"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Wirkung: Temperatur an der Kontaktfläche ändert sich"
+    }
+   ]
+  },
+  {
+   "thema": "2.23",
+   "frage": "a. Was versteht man unter Dotierung ganz allgemein?",
+   "antwort_index": 0,
+   "antwort": "a.Dotieren ist die gezielte Verunreinigung eines (kristallinen) Ausgangsmaterials mit geringen Mengen von Fremdatomen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gezielte Verunreinigung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "mit geringen Mengen von Fremdatomen"
+    }
+   ]
+  },
+  {
+   "thema": "2.26",
+   "frage": "Nennen und skizzieren Sie mindestens 3 verschiedene Typen von Waferfehlern.",
+   "antwort_index": 0,
+   "antwort": "je 0,5 P für Begriff und Skizze • Parallelitätsabweichung (siehe unten) • Durchbiegung (siehe unten) • Verwerfung (siehe unten) • Welligkeit (siehe unten) • Fehlerhafte Kristallorientierung (Winkelfehler zum Flat bzw. Winkelfehler zur Kristalloberfläche)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "1. Waferfehler: Begriff"
+    },
+    {
+     "punkte": 0.5,
+     "text": "1. Waferfehler: Skizze/Erläuterung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "2. Waferfehler: Begriff"
+    },
+    {
+     "punkte": 0.5,
+     "text": "2. Waferfehler: Skizze/Erläuterung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "3. Waferfehler: Begriff"
+    },
+    {
+     "punkte": 0.5,
+     "text": "3. Waferfehler: Skizze/Erläuterung"
+    }
+   ]
+  },
+  {
+   "thema": "3.1",
+   "frage": "c. Wie skaliert das Verhältnis aus Oberflächen- und Volumenkräften bei der Miniaturisierung (Formel)? Welche Kräfte werden wichtiger, wenn man von den Makro- in die Mikrodimensionen geht?",
+   "antwort_index": 1,
+   "antwort": "Volumen (und damit Volumenkräfte) nehmen mit der 3-ten Potenz der Dimension ab Oberflächen (und damit Oberflächenkräfte) nehmen nur mit der 2-ten Potenz der Dimension ab",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Volumen(kräfte) skalieren mit der 3. Potenz"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Oberflächen(kräfte) nur mit der 2. Potenz"
+    }
+   ]
+  },
+  {
+   "thema": "3.4",
+   "frage": "Skizzieren Sie (Beschriftung!) bei einem Balken, der links und rechts unterlegt und in der Mitte belastet ist, folgende Bereiche: a. Bereiche, die gestaucht werden b. Bereiche, die gedehnt werden",
+   "antwort_index": 0,
+   "antwort": "- ein Punkt für Stauchung - ein Punkt für Dehnung - ein Punkt für die neutrale Faser",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Stauchung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Dehnung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "neutrale Faser"
+    }
+   ]
+  },
+  {
+   "thema": "3.6",
+   "frage": "a. Skizzieren (Beschriftung!) Sie einen Kammaktuator in der Draufsicht und zeichnen Sie i) die Richtung der Normalkraft sowie ii) die Richtung der Tangentialkraft ein.",
+   "antwort_index": 0,
+   "antwort": "- ein Punkt für Skizze von interdigitalen Elektroden - ein Punkt für Normalkraft - ein Punkt für Transversalkraft Skizze ….",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Skizze interdigitaler Elektroden"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Normalkraft"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Transversalkraft"
+    }
+   ]
+  },
+  {
+   "thema": "3.12",
+   "frage": "b. Was versteht man unter „CMOS-Technologie“?",
+   "antwort_index": 0,
+   "antwort": "Unter CMOS-Technologie versteht man heute … • sowohl den verwendeten Halbleiterprozess, der zur Realisierung von integrierten digitalen wie analogen Schaltungen verwendet wird … • als auch eine Logikfamilie. Die Schaltungslogik der CMOS-Technologie stellt heutzutage die meistgenutzte Logikfamilie dar und wird hauptsächlich für integrierte Schaltkreise (ICs) verwendet",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Halbleiterprozess (integrierte digitale & analoge Schaltungen)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Logikfamilie (meistgenutzt für ICs)"
+    }
+   ]
+  },
+  {
+   "thema": "3.15",
+   "frage": "a. Was versteht man unter Laserschneiden (Laserstrahlschneiden)?",
+   "antwort_index": 0,
+   "antwort": "• Laserschneiden (Laserstrahlschneiden) bezeichnet das Durchtrennen von Festkörpern mittels kontinuierlicher oder gepulster Laserstrahlung durch Materialablation.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Durchtrennen von Festkörpern"
+    },
+    {
+     "punkte": 0.5,
+     "text": "mittels Laserstrahlung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "kontinuierlich"
+    },
+    {
+     "punkte": 0.5,
+     "text": "oder gepulst"
+    },
+    {
+     "punkte": 0.5,
+     "text": "durch Materialablation"
+    }
+   ]
+  },
+  {
+   "thema": "3.15",
+   "frage": "b. Welche Werkstoffe können damit bearbeitet werden?",
+   "antwort_index": 0,
+   "antwort": "Nahezu jede Art von Werkstoff, beispielsweise Metalle, Dielektrika und organische Materialien können nach dem Stand der Technik mit Laserstrahlung geschnitten werden.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Nahezu jede Art von Werkstoff"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Metalle"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Dielektrika"
+    },
+    {
+     "punkte": 0.5,
+     "text": "organische Materialien"
+    }
+   ]
+  },
+  {
+   "thema": "3.15",
+   "frage": "c. Über welche Prozessparameter lässt sich der Prozess steuern?",
+   "antwort_index": 0,
+   "antwort": "• Parameter müssen der Applikation entsprechend angepasst werden: o Wellenlänge o mittlere Leistung o Pulsenergie o Pulsdauer",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wellenlänge"
+    },
+    {
+     "punkte": 1.0,
+     "text": "mittlere Leistung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Pulsenergie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Pulsdauer"
+    }
+   ]
+  },
+  {
+   "thema": "3.15",
+   "frage": "c. Über welche Prozessparameter lässt sich der Prozess steuern?",
+   "antwort_index": 1,
+   "antwort": "• Der mikroskopische Abtragsmechanismus und die thermischen Effekte werden dabei im Wesentlichen von der Pulsdauer und der Bestrahlungsstärke bestimmt.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Pulsdauer"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bestrahlungsstärke"
+    }
+   ]
+  },
+  {
+   "thema": "3.16",
+   "frage": "b. Welche Auflösung (kleinste Strukturen) lassen sich damit erreichen?",
+   "antwort_index": 0,
+   "antwort": "• SEM: > 2 nm • FIB: > 5 nm (entspricht minimaler Abtragschichtdicke)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "SEM: > 2 nm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "FIB: > 5 nm"
+    }
+   ]
+  },
+  {
+   "thema": "3.17",
+   "frage": "a. Was versteht man unter 3D-Druck?",
+   "antwort_index": 0,
+   "antwort": "• 3D-Druck ist eine Bezeichnung für alle Fertigungsverfahren bei dem Material Schicht für Schicht aufgetragen und so dreidimensionale Gegenstände (Werkstücke) erzeugt werden.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Material Schicht für Schicht aufgetragen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "dreidimensionale Gegenstände erzeugt"
+    }
+   ]
+  },
+  {
+   "thema": "4.6",
+   "frage": "Nennen Sie ein Zahlenbeispiel für die erlaubte Partikelkonzentration für eine Reinraumklasse und einen Reinraum-Standard Ihrer Wahl.",
+   "antwort_index": 0,
+   "antwort": "weniger als 100 Partikel pro Kubikmeter der Größe 0,1 µm in der Reinraumklasse DIN EN ISO 14644 Klasse 2",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "100 Partikel pro Kubikmeter"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Größe 0,1 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Reinraumklasse DIN EN ISO 14644 Klasse 2"
+    }
+   ]
+  },
+  {
+   "thema": "4.7",
+   "frage": "b. Skizzieren (Beschriftung!) Sie einen typischen vertikalen Aufbau eines Reinraums (Schnitt in vertikaler Richtung).",
+   "antwort_index": 0,
+   "antwort": "Filterdecke Mischen von Frischluft und Umluft Doppelboden Aufbau in Weißraum und Grauraum Luftrückführung über Grauraum",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Filterdecke"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Mischen von Frischluft und Umluft"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Doppelboden"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Aufbau in Weißraum und Grauraum"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Luftrückführung über Grauraum"
+    }
+   ]
+  },
+  {
+   "thema": "4.8",
+   "frage": "Nennen Sie mindestens 3 Möglichkeiten, wie sich die Auswirkungen der Partikelbelastung auf die prozessierten Wafer in einem Reinraum reduzieren lassen.",
+   "antwort_index": 2,
+   "antwort": "Prozessführung in Flüssigkeiten oder Vakuum",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Prozessführung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "in Flüssigkeiten oder im Vakuum"
+    }
+   ]
+  },
+  {
+   "thema": "4.12",
+   "frage": "Nennen Sie die typischen Parameter sowie deren Spezifikation für die Temperatur und Luftfeuchte in einem MST-Reinraum.",
+   "antwort_index": 0,
+   "antwort": "Temperatur 22 ± 0,5°C im Arbeitsbereich IMTEK",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Parameter: Temperatur"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wert: 22 ± 0,5 °C"
+    }
+   ]
+  },
+  {
+   "thema": "4.12",
+   "frage": "Nennen Sie die typischen Parameter sowie deren Spezifikation für die Temperatur und Luftfeuchte in einem MST-Reinraum.",
+   "antwort_index": 1,
+   "antwort": "Temperatur 22 ± 0,1°C in der Lithographie am IMTEK",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Parameter: Temperatur (Lithographie)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wert: 22 ± 0,1 °C"
+    }
+   ]
+  },
+  {
+   "thema": "4.12",
+   "frage": "Nennen Sie die typischen Parameter sowie deren Spezifikation für die Temperatur und Luftfeuchte in einem MST-Reinraum.",
+   "antwort_index": 2,
+   "antwort": "Relative Luftfeuchtigkeit: 45 ± 5%",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Parameter: relative Luftfeuchtigkeit"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wert: 45 ± 5 %"
+    }
+   ]
+  },
+  {
+   "thema": "5.1",
+   "frage": "In welche Druckbereiche lässt sich Vakuum unterteilen (Nennen Sie bitte Bezeichnung und die Größenordnung für den Druckbereich).",
+   "antwort_index": 0,
+   "antwort": "Grobvakuum: 103 - 100 mbar",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bezeichnung: Grobvakuum"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bereich: 10³ – 10⁰ mbar"
+    }
+   ]
+  },
+  {
+   "thema": "5.1",
+   "frage": "In welche Druckbereiche lässt sich Vakuum unterteilen (Nennen Sie bitte Bezeichnung und die Größenordnung für den Druckbereich).",
+   "antwort_index": 1,
+   "antwort": "Feinvakuum: 100 - 10-3 mbar",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bezeichnung: Feinvakuum"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bereich: 10⁰ – 10⁻³ mbar"
+    }
+   ]
+  },
+  {
+   "thema": "5.1",
+   "frage": "In welche Druckbereiche lässt sich Vakuum unterteilen (Nennen Sie bitte Bezeichnung und die Größenordnung für den Druckbereich).",
+   "antwort_index": 2,
+   "antwort": "Hochvakuum: 10-3 - 10-7 mbar",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bezeichnung: Hochvakuum"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bereich: 10⁻³ – 10⁻⁷ mbar"
+    }
+   ]
+  },
+  {
+   "thema": "5.1",
+   "frage": "In welche Druckbereiche lässt sich Vakuum unterteilen (Nennen Sie bitte Bezeichnung und die Größenordnung für den Druckbereich).",
+   "antwort_index": 3,
+   "antwort": "Ultrahochvakuum: < 10-7 mbar",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bezeichnung: Ultrahochvakuum"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bereich: < 10⁻⁷ mbar"
+    }
+   ]
+  },
+  {
+   "thema": "5.2",
+   "frage": "Erläutern Sie den Zusammenhang zwischen der Geschwindigkeit von Gasmolekülen und der Temperatur nach dem Modell von Krönig.",
+   "antwort_index": 0,
+   "antwort": "Thermische Energie: 3/2 kT",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Thermische Energie"
+    },
+    {
+     "punkte": 0.5,
+     "text": "= 3/2 kT"
+    }
+   ]
+  },
+  {
+   "thema": "5.2",
+   "frage": "Erläutern Sie den Zusammenhang zwischen der Geschwindigkeit von Gasmolekülen und der Temperatur nach dem Modell von Krönig.",
+   "antwort_index": 1,
+   "antwort": "Kinetische Energie: ½ m v² oder 1/2 ma v²",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Kinetische Energie"
+    },
+    {
+     "punkte": 0.5,
+     "text": "= ½ m v²"
+    }
+   ]
+  },
+  {
+   "thema": "5.3",
+   "frage": "a. Erläutern Sie den Begriff der „Mittleren freien Weglänge“ λ.",
+   "antwort_index": 0,
+   "antwort": "• Mittlere freie Weglänge ist der Weg, den ein Teilchen im Mittel zurücklegt, bevor es mit einem anderen Teilchen kollidiert (Formel nicht zwingend)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Weg, den ein Teilchen im Mittel zurücklegt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "bis es mit einem anderen Teilchen kollidiert"
+    }
+   ]
+  },
+  {
+   "thema": "5.3",
+   "frage": "c. Nennen Sie die Größenordnung der mittleren freien Weglänge von Wasserstoff H2 oder Stickstoff N2 bei Normalbedingungen.",
+   "antwort_index": 0,
+   "antwort": "• λ bei H2 @ Normaldruck: 125 nm • λ bei N2 @ Normaldruck: 67 nm sie liegen also in der Größenordnung von 100 nm (Größenordnung reicht aus für die volle Punktzahl)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "λ von H₂: ca. 125 nm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "λ von N₂: ca. 67 nm (Größenordnung 100 nm reicht)"
+    }
+   ]
+  },
+  {
+   "thema": "5.4",
+   "frage": "b. Erläutern Sie die Strömungstypen sowie den dominierenden physikalischen Effekt, welcher bei dem betreffenden Strömungstyp den Durchfluss der Teilchen durch ein Rohr limitiert a. für eine Knudsenzahl Kn < 10-2 bzw. b. für eine Knudsenzahl von Kn > 0,5",
+   "antwort_index": 0,
+   "antwort": "a. Kn < 10-2 : viskose Strömung (laminar oder turbulent) --> viskose Reibung limitiert den Durchfluss",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Kn < 10⁻²: viskose Strömung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "viskose Reibung limitiert den Durchfluss"
+    }
+   ]
+  },
+  {
+   "thema": "5.4",
+   "frage": "b. Erläutern Sie die Strömungstypen sowie den dominierenden physikalischen Effekt, welcher bei dem betreffenden Strömungstyp den Durchfluss der Teilchen durch ein Rohr limitiert a. für eine Knudsenzahl Kn < 10-2 bzw. b. für eine Knudsenzahl von Kn > 0,5",
+   "antwort_index": 1,
+   "antwort": "b. Kn > 0,5: molekulare Strömung --> Adsorption und Desorption dominiert",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Kn > 0,5: molekulare Strömung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Adsorption und Desorption dominieren"
+    }
+   ]
+  },
+  {
+   "thema": "5.5",
+   "frage": "Wenn Atome auf eine Oberfläche treffen so bleiben sie mit einer gewissen Wahrscheinlichkeit haften. a. Erläutern Sie welche Kräfte (1) bei der Physisorption wirken und (2) welche Kräfte bei der Chemisorption.",
+   "antwort_index": 0,
+   "antwort": "• Physisorption --> Van der Waals Kräfte • Chemisorption --> kovalente Bindung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Physisorption → Van-der-Waals-Kräfte"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Chemisorption → kovalente Bindung"
+    }
+   ]
+  },
+  {
+   "thema": "5.5",
+   "frage": "b. Erläutern Sie die Begriffe anhand eines Diagramms aus dem die Energie des adsorbierten Atoms als Funktion des Abstandes zur Oberfläche ersichtlich ist.",
+   "antwort_index": 0,
+   "antwort": "• Skizze: Physisorption, Chemisorption + Einzeichnen des Begriffs Aktivierungsenergie, muss nur vom Verlauf stimmen. z.B. Physisorption geht nach unten, kleiner Hügel über „Nulllinie“ und Chemisorption geht weiter nach unten",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Verlauf Physisorption"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Verlauf Chemisorption"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Aktivierungsenergie eingezeichnet"
+    }
+   ]
+  },
+  {
+   "thema": "5.5",
+   "frage": "c. Welche Bindungsenergien treten bei (a) Physiosorption und (b) bei der Chemisorption auf?",
+   "antwort_index": 0,
+   "antwort": "• Physiosorption --> Bindungsenergie 0,1 – 0,4 eV • Chemisorption --> Bindungsenergie 0,5 – 10 eV",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Physisorption: 0,1 – 0,4 eV"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Chemisorption: 0,5 – 10 eV"
+    }
+   ]
+  },
+  {
+   "thema": "5.7",
+   "frage": "Erläutern Sie das Funktionsprinzip einer Turbo-Molekularpumpe.",
+   "antwort_index": 0,
+   "antwort": "Molekularpumpen übertragen • mit sehr schnell bewegten Flächen • Impulse auf Gasmoleküle und • fördern sie dadurch in einen Raum höheren Drucks",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "mit sehr schnell bewegten Flächen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Impulse auf Gasmoleküle übertragen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "in Raum höheren Drucks gefördert"
+    }
+   ]
+  },
+  {
+   "thema": "5.8",
+   "frage": "Skizzieren (Beschriftung!) und erläutern Sie das Funktionsprinzip einer Öl-Diffusionspumpe.",
+   "antwort_index": 0,
+   "antwort": "Verdampfung von Treibmittel (Öl) • Dämpfe werden durch Düse beschleunigt • Gasmolekühle diffundieren in den Dampfstrom und werden mitgerissen • Kondensation an Gefäßwand und Verdichtung mit höherem Druck • Höherer Druck kann wiederum von einer Vorpumpe abgesaugt werden",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Öl verdampft, Dampf wird durch Düse beschleunigt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gasmoleküle diffundieren in den Dampfstrom, werden mitgerissen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Kondensation an Gefäßwand, Absaugen durch Vorpumpe"
+    }
+   ]
+  },
+  {
+   "thema": "5.9",
+   "frage": "Erläutern Sie das Funktionsprinzip einer Kryopumpe (Skizze mit Beschriftung!)",
+   "antwort_index": 0,
+   "antwort": "• Wand wird auf extrem niedrige Temperaturen gekühlt • Auftreffende Gasmoleküle kondensieren an der Wand und • sind dem Rezipienten damit entzogen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wand auf extrem niedrige Temperatur gekühlt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gasmoleküle kondensieren an der Wand"
+    },
+    {
+     "punkte": 1.0,
+     "text": "dem Rezipienten entzogen"
+    }
+   ]
+  },
+  {
+   "thema": "6.1",
+   "frage": "a. Was versteht man unter dem Begriff „Morphologie“ einer Schicht?",
+   "antwort_index": 0,
+   "antwort": "Morphologie = Gestalt Form Organisationsprinzip",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gestalt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Form"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Organisationsprinzip"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "Skizzieren (Beschriftung!) Sie das Strukturzonenmodell von Thornton. a. Welche physikalischen Größen bilden die beiden Achsen?",
+   "antwort_index": 0,
+   "antwort": "a) Die beiden Achsen sind Temperaturkoeffizient T/Tm und Druck ( Tm = Schmelztemperatur des Materials, welches abgeschieden wird, lassen wir auch gelten)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Achse: Temperatur T/Tm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Achse: Druck"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "b. Welche Schichteigenschaften betrachtet Thornton in seinem Modell?",
+   "antwort_index": 0,
+   "antwort": "b. Die Schichteigenschaften sind die Morphologie, d.h. die Gestalt, die Form, das Organisationsprinzip einer Schicht",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gestalt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Form"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Organisationsprinzip"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "c. Erläutern Sie die einzelnen Strukturzonen (es sind 3 bis 4 Zonen, von denen Sie mindestens 3 erläutern müssen). Welche Schichteigenschaften liegen in den einzelnen Zonen vor?",
+   "antwort_index": 0,
+   "antwort": "Zone 1: • Oberflächendiffusion reicht nicht aus um abgeschattete Bereiche auszugleichen (Temperatur zu niedrig) • An Keimstellen wachsen nadelförmige Kristallite • Kristallite verbreitern sich durch Einfangen weiterer Atome • Schicht ist porös, hat geringe Haftfestigkeit • Hohe innere Spannungen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Geringe Oberflächendiffusion (Temperatur zu niedrig)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "nadelförmige Kristallite an Keimstellen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Schicht porös, geringe Haftung, hohe Spannungen"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "c. Erläutern Sie die einzelnen Strukturzonen (es sind 3 bis 4 Zonen, von denen Sie mindestens 3 erläutern müssen). Welche Schichteigenschaften liegen in den einzelnen Zonen vor?",
+   "antwort_index": 1,
+   "antwort": "Zone T (Übergangszone): • Erhöhte Oberflächendiffusion • Adsorbierte Atome können Wirkung der Abschattung zum Teil ausgleichen • Basis der Kristallite aus Zone 1 wird verbreitert --> faserförmige Schichtstruktur • Schicht ist dichter als bei Zone 1",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Erhöhte Oberflächendiffusion, Abschattung teilweise ausgeglichen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "faserförmige Schichtstruktur"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Schicht dichter als in Zone 1"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "c. Erläutern Sie die einzelnen Strukturzonen (es sind 3 bis 4 Zonen, von denen Sie mindestens 3 erläutern müssen). Welche Schichteigenschaften liegen in den einzelnen Zonen vor?",
+   "antwort_index": 2,
+   "antwort": "Zone 2: • Oberflächendiffusion nimmt stark zu & bestimmt das Wachstum stark mit • Schicht hat säulenartige Struktur • Mit wachsender Substrattemperatur nimmt der Durchmesser der Säulen zu • Schicht ist dichter • Haftfestigkeit wächst",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Oberflächendiffusion bestimmt das Wachstum"
+    },
+    {
+     "punkte": 1.0,
+     "text": "säulenartige Struktur"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Schicht dichter, Haftfestigkeit wächst"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "c. Erläutern Sie die einzelnen Strukturzonen (es sind 3 bis 4 Zonen, von denen Sie mindestens 3 erläutern müssen). Welche Schichteigenschaften liegen in den einzelnen Zonen vor?",
+   "antwort_index": 3,
+   "antwort": "Zone 3: - Wachstum wird durch Volumendiffusion bestimmt ; es folgt daraus ein polykristallines Gefüge hoher Dichte - Geeigneter Temperaturbereich für epitaktisches Wachstum von Halbleitern durch Aufdampfen, Sputtern, CVD, … - „Man muss die Atome nur irgendwie auf die Oberfläche bringen und diese organisieren sich dann schon richtig“",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wachstum durch Volumendiffusion"
+    },
+    {
+     "punkte": 1.0,
+     "text": "polykristallines Gefüge hoher Dichte"
+    },
+    {
+     "punkte": 1.0,
+     "text": "geeignet für epitaktisches Wachstum"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "d. Warum und wie hängen die Übergangstemperaturen der einzelnen Zonen von dem Partialdruck ab?",
+   "antwort_index": 0,
+   "antwort": "Effekt 1 (max. 2 P) • Mit zunehmender Druckerhöhung geben Adatome durch Kollisionen einen Teil ihrer kinetischen Energie aus dem (Sputter-)Prozess an das umgebende Gas ab • Dadurch geht Ihnen kinetische Energie verloren und damit reduziert sich die Energie für Oberflächenmigration • Führt zu „scheinbar niedrigerer“ Oberflächentemperatur bzw. schlechterer Schichtqualität • Konsequenz: Übergangstemperaturen steigen mit wachsendem Druck an",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Adatome verlieren kinetische Energie durch Kollisionen mit Gas"
+    },
+    {
+     "punkte": 1.0,
+     "text": "weniger Energie für Oberflächenmigration"
+    },
+    {
+     "punkte": 1.0,
+     "text": "„scheinbar niedrigere“ Oberflächentemperatur"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Übergangstemperaturen steigen mit dem Druck"
+    }
+   ]
+  },
+  {
+   "thema": "6.2",
+   "frage": "d. Warum und wie hängen die Übergangstemperaturen der einzelnen Zonen von dem Partialdruck ab?",
+   "antwort_index": 1,
+   "antwort": "Gegenläufiger Effekt 2 (max. 2 P) • Mit zunehmender Druckerhöhung stoßen die abzuscheidenden Atome mit dem Inertgas • ... führt zu unterschiedlichen Auftreffwinkeln • ... reduziert damit die Wirkung der Abschattung und zu einer besseren Schichtqualität • Konsequenz: Übergangstemperaturen sinken mit wachsendem Druck an",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Stöße mit Inertgas → unterschiedliche Auftreffwinkel"
+    },
+    {
+     "punkte": 1.0,
+     "text": "weniger Abschattung → bessere Schichtqualität"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Übergangstemperaturen sinken mit dem Druck"
+    }
+   ]
+  },
+  {
+   "thema": "6.5",
+   "frage": "b. Wie funktionieren dagegen „Chemische Haftvermittler“?",
+   "antwort_index": 0,
+   "antwort": "Trägermolekül mit mindestens zwei Liganden",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Trägermolekül"
+    },
+    {
+     "punkte": 1.0,
+     "text": "mit mindestens zwei Liganden"
+    }
+   ]
+  },
+  {
+   "thema": "7.2",
+   "frage": "c. Beschreiben Sie die Teilprozesse bei der „thermischen Oxidation“ auf molekularer Ebene und nennen Sie den limitierenden Grund, der die Herstellung dicker Oxidschichten limitiert.",
+   "antwort_index": 0,
+   "antwort": "Teilprozesse 1.) Diffusion des Prozessgases (O2, /Wasserdampf) bis zur Oxidoberfläche des Wafers 2.) Diffusion des Prozessgases durch das bereits gebildete Oxid 3.) Chemische Reaktion an der inneren Grenzschicht Oxid / Silizium",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Diffusion des Prozessgases zur Oxidoberfläche"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Diffusion durch das bereits gebildete Oxid"
+    },
+    {
+     "punkte": 1.0,
+     "text": "chemische Reaktion an der Grenzschicht Oxid/Si"
+    }
+   ]
+  },
+  {
+   "thema": "7.4",
+   "frage": "a. Nennen Sie die Reaktionsgleichungen und die Prozesstemperaturen bei (i) einer „Feuchtoxidation“,",
+   "antwort_index": 0,
+   "antwort": "(i) Feuchtoxidation Si + 2 H2O --> SiO2 + 2 H2 Prozesstemperatur: ca. 1000 °C (genauer 900 – 1100 °C)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Si + 2 H₂O → SiO₂ + 2 H₂"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Prozesstemperatur ca. 1000 °C"
+    }
+   ]
+  },
+  {
+   "thema": "7.4",
+   "frage": "(ii) einer „Trockenoxidation“,",
+   "antwort_index": 0,
+   "antwort": "(ii) Trockenoxidation Si + O2 --> SiO2 Prozesstemperatur: ca. 1000 °C (genauer 800 – 1200 °C)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Si + O₂ → SiO₂"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Prozesstemperatur ca. 1000 °C"
+    }
+   ]
+  },
+  {
+   "thema": "8.2",
+   "frage": "Welche Auswirkungen haben Goldatome, welche in das Silizium Kristallgitter eingebaut sind?",
+   "antwort_index": 0,
+   "antwort": "Goldatome stellen Rekombinationszentren dar Sie reduzieren die Ladungsträger – Lebensdauer und wirken sich generell sehr negativ auf elektronische Eigenschaften aus",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Rekombinationszentren"
+    },
+    {
+     "punkte": 1.0,
+     "text": "reduzieren die Ladungsträger-Lebensdauer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "negativ für elektronische Eigenschaften"
+    }
+   ]
+  },
+  {
+   "thema": "8.5",
+   "frage": "Erläutern Sie die Vor- und Nachteile der Dotierung durch thermische Diffusion.",
+   "antwort_index": 0,
+   "antwort": "Vorteile: Günstigster Prozess, typische Batchgröße 50 Wafer",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Günstigster Prozess"
+    },
+    {
+     "punkte": 0.5,
+     "text": "große Batches (ca. 50 Wafer)"
+    }
+   ]
+  },
+  {
+   "thema": "8.5",
+   "frage": "Erläutern Sie die Vor- und Nachteile der Dotierung durch thermische Diffusion.",
+   "antwort_index": 1,
+   "antwort": "Nachteile: * Maximal erreichbare Tiefen der Dotierprofile ist auf einige Mikrometer beschränkt * Herstellung homogen dotierter Schichten ist problematisch (Prozess beruht auf Konzentrationsgradienten) * Herstellung niedrig dotierter Schichten ist problematisch (nur geringe Konzentrationsgradienten)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Tiefe auf einige µm beschränkt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "homogen dotierte Schichten problematisch"
+    },
+    {
+     "punkte": 1.0,
+     "text": "niedrig dotierte Schichten problematisch"
+    }
+   ]
+  },
+  {
+   "thema": "8.7",
+   "frage": "Erläutern Sie die Vor- und Nachteile der Ionenimplantation.",
+   "antwort_index": 0,
+   "antwort": "Vorteile: • Exakte Kontrolle der Dotier-Dosis durch Integration über den Ionenstrom möglich • Niedertemperaturprozess ermöglicht Maskierung durch Photoresist • Implantationszeiten im Bereich von Sekunden bis Minuten ermöglichen vernünftigen Durchsatz • Massenseparator stellt Reinheit des Dotierstoffes sicher • Dotierprofile bei Ionenimplantation haben steilere Flanken • Variation Dotierprofil durch Variation der Einschussenergie • Maximum der Dotierkonzentration liegt „vergraben“",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Vorteil (z. B. exakte Dosiskontrolle über Ionenstrom)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Vorteil (z. B. Niedertemperatur → Resist-Maskierung)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Vorteil (z. B. steilere Profile, vergrabenes Maximum)"
+    }
+   ]
+  },
+  {
+   "thema": "8.7",
+   "frage": "Erläutern Sie die Vor- und Nachteile der Ionenimplantation.",
+   "antwort_index": 1,
+   "antwort": "Nachteile: • Nur in oberflächennahen Bereichen anwendbar (< 1 µm) • Annealing kann Strahlenschäden nicht vollständig beheben Es soll mind. ein Nachteil genannnt werden!",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Nur oberflächennah (< 1 µm)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Annealing behebt Strahlenschäden nicht vollständig"
+    }
+   ]
+  },
+  {
+   "thema": "8.8",
+   "frage": "Weshalb benötigt man nach der Dotierung durch Implantation einen Annealing-Schritt?",
+   "antwort_index": 0,
+   "antwort": "• Elektrische Aktivierung der Dotierstoffe (Dotieratome müssen von Zwischengitterplätzen in das reguläre Gitter eingebaut werden)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Elektrische Aktivierung der Dotierstoffe"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Einbau von Zwischengitter- auf reguläre Gitterplätze"
+    }
+   ]
+  },
+  {
+   "thema": "9.4",
+   "frage": "Was sind die Vorteile bzw. Nachteile des Sputtern gegenüber dem Aufdampfen?",
+   "antwort_index": 0,
+   "antwort": "Vorteile (mindestens 1): • Sputtern ist besser kontrollierbar als Aufdampfen • Sputtern ermöglicht eine integrierte Reinigung des Substrats (Sputterätzen) • Sputtern funktioniert mit alle Materialien, unabhängig von der Schmelztemperatur • Keine Fraktionierung bei Legierungen aufgrund geringer Selektivität der hochenergetischen Ionen • Sputtern liefert eine bessere Kantenbedeckung und höhere Dichte aufgrund",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Vorteil (z. B. besser kontrollierbar)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Vorteil (z. B. Reinigung durch Sputterätzen)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Vorteil (z. B. alle Materialien, keine Fraktionierung)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "4. Vorteil (z. B. Kantenbedeckung, höhere Dichte)"
+    }
+   ]
+  },
+  {
+   "thema": "9.4",
+   "frage": "Was sind die Vorteile bzw. Nachteile des Sputtern gegenüber dem Aufdampfen?",
+   "antwort_index": 1,
+   "antwort": "Nachteile (mindestens 1): • Sputtern braucht höhere Prozessdrücke (führt zu Gaseinschlüssen) • Aufwendigere Anlagentechnik • Targets sind sehr teuer (größere Mengen sind nötig) • Geringere Batchgröße",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Höhere Prozessdrücke (Gaseinschlüsse)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "aufwendigere Anlagentechnik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Targets sehr teuer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "geringere Batchgröße"
+    }
+   ]
+  },
+  {
+   "thema": "10.1",
+   "frage": "a. Skizzieren (Beschriftung!) Sie und erläutern Sie die 7 Teilschritte bei einem heterogenen CVD-Abscheideprozess.",
+   "antwort_index": 0,
+   "antwort": "a. Skizze: 2 Punkte (0,5 Punkte für je konvektive Zone und Grenzschicht, 0,5 Punkt für Substrat, 0,5 Punkt für eine Andeutung des Transports der Reaktanten)",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Konvektive Zone"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Grenzschicht"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Substrat"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Transport der Reaktanten angedeutet"
+    }
+   ]
+  },
+  {
+   "thema": "10.1",
+   "frage": "a. Skizzieren (Beschriftung!) Sie und erläutern Sie die 7 Teilschritte bei einem heterogenen CVD-Abscheideprozess.",
+   "antwort_index": 1,
+   "antwort": "Erläuterung (max 7 P): 1. Transport der Reaktanten durch erzwungene Konvektion (Strömungstransport) in die Abscheideregion 2. Transport der Reaktanten durch Diffusion durch die Grenzschicht zur Substratoberfläche 3. Adsorption der Reaktanten an der Substratoberfläche 4. Oberflächenreaktion • Dissoziation der Moleküle • Oberflächendiffusion der Radikale • Einbau in Festkörperverband • Bildung flüchtiger Reaktionsnebenprodukte 5. Desorption der flüchtigen Reaktionsnebenprodukte 6. Transport der Nebenprodukte durch Diffusion durch Grenzschicht 7. Abtransport der Nebenprodukte durch erzwungene Konvektion (mit Inertgas)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "1. Transport durch erzwungene Konvektion"
+    },
+    {
+     "punkte": 1.0,
+     "text": "2. Diffusion durch die Grenzschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "3. Adsorption"
+    },
+    {
+     "punkte": 1.0,
+     "text": "4. Oberflächenreaktion"
+    },
+    {
+     "punkte": 1.0,
+     "text": "5. Desorption der Nebenprodukte"
+    },
+    {
+     "punkte": 1.0,
+     "text": "6. Transport der Nebenprodukte durch Diffusion"
+    },
+    {
+     "punkte": 1.0,
+     "text": "7. Abtransport durch erzwungene Konvektion"
+    }
+   ]
+  },
+  {
+   "thema": "10.3",
+   "frage": "Heterogene CVD Prozesse: Geben Sie die Parameter an, von denen die Rate des Schichtwachstums im reaktionslimitierten Regime abhängt.",
+   "antwort_index": 1,
+   "antwort": "• Aktivierungsenergie • Temperatur",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Aktivierungsenergie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Temperatur"
+    }
+   ]
+  },
+  {
+   "thema": "10.5",
+   "frage": "Erläutern Sie die grundlegenden Unterschiede bezüglich der Anordnung der Wafer im Reaktor bei einem LPCVD Prozess und einem APCVD Prozess.",
+   "antwort_index": 0,
+   "antwort": "LPCVD Prozessführung • niedriger Druck bedeutet hohe Diffusionskonstante und damit hohe Diffusionsrate • dadurch überwiegt die reaktionslimitierte Prozessführung • deshalb können Wafer ohne Einfluss auf Reaktionsrate dicht gestapelt werden",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Niedriger Druck → hohe Diffusionsrate"
+    },
+    {
+     "punkte": 1.0,
+     "text": "reaktionslimitierte Prozessführung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wafer dicht gestapelt"
+    }
+   ]
+  },
+  {
+   "thema": "10.5",
+   "frage": "Erläutern Sie die grundlegenden Unterschiede bezüglich der Anordnung der Wafer im Reaktor bei einem LPCVD Prozess und einem APCVD Prozess.",
+   "antwort_index": 1,
+   "antwort": "APCVD Prozessführung • Hoher Druck bedeutet niedrige Diffusionskonstante und damit niedrige Diffusionsrate • dadurch überwiegt die transportlimitierte Prozessführung • Wafer müssen so im Reaktor ausgelegt werden, dass jeder Wafer dieselbe Menge an Reaktionsgas abbekommt (z.B. „Pancake Reaktor“)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Hoher Druck → niedrige Diffusionsrate"
+    },
+    {
+     "punkte": 1.0,
+     "text": "transportlimitierte Prozessführung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "jeder Wafer gleich viel Gas (z. B. Pancake-Reaktor)"
+    }
+   ]
+  },
+  {
+   "thema": "10.6",
+   "frage": "a. Erläutern Sie das grundlegende Prinzip von Atomic Layer Deposition (ALD).",
+   "antwort_index": 0,
+   "antwort": "Spezielle Ausführung eines CVD Prozesses ist charakterisiert durch • sequenzielle, alternierende Abfolge • von Oberflächenreaktionen, die sich jeweils selbst auf • eine einzelne atomare Lage limitieren.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Sequenzielle, alternierende Abfolge"
+    },
+    {
+     "punkte": 1.0,
+     "text": "von Oberflächenreaktionen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "selbstlimitierend auf eine einzelne atomare Lage"
+    }
+   ]
+  },
+  {
+   "thema": "10.6",
+   "frage": "b. Welche Pre-Curser werden typischerweise bei der Herstellung von Al2O3 mit ALD eingesetzt?",
+   "antwort_index": 0,
+   "antwort": "Precursor 1: TMA = Tri-methyl aluminum (Gas) Precursor 2: Wasserdampf (H2O)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Precursor 1: TMA (Trimethylaluminium)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Precursor 2: Wasserdampf (H₂O)"
+    }
+   ]
+  },
+  {
+   "thema": "11.2",
+   "frage": "c. ... und geben Sie dazu jeweils an, ob die belichteten Bereiche nach dem Entwickeln stehen bleiben oder aufgelöst werden.",
+   "antwort_index": 0,
+   "antwort": "Positivresist: Bestrahlte Stellen werden beim Entwickeln entfernt Negativresist: Bestrahlte Stellen sind gegenüber dem Entwickler resistent und bleiben stehen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Positivresist: bestrahlte Stellen werden beim Entwickeln entfernt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Negativresist: bestrahlte Stellen bleiben stehen"
+    }
+   ]
+  },
+  {
+   "thema": "11.3",
+   "frage": "a. Erläutern Sie den typischen Einsatzbereich eines \"Lift-Off\" Prozesses sowie dessen Prozessfolge",
+   "antwort_index": 1,
+   "antwort": "Prozessfolge • Strukturierung von Foto-Resist • Ganzflächige Abscheidung des Zielmaterials (meist Metall) • Ablösen des Fotoresists --> Zielmaterial auf Fotoresist wird mit entfernt; --> Zielmaterial auf Substrat bleibt stehen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Strukturierung des Fotoresists"
+    },
+    {
+     "punkte": 1.0,
+     "text": "ganzflächige Abscheidung des Zielmaterials"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ablösen des Resists (Material darauf wird mit entfernt)"
+    }
+   ]
+  },
+  {
+   "thema": "11.7",
+   "frage": "a. Welche physikalischen Größen und welcher physikalische Effekt limitiert die Auflösung bei der „Proximity-Belichtung“?",
+   "antwort_index": 0,
+   "antwort": "• Minimale Breite b = Wurzel (Wellenlänge x Abstand)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wellenlänge"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abstand (b = √(λ · Abstand))"
+    }
+   ]
+  },
+  {
+   "thema": "11.8",
+   "frage": "a. Was limitiert die Auflösung bei der abbildenden Projektion? Bitte die Formel oder zumindest die physikalischen Größen angeben.",
+   "antwort_index": 0,
+   "antwort": "je ein Punkt für Lamda, und NA (bzw. n sin(alpha)), sowie richtige Angabe im Zähler und Nenner .",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "λ (Lambda)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "NA bzw. n · sin(α)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "richtig in Zähler und Nenner"
+    }
+   ]
+  },
+  {
+   "thema": "11.8",
+   "frage": "b. Was limitiert die Tiefenschärfe (bitte Formel oder zumindest die physikalischen Parameter angeben)?",
+   "antwort_index": 0,
+   "antwort": "je ein Punkt für Lamda, und (NA)² sowie richtige Angabe im Zähler und Nenner .",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "λ (Lambda)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "(NA)²"
+    },
+    {
+     "punkte": 1.0,
+     "text": "richtig in Zähler und Nenner"
+    }
+   ]
+  },
+  {
+   "thema": "11.10",
+   "frage": "Was versteht man unter einer phasenschiebenden Maske, (was ist der Wirkmechanismus) und was bringt diese?",
+   "antwort_index": 0,
+   "antwort": "Bei zwei eng benachbarten, transparenten Strukturen auf der Maske wird auf einer Struktur ein „phase shifter“ aufgebracht „Phase Shifter“ führt hinter der Maske zu einer „Destruktiven Interferenz“. Derartige Maske bringt eine verbesserte Auflösung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "„Phase Shifter“ auf einer von zwei benachbarten Strukturen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "„destruktive Interferenz“ hinter der Maske"
+    },
+    {
+     "punkte": 1.0,
+     "text": "verbesserte Auflösung"
+    }
+   ]
+  },
+  {
+   "thema": "11.11",
+   "frage": "b. Beschreiben Sie die Teilprozesse bei der Strukturierung des Resists nach dem „Tri-Level-Prozess“.",
+   "antwort_index": 0,
+   "antwort": "• Eine sehr dünne Schicht wird optisch strukturiert • Darunterliegende Schichten werden mit Ätzverfahren bearbeitet.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Sehr dünne Schicht wird optisch strukturiert"
+    },
+    {
+     "punkte": 1.0,
+     "text": "darunterliegende Schichten per Ätzverfahren"
+    }
+   ]
+  },
+  {
+   "thema": "11.13",
+   "frage": "Wie erzeugt man kleinere Strukturen durch „Mehrfachstrukturierung“ (erwartet wird entweder eine verbale Beschreibung der nacheinandergeschalteten Teilschritte oder eine aussagekräftige Skizze mit Beschriftung)?",
+   "antwort_index": 0,
+   "antwort": "• Konforme Abscheidung (b) an allen Oberfllächen einer vorhandenen Linie (a) • Bei anschließendem, anisotropen Ätzen verbleibt aufgrund der in senkrechter Richtung größerer Schichtdicke an den Seitenwänden der Linien Restmaterial (c) • Nach selektivem Entfernen der ursprünglich vorhandenen Strukturen verbleibt eine nun doppelte Anzahl an Linien • Oder Alternativ: Aus einer Linie (definiert durch Lithografie) entstehen zwei schmälere Linien durch konforme Abscheidung und anisotropes Ätzen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Konforme Abscheidung an vorhandener Linie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "anisotropes Ätzen (Material bleibt an Seitenwänden)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "selektives Entfernen der ursprünglichen Linie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "doppelte Anzahl an Linien"
+    }
+   ]
+  },
+  {
+   "thema": "11.14",
+   "frage": "Was ist der Trick hinter Computational Lithography?",
+   "antwort_index": 0,
+   "antwort": "Computational Lithography korrigiert die Maske, so dass aufgrund der Phänomene (Optische Beugung, Charakteristik des Resist) die gewünschten Strukturen auf dem Wafer rauskommen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Korrigiert die Maske"
+    },
+    {
+     "punkte": 1.0,
+     "text": "aufgrund der Phänomene (optische Beugung, Resist-Charakteristik)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "damit die gewünschten Strukturen entstehen"
+    }
+   ]
+  },
+  {
+   "thema": "11.15",
+   "frage": "a. Welche Wellenlänge verwendet man bei der Extreme Ultraviolett Lithografie (EUV) und welche Energie haben die Photonen bei dieser Lithografie?",
+   "antwort_index": 0,
+   "antwort": "• 13,5 nm • ca. 92 eV",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wellenlänge: 13,5 nm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Energie: ca. 92 eV"
+    }
+   ]
+  },
+  {
+   "thema": "11.15",
+   "frage": "b. Beschreiben Sie den Mechanismus der Erzeugung der Extrem-UV Strahlung.",
+   "antwort_index": 0,
+   "antwort": "Injektion Zinn-Tröpfchen: 50.000 / s (30 µm Tropfendurchmesser) CO2 Laser (Fa. Trumpf; ca. 10 µm) heizt Tröpfchen auf ca. 500.000 °C Plasma emittiert 13,5 nm Strahlung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Injektion von Zinn-Tröpfchen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "CO₂-Laser"
+    },
+    {
+     "punkte": 1.0,
+     "text": "heizt Tröpfchen auf (ca. 500.000 °C)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Plasma emittiert 13,5 nm Strahlung"
+    }
+   ]
+  },
+  {
+   "thema": "11.15",
+   "frage": "b. Beschreiben Sie den Mechanismus der Erzeugung der Extrem-UV Strahlung.",
+   "antwort_index": 1,
+   "antwort": "Bragg-Reflektor bündelt die EUV Strahlung auf Übergabepunkt",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Bragg-Reflektor bündelt"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Strahlung auf Übergabepunkt"
+    }
+   ]
+  },
+  {
+   "thema": "11.15",
+   "frage": "c. Welche optischen Komponenten werden für die Abbildung eingesetzt?",
+   "antwort_index": 0,
+   "antwort": "• Scanner • Spiegel • Masken",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Scanner"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Spiegel"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Masken"
+    }
+   ]
+  },
+  {
+   "thema": "11.16",
+   "frage": "b. Wie erzeugt man die Strahlung in der Röntgenlithografie? Nennen Sie den Namen für das Gerät und das Prinzip wie die Strahlung generiert wird.",
+   "antwort_index": 1,
+   "antwort": "Das Prinzip ist: • Werden Landungen beschleunigt, so strahlen sie elektromagnetische Wellen ab • Werden relativistische Elektronen (d.h. Elektronen mit nahezu Lichtgeschwindigkeit) in einem Magnetfeld abgelenkt so entsteht Synchrotronstrahlung aufgrund der Radialbeschleunigung",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Beschleunigte Ladungen"
+    },
+    {
+     "punkte": 0.5,
+     "text": "strahlen elektromagnetische Wellen ab"
+    },
+    {
+     "punkte": 0.5,
+     "text": "relativistische Elektronen im Magnetfeld abgelenkt"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Synchrotronstrahlung durch Radialbeschleunigung"
+    }
+   ]
+  },
+  {
+   "thema": "11.17",
+   "frage": "a. Warum ist die Herstellung von Masken für die Röntgenlithografie schwierig?",
+   "antwort_index": 0,
+   "antwort": "• Maske benötigt absorbierende und transparente Bereiche",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Absorbierende Bereiche"
+    },
+    {
+     "punkte": 0.5,
+     "text": "transparente Bereiche"
+    }
+   ]
+  },
+  {
+   "thema": "11.17",
+   "frage": "a. Warum ist die Herstellung von Masken für die Röntgenlithografie schwierig?",
+   "antwort_index": 1,
+   "antwort": "• Absorption harter Synchrotonstrahlung erfordert dicken Absorber mit hohem Atomgewicht (z.B. Gold mit mindestens 10 µm Dicke) ...",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Dicker Absorber mit hohem Atomgewicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "z. B. Gold mit mind. 10 µm Dicke"
+    }
+   ]
+  },
+  {
+   "thema": "11.17",
+   "frage": "a. Warum ist die Herstellung von Masken für die Röntgenlithografie schwierig?",
+   "antwort_index": 2,
+   "antwort": "• ... auf einer dünnen transparenten Folie (transparente Bereiche sind dünne Folien mit geringem Atomgewicht (z.B. 2 – 4 µm Titanfolie))",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Dünne transparente Folie mit geringem Atomgewicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "z. B. 2 – 4 µm Titanfolie"
+    }
+   ]
+  },
+  {
+   "thema": "11.18",
+   "frage": "a. Was versteht man unter der LIGA Technik (Erläuterung des Akronyms reicht aus)?",
+   "antwort_index": 0,
+   "antwort": "L ithographie, G alvanik und A bformung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Lithographie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Galvanik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abformung"
+    }
+   ]
+  },
+  {
+   "thema": "11.18",
+   "frage": "b. Nennen Sie zwei typische Bauelemente, die in LIGA Technik hergestellt werden.",
+   "antwort_index": 0,
+   "antwort": "Spektrometer, Mosaiklinsen, Prismenlinsen, ...",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Spektrometer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Mosaiklinsen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Prismenlinsen"
+    }
+   ]
+  },
+  {
+   "thema": "11.19",
+   "frage": "a. Warum setzt man bei der Fertigung von Halbleiterchips nicht einfach standardmäßig Elektronen- oder Ionenstrahllithografie als Belichtungsverfahren ein?",
+   "antwort_index": 0,
+   "antwort": "serielles Verfahren, d.h. Seeeehr laaaangsaaaam! Und damit sehr teuer!",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Serielles Verfahren → sehr langsam"
+    },
+    {
+     "punkte": 1.0,
+     "text": "und damit sehr teuer"
+    }
+   ]
+  },
+  {
+   "thema": "11.20",
+   "frage": "a. Was versteht man unter Nanoimprint Lithografie (NIL), die auch als Nanoprägelithografie bekannt ist?",
+   "antwort_index": 0,
+   "antwort": "a) Kostengünstige Herstellung von Nanostrukturen mittels eines nanostrukturierten Stempels mit nachfolgenden Subtypen • Hot-embossig NIL • UV-curing NIL • Soft nanoimprint lithography",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Nanostrukturen mittels nanostrukturiertem Stempel"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Hot-Embossing NIL"
+    },
+    {
+     "punkte": 1.0,
+     "text": "UV-Curing NIL"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Soft Nanoimprint Lithography"
+    }
+   ]
+  },
+  {
+   "thema": "11.20",
+   "frage": "b. Skizzieren (Beschriftung!) oder beschreiben Sie an einem Beispiel die Teilprozesse.",
+   "antwort_index": 1,
+   "antwort": "Prozessvariante: Hot-embossig NIL • Polymer (Positiv) auf Wafer • Erhitzen über Glasübergangstemperatur (Material wird viskos) • Eindrücken des Stempel --> verdrängt Polymer • Polymer erstarrt und • Stempel wird entformt • Restschicht wird durch Ätzverfahren entfernt",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Polymer auf Wafer"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Erhitzen über Glasübergangstemperatur"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Eindrücken des Stempels"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Polymer erstarrt"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Stempel wird entformt"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Restschicht durch Ätzverfahren entfernt"
+    }
+   ]
+  },
+  {
+   "thema": "11.22",
+   "frage": "Beschreiben sie kurz das Funktionsprinzip bei der Stereo-Lithografie.",
+   "antwort_index": 0,
+   "antwort": "• Wanne ist mit flüssigem Photopolymer gefüllt • 3D-Objekt wird in 2D-Layer zerlegt und layer-by-layer mit Laser auf Oberfläche des flüssigen Materials projiziert • Nach Erstarren des Polymers des jeweiligen Layers zieht ein mechanischer Arm das Modell um die Höhe eines Layers nach unten • Benötigt Stützmaterial, welches ggf. nach dem Druck mechanisch entfernt werden muss • Bei der Stereolithografie schreibt man immer an der Grenzfläche Polymer / Luft",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wanne mit flüssigem Photopolymer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Objekt in 2D-Layer zerlegt, per Laser projiziert"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Arm senkt Modell um eine Layerhöhe ab"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Stützmaterial nötig"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Schreiben an Grenzfläche Polymer/Luft"
+    }
+   ]
+  },
+  {
+   "thema": "12.1",
+   "frage": "c. Wie ist Selektivität definiert?",
+   "antwort_index": 0,
+   "antwort": "• Selektivität = R1 / R2 R1 = zu ätzendes Material R2 = maskierendes Material (Material an dem Ätzung stoppen soll) 1 (Formel oder Beschreibung der Zusammenhänge ok) je 0,5 für Material 1/2 Ätzrate",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Formel S = R₁ / R₂ (oder Beschreibung)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "R₁: Ätzrate des zu ätzenden Materials"
+    },
+    {
+     "punkte": 0.5,
+     "text": "R₂: Ätzrate des maskierenden Materials"
+    }
+   ]
+  },
+  {
+   "thema": "12.3",
+   "frage": "Zählen Sie die drei Teilprozesse für das nasschemische Ätzen von Silizium durch HF auf und geben Sie die chemische Reaktionsgleichung an.",
+   "antwort_index": 0,
+   "antwort": "• Diffusion des Reagenz an die Siliziumoberfläche • Chemische Reaktion an der Oberfläche mit Überführung des zu ätzenden Stoffes in eine lösliche Verbindung • Diffusion der Reaktionsprodukte in die Umgebung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Diffusion des Reagenz an die Oberfläche"
+    },
+    {
+     "punkte": 1.0,
+     "text": "chemische Reaktion → lösliche Verbindung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Diffusion der Reaktionsprodukte in die Umgebung"
+    }
+   ]
+  },
+  {
+   "thema": "12.5",
+   "frage": "a. Skizzieren Sie eine typische Anlagenkonfiguration beim Plasmaätzen (bitte mit Beschriftung!) und erläutern Sie in Stichpunkten den Ätzprozess.",
+   "antwort_index": 1,
+   "antwort": "Ätzprozess • Im Plasma entstehen durch Elektronenstoß reaktive Radikale (Plasma ermöglicht die Erzeugung der reaktiven Spezies (aggressive Flur-Chemie) genau dort, wo sie gebraucht wird (also in der Nachbarschaft des zu ätzenden Wafers) (1P) • Transport der Teilchen durch Diffusion zu den Substraten (schwache Ionenunterstützung) • Ätzung der Substratoberfläche aufgrund starkem chemischen Angriff durch reaktive Radikale schwacher physikalischer Angriff durch Ionen • Chemische Vorgänge o Flurradikale greifen Siliziumoberfläche an (Aufbrechen der Si-Si Bindungen) • Ätzprodukt: SiF4 (ähnlich wie beim Nassätzen von SiO2) Bei der Beschreibung des Ätzprozesses sind die unterstrichenen Stichworte wichtig! Allerdings reicht es aus, wenn es inhaltlich verständlich ist! Formel muss nicht sein.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Plasma erzeugt reaktive Radikale"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Transport durch Diffusion zu den Substraten"
+    },
+    {
+     "punkte": 0.5,
+     "text": "starker chemischer Angriff"
+    },
+    {
+     "punkte": 0.5,
+     "text": "schwacher physikalischer Angriff durch Ionen"
+    }
+   ]
+  },
+  {
+   "thema": "12.6",
+   "frage": "a. Skizzieren Sie eine typische Anlagenkonfiguration für das Sputterätzen (bitte mit Beschriftung!) und erläutern Sie in Stichpunkten den Ätzprozess.",
+   "antwort_index": 0,
+   "antwort": "Wichtige Anlagenmerkmale sind (max. 4 P): • Große Elektrode • Kleine Elektrode mit Wafer • Plasma mit geladenen Ionen (Ar+) • Beschleunigung der Ionen in Richtung Wafer",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Große Elektrode"
+    },
+    {
+     "punkte": 1.0,
+     "text": "kleine Elektrode mit Wafer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Plasma mit geladenen Ionen (Ar⁺)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Beschleunigung der Ionen Richtung Wafer"
+    }
+   ]
+  },
+  {
+   "thema": "12.6",
+   "frage": "a. Skizzieren Sie eine typische Anlagenkonfiguration für das Sputterätzen (bitte mit Beschriftung!) und erläutern Sie in Stichpunkten den Ätzprozess.",
+   "antwort_index": 1,
+   "antwort": "Prozess (max. 2 P) • Erzeugung von Ionen als reaktive Teilchen im Plasma • Aktive Beschleunigung zum Substrat (elektrische Feldlinien verlaufen senkrecht zum Substrat) • Bei niedrigen Drücken ist die mittlere freie Weglänge sehr groß, d.h. die Ionen sammeln hohe kinetische Energie • Ätzung der Substratoberfläche ausschließlich physikalisch („ionen bombardement“)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Erzeugung von Ionen im Plasma"
+    },
+    {
+     "punkte": 1.0,
+     "text": "aktive Beschleunigung zum Substrat"
+    },
+    {
+     "punkte": 1.0,
+     "text": "große freie Weglänge → hohe kinetische Energie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ätzung rein physikalisch (Ionenbombardement)"
+    }
+   ]
+  },
+  {
+   "thema": "12.7",
+   "frage": "Zählen Sie vier typische Probleme beim Sputterätzen von tiefen Strukturen auf (es geht dabei jeweils um Abweichungen vom idealen vertikalen Profil). Erläutern Sie anhand einer Skizze (Beschriftung!) oder verbal jeweils die Ursache für das betreffende Problem.",
+   "antwort_index": 1,
+   "antwort": "• Redeposition = durch Niederschlag des geätzten Materials entstehen Ablagerungen an Seitenwänden",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Begriff: Redeposition"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Erklärung: Ablagerungen an den Seitenwänden"
+    }
+   ]
+  },
+  {
+   "thema": "12.7",
+   "frage": "Zählen Sie vier typische Probleme beim Sputterätzen von tiefen Strukturen auf (es geht dabei jeweils um Abweichungen vom idealen vertikalen Profil). Erläutern Sie anhand einer Skizze (Beschriftung!) oder verbal jeweils die Ursache für das betreffende Problem.",
+   "antwort_index": 2,
+   "antwort": "• Erosionsgräben (Trenching) = durch Reflexion der Ionen an den Seitenwänden entsteht eine erhöhte Ionenstromdichte in der Gegend, in der sich Wand und Boden berühren",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Begriff: Erosionsgräben (Trenching)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Erklärung: erhöhte Ionenstromdichte am Übergang Wand/Boden"
+    }
+   ]
+  },
+  {
+   "thema": "12.7",
+   "frage": "Zählen Sie vier typische Probleme beim Sputterätzen von tiefen Strukturen auf (es geht dabei jeweils um Abweichungen vom idealen vertikalen Profil). Erläutern Sie anhand einer Skizze (Beschriftung!) oder verbal jeweils die Ursache für das betreffende Problem.",
+   "antwort_index": 3,
+   "antwort": "• Absputtern der Maske = Maskierschicht wird ebenfalls geätzt",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Begriff: Absputtern der Maske"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Erklärung: Maskierschicht wird mitgeätzt"
+    }
+   ]
+  },
+  {
+   "thema": "12.7",
+   "frage": "Zählen Sie vier typische Probleme beim Sputterätzen von tiefen Strukturen auf (es geht dabei jeweils um Abweichungen vom idealen vertikalen Profil). Erläutern Sie anhand einer Skizze (Beschriftung!) oder verbal jeweils die Ursache für das betreffende Problem.",
+   "antwort_index": 4,
+   "antwort": "• Facettenbildung = aufgrund einer inhomogenen Winkelverteilung der Sputterausbeute",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Begriff: Facettenbildung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Erklärung: inhomogene Winkelverteilung der Sputterausbeute"
+    }
+   ]
+  },
+  {
+   "thema": "12.7",
+   "frage": "Zählen Sie vier typische Probleme beim Sputterätzen von tiefen Strukturen auf (es geht dabei jeweils um Abweichungen vom idealen vertikalen Profil). Erläutern Sie anhand einer Skizze (Beschriftung!) oder verbal jeweils die Ursache für das betreffende Problem.",
+   "antwort_index": 5,
+   "antwort": "• Implantation der Ionen = oberflächennahe Implantation aufgrund relativ hoher Ionenenergien",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Begriff: Implantation der Ionen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Erklärung: oberflächennah durch hohe Ionenenergien"
+    }
+   ]
+  },
+  {
+   "thema": "12.8",
+   "frage": "a. Erläutern Sie den Prozess des sogenannten DRIE-Ätzens (auch bekannt als ASE-Prozess oder „Bosch“ Prozess).",
+   "antwort_index": 0,
+   "antwort": "Der DRIE-Prozess ist ein zweistufiger, alternierender Trockenätzprozess, bei dem sich Ätz- und Passivierungsschritte abwechseln",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Alternierender Trockenätzprozess"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ätz- und Passivierungsschritte wechseln sich ab"
+    }
+   ]
+  },
+  {
+   "thema": "12.9",
+   "frage": "Wie funktioniert der Materialabtrag beim Atomic-Layer Etching? Zählen Sie die einzelnen Teilprozesse auf.",
+   "antwort_index": 3,
+   "antwort": "und Ätzschritten, die nur die chemisch modifizierten Bereiche entfernen,",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Ätzschritte"
+    },
+    {
+     "punkte": 0.5,
+     "text": "entfernen nur chemisch modifizierte Bereiche"
+    }
+   ]
+  },
+  {
+   "thema": "12.9",
+   "frage": "Wie funktioniert der Materialabtrag beim Atomic-Layer Etching? Zählen Sie die einzelnen Teilprozesse auf.",
+   "antwort_index": 5,
+   "antwort": "Das Standardbeispiel ist das Ätzen von Silizium durch abwechselnde Reaktion mit Chlor und Ätzen mit Argon-Ionen.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Beispiel: Ätzen von Silizium"
+    },
+    {
+     "punkte": 0.5,
+     "text": "abwechselnd Reaktion mit Chlor und Ätzen mit Argon-Ionen"
+    }
+   ]
+  },
+  {
+   "thema": "13.1",
+   "frage": "Erläutern Sie welche Funktion die Opferschichten in der OMM haben und welche Eigenschaften bei der Auswahl des Materials wichtig sind.",
+   "antwort_index": 0,
+   "antwort": "Funktion (max. 1 P): • Opferschichten tragen die Funktionsschichten • Opferschichten definieren die Distanz zwischen Funktionsschicht und Substrat bzw. Elektroden unterhalb der Funktionsschicht",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Tragen die Funktionsschichten"
+    },
+    {
+     "punkte": 1.0,
+     "text": "definieren Abstand zu Substrat/Elektroden"
+    }
+   ]
+  },
+  {
+   "thema": "13.1",
+   "frage": "Erläutern Sie welche Funktion die Opferschichten in der OMM haben und welche Eigenschaften bei der Auswahl des Materials wichtig sind.",
+   "antwort_index": 1,
+   "antwort": "Relevante Eigenschaften bei der Auswahl des Materials (max. 2 P) • isotrop ätzbar • sehr selektiv ätzbar gegen die Strukturschicht • Prozesskompatibilität (z.B. CMOS-kompatibel, falls gleichzeitig noch elektronische Komponenten auf dem Chip realisiert werden)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Isotrop ätzbar"
+    },
+    {
+     "punkte": 1.0,
+     "text": "selektiv ätzbar gegen die Strukturschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Prozesskompatibilität (z. B. CMOS)"
+    }
+   ]
+  },
+  {
+   "thema": "13.2",
+   "frage": "Nennen Sie mindestens zwei typische Materialkombinationen von Opferschicht und Strukturschicht.",
+   "antwort_index": 0,
+   "antwort": "Standardvariante (z.B. Bosch OMM Foundry): • Opferschicht: Siliziumoxid (SiO2) • Strukturschicht: Poly-Silizium (Poly-Si)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Opferschicht: SiO₂"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Strukturschicht: Poly-Si"
+    }
+   ]
+  },
+  {
+   "thema": "13.2",
+   "frage": "Nennen Sie mindestens zwei typische Materialkombinationen von Opferschicht und Strukturschicht.",
+   "antwort_index": 1,
+   "antwort": "Alternative (z.B. bei DMD): • Opferschicht: Polymer (Photolack) • Strukturschicht: Aluminium",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Opferschicht: Polymer (Photolack)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Strukturschicht: Aluminium"
+    }
+   ]
+  },
+  {
+   "thema": "13.3",
+   "frage": "Erläutern Sie die Prozessabfolge, die notwendig ist, um auf einem Silizium-Substrat in Oberflächenmikromechanik einen freistehenden Balken herzustellen.",
+   "antwort_index": 0,
+   "antwort": "• Abscheiden der Opferschicht • Strukturieren der Opferschicht • Abscheidung der Strukturschicht • Strukturieren der Strukturschicht • Entfernen der Opferschicht Bei einer alternativen Ausführungsform kann auf das Strukturieren der Opferschicht verzichtet werden, wenn die Strukturschicht an den freitragenden Stellen perforiert wird und sie dadurch an den Stellen die nicht perforiert sind fest fest mit dem Wafer verbunden bleibt.",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Abscheiden der Opferschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Strukturieren der Opferschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abscheiden der Strukturschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Strukturieren der Strukturschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Entfernen der Opferschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.4",
+   "frage": "Nennen Sie drei typische Probleme in der OMM und wie man versucht diese zu umgehen bzw. zu reduzieren.",
+   "antwort_index": 0,
+   "antwort": "• Entfernung der Opferschicht ist nur bei kleinen, zusammenhängenden Flächen möglich --> Abhilfe: nur schmale Strukturen verwenden ODER große Flächen perforieren",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Problem: Opferschicht nur bei kleinen Flächen entfernbar"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abhilfe: schmale Strukturen oder Perforation"
+    }
+   ]
+  },
+  {
+   "thema": "13.4",
+   "frage": "Nennen Sie drei typische Probleme in der OMM und wie man versucht diese zu umgehen bzw. zu reduzieren.",
+   "antwort_index": 1,
+   "antwort": "• Mechanische Spannungen in der Funktionsschicht --> Abhilfe durch Tempern",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Problem: mechanische Spannungen in Funktionsschicht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abhilfe: Tempern"
+    }
+   ]
+  },
+  {
+   "thema": "13.4",
+   "frage": "Nennen Sie drei typische Probleme in der OMM und wie man versucht diese zu umgehen bzw. zu reduzieren.",
+   "antwort_index": 2,
+   "antwort": "• Sticking --> Abhilfe durch Prozessführung im Phasendiagramm um den „Tripelpunkt“ (Sublimation anstelle Verdampfen) ODER Prozessführung im Phasendiagramm um den „kritischen Punkt“ oder Einsatz von Spacern / Bumpern",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Problem: Sticking"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abhilfe: Tripelpunkt/kritischer Punkt oder Spacer/Bumper"
+    }
+   ]
+  },
+  {
+   "thema": "13.4",
+   "frage": "Nennen Sie drei typische Probleme in der OMM und wie man versucht diese zu umgehen bzw. zu reduzieren.",
+   "antwort_index": 3,
+   "antwort": "• Funktionsschichten meist nur sehr dünn --> SIMOX, BESOI oder SCREAM Verfahren",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Problem: Funktionsschichten sehr dünn"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Abhilfe: SIMOX, BESOI oder SCREAM"
+    }
+   ]
+  },
+  {
+   "thema": "13.5",
+   "frage": "Warum bilden sich bei Polysilizium in der Oberflächenmikromechanik typischerweise mechanische Spannungen? Wie kann man diese reduzieren?",
+   "antwort_index": 0,
+   "antwort": "Intrinsische Spannungen resultieren NICHT von thermischer Fehlanpassung, (Polysilizium hat den selben thermischen Ausdehnungskoeffizient wie das Si-Substrat), sondern von Fehlanpassung an den Grenzschichten zwischen den Siliziumkristalliten (vgl. Zonenmodelle Kapitel 6.2) (max. 1P)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Nicht durch thermische Fehlanpassung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "sondern Fehlanpassung an den Grenzschichten der Kristallite"
+    }
+   ]
+  },
+  {
+   "thema": "13.7",
+   "frage": "a. Beschreiben Sie den Prozessablauf beim „Überkritischen Trocknen“ mit CO2 (Umgehung des \"kritischen Punkts\").",
+   "antwort_index": 1,
+   "antwort": "Ätzmedium wird zunächst durch Wasser, dann durch Alkohol und schließlich bei niedriger Temperatur und niedrigem Druck durch CO2 ersetzt",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Ätzmedium durch Wasser ersetzt"
+    },
+    {
+     "punkte": 0.5,
+     "text": "dann durch Alkohol"
+    },
+    {
+     "punkte": 1.0,
+     "text": "schließlich durch CO₂"
+    }
+   ]
+  },
+  {
+   "thema": "13.10",
+   "frage": "Erläutern Sie mit welchen Teilprozessen man SOI Wafer herstellen kann.",
+   "antwort_index": 0,
+   "antwort": "BESOI • BESOI = “Back Etched Silicon On Insulator” • Thermische Oxidation zweier Silizium-Wafer • Verbinden der beiden Wafer durch Silicon Fusion Bonding (auch bekannt als Silicon Direct Bonding) • Abtragen des oberen Wafers bis auf gewünschte Dicke durch Ätzen / Schleifen & Polieren",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "BESOI (Back Etched SOI)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "thermische Oxidation zweier Wafer"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Silicon Fusion Bonding"
+    },
+    {
+     "punkte": 1.0,
+     "text": "oberen Wafer auf Dicke abtragen"
+    }
+   ]
+  },
+  {
+   "thema": "13.10",
+   "frage": "Erläutern Sie mit welchen Teilprozessen man SOI Wafer herstellen kann.",
+   "antwort_index": 1,
+   "antwort": "SIMOX (alternative Variante) • SIMOX = “Separation by Ion Implantation” • Implantation von Sauerstoff • Ausheilen bei hohen Temperaturen (Oberfläche wird beim Tempern wieder kristallin) • Epitaxie auf kristalline Oberfläche ergibt kristalline Funktionsschicht",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "SIMOX (Separation by Ion Implantation)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Implantation von Sauerstoff"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ausheilen bei hohen Temperaturen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Epitaxie → kristalline Funktionsschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 0,
+   "antwort": "• Substrat --> Trägermaterial",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Substrat"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Trägermaterial"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 1,
+   "antwort": "• Elektrische Isolationsschicht („Pad Oxide“) --> elektrische Trennung von Substrat und Bauelement",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: elektrische Isolationsschicht (Pad Oxide)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Trennung von Substrat und Bauelement"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 2,
+   "antwort": "• Vergrabene Polysilizium Schicht --> „Untere Elektrode“",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: vergrabene Polysilizium-Schicht"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: „untere Elektrode“"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 3,
+   "antwort": "• Oxid --> Opferschicht",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Oxid"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Opferschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 4,
+   "antwort": "• Polysilizium --> Funktionsschicht",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Polysilizium"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Funktionsschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 5,
+   "antwort": "• Metallisierung --> „Obere Elektrode“",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Metallisierung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: „obere Elektrode“"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 6,
+   "antwort": "• Luft bzw. Vakuumkammer für geringe Dämpfung der beweglichen Struktur",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Luft- bzw. Vakuumkammer"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: geringe Dämpfung der beweglichen Struktur"
+    }
+   ]
+  },
+  {
+   "thema": "13.13",
+   "frage": "Beschreiben Sie den vertikalen Schichtaufbau (es gibt bis zu 8 Schichten) sowie die Funktion der einzelnen Schichten beim OMM-Foundry Prozess der Firma Bosch (es sind keine Zahlenwerte gefordert).",
+   "antwort_index": 7,
+   "antwort": "• Cap Wafer --> Versiegelung der Struktur unter reduzierten Druck",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Cap-Wafer"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Versiegelung unter reduziertem Druck"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 1,
+   "antwort": "Substrat --> Trägermaterial",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Substrat"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Trägermaterial"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 2,
+   "antwort": "Elektrische Isolationsschicht (Si3Ni4) --> elektrische Trennung von Substrat und Bauelement",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: elektrische Isolationsschicht (Si₃N₄)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Trennung von Substrat und Bauelement"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 3,
+   "antwort": "Polysilizium „Poly 0“ --> „Untere Elektrode“",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Polysilizium „Poly 0“"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: „untere Elektrode“"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 4,
+   "antwort": "1st Oxide --> Opferschicht",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: 1st Oxide"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Opferschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 5,
+   "antwort": "Polysilizium „Poly 1“--> Funktionsschicht 1. Lage",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Polysilizium „Poly 1“"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Funktionsschicht 1. Lage"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 6,
+   "antwort": "2nd Oxide --> Opferschicht",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: 2nd Oxide"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Opferschicht"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 7,
+   "antwort": "Polysilizium „Poly 2“--> Funktionsschicht 2. Lage",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Polysilizium „Poly 2“"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: Funktionsschicht 2. Lage"
+    }
+   ]
+  },
+  {
+   "thema": "13.15",
+   "frage": "Beschreiben Sie die vertikale Schichtabfolge sowie die Funktion der einzelnen Schichten beim MUMPs -Foundry Prozess (es sind 8 Schichten und keine Zahlenwerte gefordert).",
+   "antwort_index": 8,
+   "antwort": "Metallisierung --> „Obere Elektrode“",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Schicht: Metallisierung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Funktion: „obere Elektrode“"
+    }
+   ]
+  },
+  {
+   "thema": "14.1",
+   "frage": "Die Veröffentlichung von Kurt Peterson über „Silicon as a Mechanical Material“ läutete 1982 die Ära der BULK-Mikromechanik ein. Herr Peterson verglich die Eigenschaften von Silizium mit den Eigenschaften von Stahl. Welche der nachfolgenden Aussagen ist korrekt? • Bruchspannung von Silizium > Stahl • Dichte von Silizium > Stahl • Thermische Ausdehnung von Silizium > Stahl",
+   "antwort_index": 0,
+   "antwort": "• Bruchspannung von Silizium > Stahl --> korrekt • Dichte von Silizium > Stahl --> falsch • Thermische Ausdehnung von Silizium > Stahl --> korrekt • Silizium kann sich plastische verformen, Stahl aber nicht --> falsch Bruchspannung: Si etwa 3x höher als Stahl (7 GPa anstelle 2,1 GPa) Dichte: Silizium ist deutlich leichter (2,3 anstelle von 7,9 g/cm3) Thermische Ausdehnung 2 vs 17 * 10°-6/K Zusammenfassend Silizium ist belastbarer und leichter Silizium bleibt elastisch bis zum Bruch",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Aussage Bruchspannung richtig bewertet"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Aussage Dichte richtig bewertet"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Aussage thermische Ausdehnung richtig bewertet"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Aussage plastische Verformung richtig bewertet"
+    }
+   ]
+  },
+  {
+   "thema": "14.2",
+   "frage": "Erläutern Sie bitte nach welcher Gleichung die chemische Ätzung von Silizium in KOH erfolgt? Nennen Sie bitte die Gesamtgleichung und auch die Teilschritte. (Falls Sie die Reaktionsgleichungen nicht wissen, beschreiben Sie verbal, was passiert).",
+   "antwort_index": 0,
+   "antwort": "Antwortmöglichkeit für diejenigen, die keine Gleichung hinschreiben können: Das anisotrope Ätzen von Silizium in KOH ist ein elektrochemischer Prozess, bei dem kein äußerer Strom fließt. Der Ätzprozess wird jedoch durch die elektrischen Eigenschaften der Grenzschicht stark beeinflusst Das Ätzen erfolgt in zwei Teilschritten • Bei der Oxidationen werden 4 Elektronen in das Leitungsband injiziert • bei der Reduktion werden diese 4 Elektronen wiederum verbraucht Es entsteht Wasserstoff der als Gas aufsteigt",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Elektrochemischer Prozess"
+    },
+    {
+     "punkte": 1.0,
+     "text": "kein äußerer Strom"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Grenzschicht-Eigenschaften beeinflussen den Ätzprozess"
+    },
+    {
+     "punkte": 1.0,
+     "text": "zwei Teilschritte"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Oxidation"
+    },
+    {
+     "punkte": 1.0,
+     "text": "4 Elektronen ins Leitungsband injiziert"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Reduktion"
+    },
+    {
+     "punkte": 1.0,
+     "text": "4 Elektronen wieder verbraucht"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Wasserstoff entsteht"
+    }
+   ]
+  },
+  {
+   "thema": "14.2",
+   "frage": "Erläutern Sie bitte nach welcher Gleichung die chemische Ätzung von Silizium in KOH erfolgt? Nennen Sie bitte die Gesamtgleichung und auch die Teilschritte. (Falls Sie die Reaktionsgleichungen nicht wissen, beschreiben Sie verbal, was passiert).",
+   "antwort_index": 1,
+   "antwort": "Gleichungen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 1 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 2 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 3 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 4 (siehe Skizze)"
+    }
+   ]
+  },
+  {
+   "thema": "14.2",
+   "frage": "Erläutern Sie bitte nach welcher Gleichung die chemische Ätzung von Silizium in KOH erfolgt? Nennen Sie bitte die Gesamtgleichung und auch die Teilschritte. (Falls Sie die Reaktionsgleichungen nicht wissen, beschreiben Sie verbal, was passiert).",
+   "antwort_index": 2,
+   "antwort": "Gleichungen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 1 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 2 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 3 (siehe Skizze)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Gleichung 4 (siehe Skizze)"
+    }
+   ]
+  },
+  {
+   "thema": "14.3",
+   "frage": "Skizzieren (Beschriftung!) Sie den Aufbau eines Ätzgefäßes für das anisotrope Ätzen von Silizium in KOH und benennen Sie die wichtigen Merkmale.",
+   "antwort_index": 0,
+   "antwort": "Korrekte Skizze • Temperaturkontrolle durch • Ölbad im doppelwandigen Ätzgefäß • Kühlfalle für Kondensation und Rückführung für verdunstetes Ätzmedium • Umwälzen der KOH Gute Skizze liefert bis zu 3 Punkte aber die ganze Frage nicht mehr als 4",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Temperaturkontrolle"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ölbad im doppelwandigen Ätzgefäß"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Kühlfalle / Rückführung des Ätzmediums"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Umwälzen der KOH"
+    }
+   ]
+  },
+  {
+   "thema": "14.5",
+   "frage": "Erläutern Sie qualitativ die Bestimmung der Ätzrate nach der Waggon-Wheel-Methode.",
+   "antwort_index": 1,
+   "antwort": "• Anisotropie wird durch Messung der Unterätzung entlang verschiedener Kristallrichtungen bestimmt",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Messung der Unterätzung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "entlang verschiedener Kristallrichtungen"
+    }
+   ]
+  },
+  {
+   "thema": "14.10",
+   "frage": "Nennen Sie jenseits des „Ätzstopp auf Zeit“ zwei weitere Ätzstoppmechanismen für das nasschemische Ätzen von Silizium in KOH und erläutern Sie deren Funktionsprinzip in Stichpunkten?",
+   "antwort_index": 0,
+   "antwort": "P+ Ätzstopp: o Ätzrate ist stark von der Dotierung abhängig o P+ Material wird nur mit extrem geringer Ätzrate geätzt o Grund: Bei p+ Dotierung fehlen in dem Material die Elektronen für die chemische Ätzreaktion",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "P⁺-Ätzstopp"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ätzrate stark dotierungsabhängig"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Grund: fehlende Elektronen für die Ätzreaktion"
+    }
+   ]
+  },
+  {
+   "thema": "14.10",
+   "frage": "Nennen Sie jenseits des „Ätzstopp auf Zeit“ zwei weitere Ätzstoppmechanismen für das nasschemische Ätzen von Silizium in KOH und erläutern Sie deren Funktionsprinzip in Stichpunkten?",
+   "antwort_index": 1,
+   "antwort": "Elektrochemischer Ätzstopp: o Die Elektronen werden durch Anlegen eines elektrischen Feldes aus dem zu ätzenden Material abgesaugt o Sie fehlen also für die chemische Reaktion",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Elektrochemischer Ätzstopp"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Elektronen durch elektrisches Feld abgesaugt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "fehlen für die chemische Reaktion"
+    }
+   ]
+  },
+  {
+   "thema": "14.12",
+   "frage": "Erläutern Sie das sogenannte Deep Reactive Ion Etching (DRIE-Etching) von Silizium. Nennen Sie jeweils mindestens zwei Vor- und zwei Nachteile des Verfahrens gegenüber dem anisotropen Ätzen von Silizium in KOH.",
+   "antwort_index": 0,
+   "antwort": "• Alternierender Einsatz zweier Ätzgase: SF6 für Ätzen & C4F8 für Passivierung • Zeitkonstanten für Ätzen / Passivieren müssen sorgfältig aufeinender abgestimmt sein",
+   "teile": [
+    {
+     "punkte": 2.0,
+     "text": "Alternierend SF₆ (Ätzen) & C₄F₈ (Passivierung)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Zeitkonstanten sorgfältig abgestimmt"
+    }
+   ]
+  },
+  {
+   "thema": "14.12",
+   "frage": "Erläutern Sie das sogenannte Deep Reactive Ion Etching (DRIE-Etching) von Silizium. Nennen Sie jeweils mindestens zwei Vor- und zwei Nachteile des Verfahrens gegenüber dem anisotropen Ätzen von Silizium in KOH.",
+   "antwort_index": 1,
+   "antwort": "Vorteile (max. 1 P): • Freie Wahl bezüglich der lateralen Geometrie • Senkrechte Wände",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Freie Wahl der lateralen Geometrie"
+    },
+    {
+     "punkte": 1.0,
+     "text": "senkrechte Wände"
+    }
+   ]
+  },
+  {
+   "thema": "14.12",
+   "frage": "Erläutern Sie das sogenannte Deep Reactive Ion Etching (DRIE-Etching) von Silizium. Nennen Sie jeweils mindestens zwei Vor- und zwei Nachteile des Verfahrens gegenüber dem anisotropen Ätzen von Silizium in KOH.",
+   "antwort_index": 2,
+   "antwort": "Nachteile (max. 1 P): • Einzelwaferprozess und daher geringer Durchsatz • Oberflächenrauhigkeit infolge alternierendem Ätzen bzw. Passivieren • Ätztiefe ist vom Aspektverhältnis abhängig (schmale Gräben ätzen langsamer)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Einzelwaferprozess, geringer Durchsatz"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Oberflächenrauigkeit"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Ätztiefe abhängig vom Aspektverhältnis"
+    }
+   ]
+  },
+  {
+   "thema": "14.14",
+   "frage": "Skizzieren (Beschriftung!) Sie den Aufbau einer elektrochemischen Zelle für die Herstellung von porösem Silizium und benennen Sie die wichtigen Merkmale.",
+   "antwort_index": 0,
+   "antwort": "Korrekte Skizze (max 4 Punkte) • Anode und Kathode • Waferhalterung • HF - Elektrolyt • Stromquelle",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Anode und Kathode"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Waferhalterung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "HF-Elektrolyt"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Stromquelle"
+    }
+   ]
+  },
+  {
+   "thema": "14.16",
+   "frage": "b. Was muß bei der Porösifizierung vom n-dotiertem Silizium im Vergleich zu p-dotiertem beachtet werden?",
+   "antwort_index": 0,
+   "antwort": "b. im n-Si sind Defektelektronen Minoritätsträger und rekombinieren sofort mit den Elektronen Beleuchtung des Wafers zur Generierung von Elektron-Loch-Paaren erforderlich, damit die chemische Reaktion ablaufen kann",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "In n-Si sind Defektelektronen Minoritätsträger"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Beleuchtung zur Erzeugung von Elektron-Loch-Paaren"
+    }
+   ]
+  },
+  {
+   "thema": "14.20",
+   "frage": "b. Wie ist Porösität definiert und wie wird diese experimentell bestimmt?",
+   "antwort_index": 0,
+   "antwort": "• stellt das Verhältnis von Hohlraumvolumen zu Gesamtvolumen eines Stoffes oder Stoffgemisches dar",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Verhältnis von Hohlraumvolumen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "zu Gesamtvolumen"
+    }
+   ]
+  },
+  {
+   "thema": "14.20",
+   "frage": "b. Wie ist Porösität definiert und wie wird diese experimentell bestimmt?",
+   "antwort_index": 1,
+   "antwort": "• Schwammartige Struktur aus Siliziumskelett und Luftporen",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Schwammartige Struktur"
+    },
+    {
+     "punkte": 1.0,
+     "text": "aus Siliziumskelett und Luftporen"
+    }
+   ]
+  },
+  {
+   "thema": "14.23",
+   "frage": "Beschreiben Sie die wesentlichen Teilschritte bei der Herstellung eines Absolut-Drucksensors unter Verwendung von porösem Silizium.",
+   "antwort_index": 1,
+   "antwort": "• Ausgangsmaterial (Starting Structure): Einkristalliner, gereinigter Siliziumwafer • Anodisierung (Anodization): Durch elektrochemisches Ätzen in einer Flusssäure-haltigen Lösung wird die Siliziumoberfläche gezielt porosifiziert • Herstellung der Keimschicht (Seed Layer) und Kavitätsschicht (Cavity Layer) durch eine Anpassung der Anodisierungsparameter. • Maskenauflösung (Mask Dissolution): Für die weitere Prozessierung wird die vorhandene Maskierung entfernt. • Epitaxie (Epitaxy): Vor dem epitaktischen Wachstum wird die poröse Oberfläche entsprechend aufbereitet, um eine möglichst gleichmäßige und defektarme Siliziumschicht zu ermöglichen. • H₂-Vorbehandlung (H₂-Prebake): Durch eine Wärmebehandlung in Wasserstoffatmosphäre werden die Oberfläche gereinigt und die Siliziumstruktur stabilisiert. • Epitaktisches Wachstum (Epitaxial Growth): Einkristalline Siliziumschicht wird auf der porösen Struktur abgeschieden (Sensormembran) • Bildung der Referenzkammer: Durch geeignete thermische und prozesstechnische Behandlung wird die poröse Schicht umgewandelt beziehungsweise entfernt, sodass unter der Siliziummembran eine Hohlraumstruktur entsteht, die anschließend hermetisch verschlossen wird. • Fertigstellung und Charakterisierung: Abschließend werden die Messelemente und elektrischen Kontakte integriert, der Sensor vereinzelt und hinsichtlich Empfindlichkeit, Linearität und Temperaturabhängigkeit kalibriert. Funktionsprinzip: Der eingeschlossene Hohlraum bildet eine Referenzkammer mit möglichst niedrigem Druck (Vakuum). Der äußere Umgebungsdruck führt zu einer Verformung der Siliziummembran, die mithilfe integrierter piezoresistiver oder kapazitiver Messelemente in ein elektrisches Signal umgewandelt wird.",
+   "teile": [
+    {
+     "punkte": 0.5,
+     "text": "Ausgangsmaterial: einkristalliner Si-Wafer"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Anodisierung (Porosifizierung)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Keim- und Kavitätsschicht"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Maskenauflösung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Aufbereitung für Epitaxie"
+    },
+    {
+     "punkte": 0.5,
+     "text": "H₂-Vorbehandlung"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Epitaktisches Wachstum (Membran)"
+    },
+    {
+     "punkte": 0.5,
+     "text": "Bildung der Referenzkammer"
+    }
+   ]
+  },
+  {
+   "thema": "15.2",
+   "frage": "b. den chemischen Hintergrund für den Bondprozess,",
+   "antwort_index": 0,
+   "antwort": "SiOH Gruppen dehydrieren und bilden eine Si-O-Si Bindung (oder alternativ: Chemische Reaktion: Si-OH + Si-OH --> Si – O – Si + H2O)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "SiOH-Gruppen dehydrieren"
+    },
+    {
+     "punkte": 1.0,
+     "text": "bilden Si–O–Si-Bindung"
+    }
+   ]
+  },
+  {
+   "thema": "15.2",
+   "frage": "c. die Vor- & Nachteile des Bondprozess",
+   "antwort_index": 0,
+   "antwort": "c. Vorteile (max. 2 P) • Sehr feste Verbindung • Einfache Technik • Geringe Kosten • Elektrisch isolierende Verbindung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Sehr feste Verbindung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "einfache Technik"
+    },
+    {
+     "punkte": 1.0,
+     "text": "geringe Kosten"
+    },
+    {
+     "punkte": 1.0,
+     "text": "elektrisch isolierende Verbindung"
+    }
+   ]
+  },
+  {
+   "thema": "15.2",
+   "frage": "c. die Vor- & Nachteile des Bondprozess",
+   "antwort_index": 1,
+   "antwort": "c. Nachteile (max. 2 P) • Sehr empfindlich gegen Staub • Wafer müssen extrem planar und glatt sein (Rauheit < 1 – 4 nm) • Sehr hohe Temperatur nötig (erlaubt Einsatz nur vor Metallisierung) • Elektrisch isolierende Verbindung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Sehr empfindlich gegen Staub"
+    },
+    {
+     "punkte": 1.0,
+     "text": "extrem planar und glatt (< 1 – 4 nm)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "sehr hohe Temperatur (nur vor Metallisierung)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "elektrisch isolierende Verbindung"
+    }
+   ]
+  },
+  {
+   "thema": "15.3",
+   "frage": "a. Welche Materialpaarungen lassen sich bonden?",
+   "antwort_index": 0,
+   "antwort": "• Metalle oder Halbleiter • mit einem ionenhaltigen Glas",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Metalle oder Halbleiter"
+    },
+    {
+     "punkte": 1.0,
+     "text": "mit ionenhaltigem Glas"
+    }
+   ]
+  },
+  {
+   "thema": "15.3",
+   "frage": "d. Erläutern Sie die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 0,
+   "antwort": "Vorteile (max. 2 P) • Moderate Temperaturbelastung (auch bei Metallisierung möglich) • Gute thermische Anpassung der Materialien möglich • Relativ geringe Anforderungen an Oberflächenqualität (Rauh. < 1 µm)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Moderate Temperaturbelastung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "gute thermische Anpassung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "geringe Anforderungen an die Oberfläche"
+    }
+   ]
+  },
+  {
+   "thema": "15.3",
+   "frage": "d. Erläutern Sie die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 1,
+   "antwort": "Nachteile (max 2 P) • Pyrex ist elektrisch & thermisch isolierend • Hohe elektrische Felder beim Bondprozess (el. Überschläge) • Pyrex nicht gut strukturierbar bzw. bearbeitbar wie Silizium • Für einige Anwendungen immer noch zu hoher Temperatureintrag",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Pyrex elektrisch & thermisch isolierend"
+    },
+    {
+     "punkte": 1.0,
+     "text": "hohe elektrische Felder (Überschläge)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "schlecht strukturierbar / hoher Temperatureintrag"
+    }
+   ]
+  },
+  {
+   "thema": "15.4",
+   "frage": "a. Wie sind die Schichtaufbauten auf dem zu bondenden Siliziumchip und auf dem Silizium Träger?",
+   "antwort_index": 1,
+   "antwort": "Bondpartner 2: • Haftschicht & Diffusionssperre für Gold • Goldschicht (ca. 1 – 2 µm) 1P wenn auch nur einer der Begriffe genannt wird",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Haftschicht & Diffusionssperre für Gold"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Goldschicht (ca. 1 – 2 µm)"
+    }
+   ]
+  },
+  {
+   "thema": "15.4",
+   "frage": "c. die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 0,
+   "antwort": "Vorteile • Gute elektrische Leitfähigkeit • Gute thermische Leitfähigkeit • Gute Haftfestigkeit",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Gute elektrische Leitfähigkeit"
+    },
+    {
+     "punkte": 1.0,
+     "text": "gute thermische Leitfähigkeit"
+    },
+    {
+     "punkte": 1.0,
+     "text": "gute Haftfestigkeit"
+    }
+   ]
+  },
+  {
+   "thema": "15.5",
+   "frage": "a. welche Materialien bzw. welcher Schichtaufbau verwendet wird",
+   "antwort_index": 0,
+   "antwort": "Verwendet Zwischenschicht (typisch 10 – 30 µm dick) aus niedrig schmelzendem Glas",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Zwischenschicht (10 – 30 µm)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "aus niedrig schmelzendem Glas"
+    }
+   ]
+  },
+  {
+   "thema": "15.6",
+   "frage": "Erläutern Sie den Säge-Prozess beim Vereinzeln eines Silizium-Wafers sowie die geometrischen Rahmenbedingungen (Breite des Sägespalts, Kanten- bzw. Keilfehler, minimale Chipgröße).",
+   "antwort_index": 0,
+   "antwort": "Prozess (max. 2 P) • Wafer auf Spannrahmen mit Folie kleben • Positionierung unter der Säge (Einspannen) • Diamantbeschichtete Schleifscheibe trennt Dice",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Wafer auf Spannrahmen mit Folie kleben"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Positionierung unter der Säge"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Diamantschleifscheibe trennt die Dice"
+    }
+   ]
+  },
+  {
+   "thema": "15.6",
+   "frage": "Erläutern Sie den Säge-Prozess beim Vereinzeln eines Silizium-Wafers sowie die geometrischen Rahmenbedingungen (Breite des Sägespalts, Kanten- bzw. Keilfehler, minimale Chipgröße).",
+   "antwort_index": 1,
+   "antwort": "Geometrische Rahmenbedingungen • Breite des Sägespalts: ca. 50 – 200 µm • Kanten- bzw. Keilfehler: ca. 10 – 50 µm • Minimale Chipgröße: ca. 500 µm",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Sägespalt: ca. 50 – 200 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Kanten-/Keilfehler: ca. 10 – 50 µm"
+    },
+    {
+     "punkte": 1.0,
+     "text": "minimale Chipgröße: ca. 500 µm"
+    }
+   ]
+  },
+  {
+   "thema": "15.7",
+   "frage": "b. die Vor- & Nachteile des Prozesses",
+   "antwort_index": 0,
+   "antwort": "Vorteile (max. 3 P) • Klebung übernimmt mehrere Funktionen (elektrischer Kontakt, elektrische Isolation, mechanischer Kontakt, Abdichten) • Keine mechanische Schwachstellen (Bonddrähte) • Miniaturisierung • Geringere Verspannung als beim Löten",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Klebung übernimmt mehrere Funktionen"
+    },
+    {
+     "punkte": 1.0,
+     "text": "keine mechanischen Schwachstellen (Bonddrähte)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Miniaturisierung"
+    },
+    {
+     "punkte": 1.0,
+     "text": "geringere Verspannung als beim Löten"
+    }
+   ]
+  },
+  {
+   "thema": "15.7",
+   "frage": "b. die Vor- & Nachteile des Prozesses",
+   "antwort_index": 1,
+   "antwort": "Nachteile (max. 3 P) • Hohe Planparallelität erforderlich • Einzelprozess (Zeit = Kosten) • Chip nur „face down“ klebbar • Klebstoffe haben zwar hohen elektrischen Widerstand sind aber keine gute elektrischen Isolatoren • Keine gute Wärmeleitung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Hohe Planparallelität erforderlich"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Einzelprozess (Zeit = Kosten)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "nur „face down“ klebbar"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Klebstoffe keine guten Isolatoren"
+    },
+    {
+     "punkte": 1.0,
+     "text": "keine gute Wärmeleitung"
+    }
+   ]
+  },
+  {
+   "thema": "15.9",
+   "frage": "c. die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 0,
+   "antwort": "Vorteile (max. 1 P) • Kontakt auf Chip (Nailhead) ist rotationssymmetrisch • Große Kontaktfläche, bessere Haftung",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Nailhead rotationssymmetrisch"
+    },
+    {
+     "punkte": 1.0,
+     "text": "große Kontaktfläche, bessere Haftung"
+    }
+   ]
+  },
+  {
+   "thema": "15.9",
+   "frage": "c. die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 1,
+   "antwort": "Nachteile (max. 1 P) • Aluminium kann nicht verwendet werden, da es sich nicht zur Kugel formen lässt (Alu oxidiert vorher) • Platzverbrauch der Bonds limitiert Raster (Bonds können nicht sehr eng gesetzt werden)",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Aluminium nicht verwendbar (keine Kugel)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Platzbedarf limitiert das Raster"
+    }
+   ]
+  },
+  {
+   "thema": "15.9",
+   "frage": "c. die Vor- & Nachteile des Bondprozesses",
+   "antwort_index": 0,
+   "antwort": "Vorteile • Kleinerer Loop als beim Ball-Wedge Bonden (z.B. gut für Hochfrequenzanwendungen) • Engere Aneinanderreihung als bei Ball-Wedge möglich, geringerer Platzverbrauch • Alu- oder Golddrähte einsetzbar",
+   "teile": [
+    {
+     "punkte": 1.0,
+     "text": "Kleinerer Loop (z. B. Hochfrequenz)"
+    },
+    {
+     "punkte": 1.0,
+     "text": "engere Anordnung, weniger Platz"
+    },
+    {
+     "punkte": 1.0,
+     "text": "Alu- oder Golddrähte einsetzbar"
+    }
+   ]
+  }
+ ]
+}

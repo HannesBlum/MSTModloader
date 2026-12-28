@@ -1,0 +1,16 @@
+# Persoenliche Einstellungen (werden beim ersten Start bzw. vom Installer erzeugt)
+loader_config.json
+mod_config.json
+
+# Laufzeit / Windows-Installation
+__pycache__/
+*.pyc
+app/
+app.neu/
+app.alt/
+python/
+*.tmp
+
+# Editor / System
+.DS_Store
+*.swp

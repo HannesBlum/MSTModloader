@@ -1,0 +1,80 @@
+"""Baut die Pakete zum Weitergeben in den Ordner dist/ des Repositorys:
+
+  MSTModloader-<version>-Windows.zip   Loader + Windows-Installer (ohne Mods, ohne AGENTS.md)
+  MSTModloader-<version>-Linux.zip     Loader + Linux-Installer   (ohne Mods, ohne AGENTS.md)
+  <mod>-<version>.zip                  je Mod ein Paket (Standard: teilpunktemod), zum Entpacken nach mods/
+
+  python3 installer/pakete_bauen.py [mod ...]
+"""
+import ast
+import sys
+import zipfile
+from pathlib import Path
+
+ML = Path(__file__).resolve().parent.parent            # .../MSTModloader
+AUSGABE = ML / "dist"
+
+GEMEINSAM = [
+    "MSTModloader.py",
+    "README.md",
+    "DOKUMENTATION.md",
+    "installer/mst_exe_entpacken.py",
+    "mods/_vorlage/mod.py",
+]
+PLATTFORMEN = {
+    "Windows": GEMEINSAM + ["Windows_installieren.bat", "installer/install_windows.ps1"],
+    "Linux": GEMEINSAM + ["Linux_installieren.sh"],
+}
+CRLF = {".bat", ".ps1"}                 # Windows-Skripte mit Windows-Zeilenenden
+AUSFUEHRBAR = {".sh"}
+IGNORIEREN = {"__pycache__", ".DS_Store"}
+
+
+def _konstante(datei, name):
+    for node in ast.parse(datei.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == name:
+            return node.value.value
+    return "0"
+
+
+def _schreibe(z, pfad: Path, arcname: str):
+    info = zipfile.ZipInfo(arcname, date_time=(2026, 12, 28, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    daten = pfad.read_bytes()
+    if pfad.suffix in CRLF:
+        daten = daten.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    modus = 0o755 if pfad.suffix in AUSFUEHRBAR else 0o644
+    info.external_attr = (0o100000 | modus) << 16
+    z.writestr(info, daten)
+
+
+def loader_pakete():
+    version = _konstante(ML / "MSTModloader.py", "LOADER_VERSION")
+    ziele = []
+    for plattform, dateien in PLATTFORMEN.items():
+        ziel = AUSGABE / f"MSTModloader-{version}-{plattform}.zip"
+        with zipfile.ZipFile(ziel, "w") as z:
+            for rel in dateien:
+                _schreibe(z, ML / rel, f"MSTModloader/{rel}")
+        ziele.append(ziel)
+    return ziele
+
+
+def mod_paket(name):
+    ordner = ML / "mods" / name
+    if not (ordner / "mod.py").is_file():
+        sys.exit(f"Mod {name} nicht gefunden: {ordner}")
+    version = _konstante(ordner / "mod.py", "VERSION")
+    ziel = AUSGABE / f"{name}-{version}.zip"
+    with zipfile.ZipFile(ziel, "w") as z:
+        for p in sorted(ordner.rglob("*")):
+            if p.is_file() and not (set(p.relative_to(ordner).parts) & IGNORIEREN):
+                _schreibe(z, p, f"{name}/{p.relative_to(ordner).as_posix()}")
+    return ziel
+
+
+if __name__ == "__main__":
+    AUSGABE.mkdir(exist_ok=True)
+    for p in loader_pakete() + [mod_paket(m) for m in (sys.argv[1:] or ["teilpunktemod"])]:
+        with zipfile.ZipFile(p) as z:
+            print(f"{p}  ({p.stat().st_size // 1024} KB, {len(z.namelist())} Dateien)")

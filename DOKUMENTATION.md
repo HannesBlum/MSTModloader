@@ -1,0 +1,626 @@
+# MSTModloader – Dokumentation
+
+Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) nur teilweise, siehe [11.4](#114-teststand-windows) · Stand 28.12.2026
+
+Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Agenten: zuerst
+[Abschnitt 1](#1-für-agenten-regeln-und-vorgehen) vollständig lesen, bevor irgendetwas geändert oder gestartet wird.
+
+---
+
+## 0. Kurzüberblick
+
+Der **MSTModloader** startet die MST-Lernapp (Kivy/KivyMD-App, nur als kompilierter
+Python-3.11-Bytecode `.pyc` vorhanden) und lädt vorher **Mods** aus `mods/`.
+Mods verändern die App **nicht auf der Festplatte**, sondern ersetzen zur Laufzeit einzelne
+Methoden durch Hüllen (Monkeypatching), die das Original aufrufen und ergänzen.
+
+Läuft unter **Linux** und **Windows**, nicht unter Android (eine installierte Android-App lässt sich
+nicht von außen erweitern; dafür müsste das APK umgebaut und neu signiert werden, was der Nutzer
+ausdrücklich nicht möchte). Installation und Verteilung: [Abschnitt 11](#11-installation-und-verteilung).
+
+Im Hauptmenü der App steht unter der Versionszeile zusätzlich z. B.
+`MSTModloader aktiv • 1 Mod geladen` (Plural korrekt: `0 Mods`, `1 Mod`, `2 Mods`).
+
+---
+
+## 1. Für Agenten: Regeln und Vorgehen
+
+### 1.1 Harte Regeln
+
+1. **Die App nie verändern.** Nichts in `~/.local/share/mst-lernapp/app` bearbeiten, ersetzen oder
+   neu kompilieren. Jede Änderung am Verhalten wird als Mod umgesetzt.
+2. **Nie mit den echten Nutzerdaten testen.** Die echten Lerndaten liegen in `~/Documents/MST_Lernapp`
+   (Fortschritt, Statistik, Klausuren – der Nutzer lernt damit aktiv). Tests laufen immer mit einer
+   Kopie und umgeleitetem `HOME` (siehe [Abschnitt 7](#7-testen)). Auch ein kurzer Start der echten App
+   schreibt Daten (mindestens `updated_at` in `progress.json`).
+3. **Originale nicht überschreiben.** Der Nutzer möchte, dass nur auf Kopien gearbeitet wird.
+   Eine Sicherung liegt in `~/Documents/MST_Lernapp_Backup_2026-12-27/` – nie verändern.
+4. **Bestehende Mods nicht umbenennen.** Der Ordnername ist der Schlüssel in `mod_config.json`.
+5. **Keine Dateien löschen oder verschieben, die der Nutzer angelegt oder verschoben hat**, ohne zu fragen.
+6. **Ergebnisse belegen.** Eine Änderung gilt erst als fertig, wenn sie in der echten App (mit Testdaten)
+   nachweislich funktioniert und `--ohne-mods` die unveränderte App liefert.
+
+### 1.2 Vorgehen bei einer neuen Mod
+
+1. `mods/_vorlage` nach `mods/<neuer_name>` kopieren (Name ohne `_`/`.` am Anfang, keine Leerzeichen).
+2. `NAME`, `VERSION`, `BESCHREIBUNG` in `mod.py` setzen.
+3. Die betroffene Stelle in der App finden ([Abschnitt 6](#6-die-app-verstehen)): Klasse, Methode,
+   Signatur, Aufrufer. Prüfen, ob die Funktion per `from x import f` in weitere Module übernommen wurde.
+4. In `install(api)` erst alles vorbereiten, was fehlschlagen kann (Daten laden, Module holen),
+   **danach** die Hüllen mit `api.wrap` anmelden (Begründung in [5.4, Fehlerverhalten](#fehlerverhalten)).
+5. In jeder Hülle `original(...)` aufrufen und dessen Ergebnis zurückgeben, wenn nichts geändert werden soll.
+6. Testen nach [Abschnitt 7](#7-testen): Funktion, Statistik/Fortschritt, `--ohne-mods`, Zusammenspiel
+   mit den anderen Mods (vor allem `teilpunktemod`), Fußzeilen-Zähler.
+7. Prüfen, dass die echten Nutzerdaten unverändert sind ([7.4](#74-echte-daten-prüfen)).
+8. Testreste entfernen (`__pycache__` in `mods/`, temporäre Test-Mods). Danach einmal
+   `mst-lernapp --mods` ausführen, damit `mod_config.json` wieder sauber ist.
+
+### 1.3 Vorgehen bei Änderungen am Loader
+
+`MSTModloader.py` wird von allen Mods benutzt. Bestehende API-Namen und -Verhalten nicht ändern,
+nur ergänzen. Bei Änderungen `LOADER_VERSION` erhöhen und danach mindestens testen:
+Start mit Mods, `--ohne-mods`, `loader_aktiv: false`, Fußzeile mit 0/1/2 Mods, Auto-Eintragen und
+-Austragen in `mod_config.json`, eine absichtlich kaputte Mod (App muss trotzdem starten).
+Danach den Linux-Installer (direkt aus dem Repository) in einem Test-HOME ausprobieren: einmal
+frisch, einmal bei schon vorhandener Installation (muss aktualisieren, Mods und Einstellungen bleiben). Pakete nur auf Anweisung bauen (1.5).
+
+### 1.4 Wenn die App aktualisiert wurde
+
+Neue App-Versionen können umhüllte Methoden umbenennen oder anders aufrufen. Dann:
+für jede Mod die umhüllten Stellen (`api.patches`, bzw. die `api.wrap`-Aufrufe in `mod.py`) gegen die
+neue App prüfen ([Abschnitt 6](#6-die-app-verstehen)), alle Tests aus [Abschnitt 7](#7-testen) wiederholen.
+`api.wrap` wirft bei einer nicht mehr vorhandenen Methode einen Fehler → die Mod wird beim Start als
+„nicht geladen“ protokolliert und nicht mitgezählt.
+
+### 1.5 Repository und Issues
+
+Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweig `main`) mit einem **privaten**
+GitHub-Repository als `origin`. Zugriff über die GitHub-CLI `gh` (`gh auth status`).
+
+**Jeder gefundene Fehler und jede bekannte Einschränkung wird als GitHub-Issue dokumentiert**, auch
+wenn er sofort behoben wird. Vorlage: `.github/ISSUE_TEMPLATE/fehler.md`. Pflichtinhalt:
+
+1. **Reproduzieren:** konkrete Schritte, Erwartet/Tatsächlich
+2. **Auswirkung:** was der Fehler für Nutzer bewirkt
+3. **Ursache** (falls bekannt, mit Datei/Funktion)
+4. **Fix:** wie man ihn behebt (Vorschlag, solange offen)
+
+Labels: Typ `bug` oder `einschraenkung`; Bereich `loader`, `teilpunktemod`, `installer-windows`,
+`installer-linux`, `inhalt` (Fragenkatalog) oder `app-upstream` (Fehler der Lernapp selbst, nicht
+von uns behebbar).
+
+Ablauf:
+
+```bash
+gh issue create --title "..." --label bug,loader --body-file text.md   # Fehler gefunden
+git commit -m "Kurzbeschreibung (fixes #12)"                         # Fix mit Issue-Nummer
+git push                                                             # schließt #12 automatisch
+gh issue comment 12 --body "Behoben in <commit>, Version X.Y: ..."   # Fix beschreiben
+gh issue close 12 --reason completed                                 # falls nicht automatisch
+```
+
+Ein Issue gilt erst als behoben, wenn der Fix getestet ist ([Abschnitt 7](#7-testen)). Im
+Schließ-Kommentar stehen Commit, Version und wie getestet wurde.
+
+**Commits:** Jede Code- oder Doku-Änderung wird committet. **Die Pakete in `dist/` werden nur auf
+ausdrückliche Anweisung des Nutzers neu gebaut** ([11.3](#113-pakete-bauen)); sie können also älter
+sein als der Code.
+
+---
+
+## 2. Dateien und Pfade
+
+```
+Lernapp/MSTModloader/
+├── MSTModloader.py       Loader + Schnittstelle ModAPI (einzige Code-Datei des Loaders)
+├── loader_config.json    welche App, welches Python, Loader an/aus   (von Hand bearbeiten)
+├── mod_config.json       welche Mods geladen werden                  (automatisch gepflegt)
+├── DOKUMENTATION.md      diese Datei
+├── AGENTS.md             Verweis auf diese Datei (für Agenten, wird NICHT verteilt)
+├── .github/ISSUE_TEMPLATE/  Vorlage für Issues (1.5)
+├── .gitignore            schließt persönliche Configs, app/, python/ aus
+├── README.md             Kurzfassung für Menschen (Installation, Bedienung)
+├── Windows_installieren.bat   Installer Windows (ruft installer/install_windows.ps1)
+├── Linux_installieren.sh      Installer Linux
+├── installer/
+│   ├── install_windows.ps1    eigentlicher Windows-Installer (PowerShell 5.1, nur ASCII-Text)
+│   ├── mst_exe_entpacken.py   entpackt die PyInstaller-exe der Windows-App
+│   └── pakete_bauen.py        baut die zip-Pakete nach dist/
+├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
+└── mods/
+    ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
+    └── teilpunktemod/    Teilpunkte-Mod (Abschnitt 8)
+```
+
+| Was | Pfad |
+|-----|------|
+| App (Bytecode, `main.pyc`, `app.kv`) | `~/.local/share/mst-lernapp/app` |
+| Python der App (venv, Python 3.11) | `~/.local/share/mst-lernapp/venv/bin/python` |
+| Pakete zum Weitergeben | `dist/` im Repository |
+| Starter | `~/.local/bin/mst-lernapp` → ruft `MSTModloader.py` mit dem venv-Python auf |
+| Menüeintrag | `~/.local/share/applications/mst-lernapp.desktop` |
+| Nutzerdaten (**nicht für Tests!**) | `~/Documents/MST_Lernapp` (`statistics/progress.json` u. a.) |
+| Sicherung (**nie verändern**) | `~/Documents/MST_Lernapp_Backup_2026-12-27/` |
+| Kivy-Logs | `~/.kivy/logs/` |
+| App-Log | `<Datenordner>/statistics/mst_lernapp_current.log` |
+
+Das System-Python (Fedora) ist **nicht** 3.11 und kann die `.pyc`-Dateien nicht laden.
+Immer das venv-Python verwenden.
+
+---
+
+## 3. Ablauf beim Start (`main()` in `MSTModloader.py`)
+
+1. `loader_config.json` lesen; fehlt sie, mit Standardwerten anlegen. Fehlerhaftes JSON → Meldung, Abbruch.
+2. Ist das laufende Python nicht das in `python` eingetragene, startet sich der Loader einmal damit neu
+   (`os.execv`, Schutz gegen Schleifen über die Umgebungsvariable `_MSTMODLOADER_REEXEC`).
+3. Kommandozeilen-Optionen `--ordner`, `--loader` werden behandelt (danach Ende).
+4. `sync_mod_config()`: `mod_config.json` mit `mods/` abgleichen.
+5. `--mods`, `--mod` werden behandelt (danach Ende).
+6. Nur Windows: Ist `app_exe` gesetzt und hat sich die exe geändert (Pfad, Größe, Änderungszeit
+   gegenüber `app/mst_entpackt.json`) oder fehlt `app/main.pyc`, wird die exe neu entpackt
+   (erst nach `app.neu`, dann ausgetauscht).
+7. Prüfen, dass `<app_ordner>/main.pyc` existiert; sonst Meldung (Linux `notify-send`, Windows
+   Meldungsfenster) und Abbruch.
+8. `chdir` in den App-Ordner, App-Ordner vorne in `sys.path`, `sys.argv = [main.pyc]`. Ist der
+   App-Ordner eine entpackte Windows-App (`mst_entpackt.json` vorhanden), wird die PyInstaller-Umgebung
+   nachgebildet: `sys.frozen = True`, `sys._MEIPASS = app_ordner`, DLL-Suchpfad, und die Laufzeit-Hooks
+   `pyi_rth_kivy`, `pyi_rth_gstreamer`, `pyi_rth_pywintypes`, `pyi_rth_pythoncom` aus `app/_rthooks/`.
+9. Wenn `loader_aktiv`: `import logger` (gleiche Import-Reihenfolge wie `main.pyc`), dann jede Mod mit
+   `"laden": true` **alphabetisch nach Ordnername** laden und `install(api)` aufrufen
+   (bei `--ohne-mods` keine). Fehler → protokollieren, Mod nicht zählen, weitermachen.
+10. `Clock.schedule_once(..., 0)` meldet eine Funktion an, die direkt nach `MSTLernapp.build()` läuft:
+   Fußzeile ergänzen, dann alle `api.nach_app_start`-Funktionen.
+11. `runpy.run_path(main.pyc, run_name="__main__")` – die App läuft wie im Original.
+
+---
+
+## 4. Konfiguration
+
+Beide Dateien sind JSON. Der Schlüssel `_hinweis` ist nur ein Kommentar.
+
+### 4.1 `loader_config.json`
+
+```json
+{
+  "_hinweis": "...",
+  "app_ordner": "~/.local/share/mst-lernapp/app",
+  "python": "~/.local/share/mst-lernapp/venv/bin/python",
+  "loader_aktiv": true
+}
+```
+
+| Schlüssel | Bedeutung |
+|-----------|-----------|
+| `app_ordner` | Ordner mit `main.pyc`. Bei mehreren installierten Versionen wird hier die gewünschte gewählt. `~` und `$VAR` erlaubt. |
+| `python` | Interpreter für diese App. Linux: Python 3.11 mit kivy, kivymd, openpyxl, plyer, pillow. Windows: `python\pythonw.exe` der Installation (Python 3.12.10, ohne Konsole). |
+| `app_exe` | nur Windows: Original-exe, aus der `app_ordner` entpackt wird (siehe Startablauf, Schritt 6). |
+| `loader_aktiv` | `true`: Mods laden + Statuszeile. `false`: App startet völlig normal, ohne Mods und ohne Statuszeile. |
+
+Die Umgebungsvariable **`MST_LERNAPP_DIR`** hat Vorrang vor `app_ordner` (für Tests unverzichtbar,
+weil ein umgeleitetes `HOME` sonst auch den App-Pfad `~/...` umleitet).
+
+### 4.2 `mod_config.json`
+
+```json
+{
+  "_hinweis": "...",
+  "mods": {
+    "teilpunktemod": {
+      "laden": true,
+      "version": "1.1",
+      "beschreibung": "Teilpunkte einzeln abhaken (Lernen und Klausur-Bewertung)"
+    }
+  }
+}
+```
+
+Bei **jedem** Start (auch bei `--mods`, `--mod`) wird die Datei an `mods/` angepasst:
+
+- neue Mod-Ordner → eingetragen mit `"laden": true`
+- Ordner entfernt → Eintrag gelöscht
+- `laden` bestehender Mods bleibt erhalten
+- `version`/`beschreibung` werden aus `mod.py` übernommen (nur Information)
+
+Als Mod gilt jeder Ordner in `mods/` mit einer Datei `mod.py`, dessen Name nicht mit `_` oder `.` beginnt.
+
+---
+
+## 5. Eine Mod schreiben
+
+### 5.1 Grundgerüst
+
+```python
+NAME = "Meine Mod"               # optional
+VERSION = "1.0"                  # optional, erscheint in mod_config.json
+BESCHREIBUNG = "Was sie tut"     # optional, erscheint in mod_config.json
+
+
+def install(api):
+    learnscreen = api.modul("learnscreen")
+
+    def show_question(original, self, *args, **kwargs):
+        result = original(self, *args, **kwargs)   # Original zuerst
+        api.log.info("Frage angezeigt")            # dann ergänzen
+        return result
+
+    api.wrap(learnscreen.LearnScreen, "show_module_question", show_question)
+    api.nach_app_start(lambda app: api.log.info("App läuft"))
+```
+
+- `NAME`/`VERSION`/`BESCHREIBUNG` müssen **einfache Zeichenketten-Literale** auf oberster Ebene sein:
+  der Loader liest sie per `ast`, ohne die Mod auszuführen.
+- `install` wird **einmal vor dem App-Start** aufgerufen. Zu diesem Zeitpunkt gibt es noch keine
+  App-Instanz und keine Widgets: nur Hüllen anmelden. Alles, was die laufende App braucht, gehört in
+  `api.nach_app_start` oder in die Hüllen selbst.
+- `install()` ohne Parameter ist auch erlaubt (dann ohne `api`).
+
+### 5.2 Mehrere Dateien, eigene Daten
+
+`mod.py` wird als Paket `lernapp_mods.<ordnername>` geladen; relative Importe funktionieren:
+
+```python
+from .hilfen import formatiere          # mods/meinemod/hilfen.py
+DATEN = api.ordner / "daten" / "werte.json"
+```
+
+Statische Daten der Mod gehören in den Mod-Ordner (`api.ordner`). Laufzeitdaten (z. B. gespeicherte
+Auswahlen des Nutzers) gehören in den Datenordner der App (`api.daten_ordner() / "statistics" / ...`),
+damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
+
+### 5.3 Schnittstelle `api` (Klasse `ModAPI`)
+
+| Aufruf | Zweck |
+|--------|-------|
+| `api.name` | Ordnername der Mod |
+| `api.ordner` | Ordner der Mod (`pathlib.Path`) |
+| `api.app_ordner` | Ordner der gestarteten App |
+| `api.loader_version` | z. B. `"2.1"` |
+| `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
+| `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
+| `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (5.4); gibt das bisherige Original zurück |
+| `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
+| `api.app()` | laufende `MDApp` oder `None` |
+| `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
+| `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
+
+### 5.4 `api.wrap` im Detail
+
+```python
+def huelle(original, *args, **kwargs):
+    ...                                # vorher
+    ergebnis = original(*args, **kwargs)
+    ...                                # nachher
+    return ergebnis
+
+api.wrap(ziel, "name", huelle)
+```
+
+- `ziel`: Klasse oder Modul. `"name"`: Attribut darin.
+- Methoden: `args[0]` ist `self`. `classmethod`: `args[0]` ist die Klasse (wird erkannt und
+  beibehalten). `staticmethod` und Modulfunktionen ebenfalls unterstützt.
+- **Mehrere Mods an derselben Stelle** werden verschachtelt; die alphabetisch spätere Mod liegt außen.
+  Ruft eine Hülle `original` nicht auf, werden die inneren Hüllen (anderer Mods) übersprungen.
+
+#### Fehlerverhalten
+
+- Wirft die Hülle eine Exception, wird sie mit Traceback protokolliert. Dann: Wurde `original`
+  schon aufgerufen, wird dessen Ergebnis zurückgegeben, sonst wird `original` jetzt aufgerufen.
+  Wirft das **Original** einen Fehler, wird er unverändert an die App weitergegeben, genau wie ohne
+  Mod (die App reagiert also wie gewohnt darauf). Fängt die Hülle den Fehler des Originals selbst ab
+  und behandelt ihn, gilt das Ergebnis der Hülle. Wirft sie danach einen *anderen* Fehler, wird dieser
+  protokolliert und der ursprüngliche Fehler des Originals weitergegeben (seit Loader 2.1).
+- Wirft `install` eine Exception, wird die Mod nicht gezählt – **aber bereits angemeldete Hüllen
+  und `nach_app_start`-Funktionen bleiben aktiv.** Darum in `install` erst alles Fehleranfällige,
+  dann die `api.wrap`-Aufrufe.
+- Halb ausgeführte Hüllen können Zustand hinterlassen. Hüllen so schreiben, dass ein Fehler nach
+  `original(...)` keinen inkonsistenten Zustand erzeugt.
+
+#### Falle: `from modul import funktion`
+
+Übernimmt ein App-Modul eine Funktion per `from x import f`, hat es eine eigene Referenz. Dann
+**beide** Stellen umhüllen. Bekannter Fall: `learnscreen` importiert `reset_selection` aus `answer_item`.
+
+```python
+api.wrap(answer_item, "reset_selection", huelle)
+api.wrap(learnscreen, "reset_selection", huelle)
+```
+
+Prüfen: `learnscreen.reset_selection is answer_item.reset_selection` (vor dem Umhüllen) → `True`
+bedeutet, dass es eine zweite Referenz gibt.
+
+### 5.5 Muster
+
+- **Punkte ändern:** `AnswerItem.get_awarded_points` ist die zentrale Stelle; `calculate_total_points`,
+  Fortschritt, Statistik und „schwierige Fragen“ bauen darauf auf. Wer dort ansetzt, bekommt alle
+  Auswertungen automatisch richtig.
+- **Widgets ergänzen:** Methode umhüllen, die die Widgets baut (z. B. `LearnScreen._display_answer_items`),
+  zuerst `original` aufrufen, danach eigene Widgets in den Container einfügen. KivyMD-Widgets und
+  `app.theme_cls`-Farben verwenden, damit es zum Stil passt; Breiten an die Containerbreite binden,
+  damit nichts aus dem Bild ragt.
+- **Gespeicherte Objekte erweitern:** `to_dict`/`from_dict` umhüllen und eigene Schlüssel ergänzen.
+  Die App liest Schlüssel mit `.get` und ignoriert unbekannte (genutzt für `KlausurVersuch`).
+- **Text im Hauptmenü:** `app.footer_version_text` wird nur einmal in `build()` gesetzt; das Label bricht
+  nicht um → neue Zeile mit `\n` anhängen (so macht es der Loader).
+
+---
+
+## 6. Die App verstehen
+
+Es gibt keinen Quelltext, nur `.pyc` (Python 3.11, Magic `a70d`). Untersuchen mit dem venv-Python,
+im App-Ordner, mit umgeleitetem `HOME`:
+
+```bash
+APP=~/.local/share/mst-lernapp; cd $APP/app
+HOME=/tmp/testhome KIVY_NO_ARGS=1 $APP/venv/bin/python -c "
+import sys, inspect; sys.path.insert(0, '.')
+import learnscreen
+for n, f in vars(learnscreen.LearnScreen).items():
+    if callable(f): print(n, inspect.signature(f))"
+```
+
+Ablauf einer Methode: `import dis; dis.dis(learnscreen.LearnScreen._display_answer_items)`.
+`main.pyc` lässt sich nicht importieren (startet die App); Klassen darin per
+`marshal.loads(open('main.pyc','rb').read()[16:])` + `dis` untersuchen. Das System-`dis` (andere
+Python-Version) scheitert an 3.11-Bytecode – immer das venv-Python nehmen.
+
+### 6.1 Module (App 2.3.2)
+
+`main` (App-Klasse `MSTLernapp`), `learnscreen`, `klausurscreen`, `answer_item`, `question`,
+`questionpool`, `progress`, `filtering`, `klausur`, `learn_module`, `topic_learner`, `session`,
+`settings`, `app_config`, `file_system_handler`, `excel_to_json`, `chapterscreen`, `progresscreen`,
+`searchscreen`, `learnfilterscreen`, `widget_utils`, `logger`. Layout: `app.kv`.
+
+### 6.2 Wichtige Stellen (verifiziert für 2.3.2)
+
+| Stelle | Inhalt |
+|--------|--------|
+| `answer_item.AnswerItem` | Dataclass `text`, `points` (float oder Liste), `is_selected`; Methoden `toggle`, `get_awarded_points` |
+| `answer_item.calculate_total_points(items)` | Summe von `get_awarded_points` |
+| `answer_item.reset_selection(items)` | auch als `learnscreen.reset_selection` importiert |
+| `question.Question` | Dataclass `kap_nr`, `kap_titel`, `thema_nr`, `thema_titel`, `frage`, `antworten`, `punkte_max`, `punkte_detail`, `id`, `fragenskizze`, `musterskizze` |
+| `progress.Progress.record_attempt(question, is_correct, points_awarded, selected_indices=None)` | speichert einen Versuch; `selected_indices` ist eine Liste von bool |
+| `progress.Progress.get_entry(question)` | `ProgressEntry` (`maximum`, `score` (Liste), `last_marked`, `last_marked_time`, `selected_answer_indices`, `user_notes`) |
+| `LearnScreen._display_answer_items(question)` | baut die Antwortzeilen in `answer_items_layout`; Checkboxen in `answer_checkbox_widgets` |
+| `LearnScreen._sync_answer_item_row` | Labelbreite = Zeilenbreite − Checkbox − dp(24) |
+| `LearnScreen.record_module_answer_and_next` / `record_topic_answer_and_next` | übernehmen die Antwort in den Fortschritt (Lernen / Themen-Lernen) |
+| `LearnScreen.show_module_question` / `show_module_answer` (bzw. `show_topic_*`) | Frage/Antwort anzeigen |
+| `klausur.KlausurFrage` | Dataclass u. a. `frage_id`, `antworten`, `punkte_detail`, `punkte_max`, `selected` (bool-Liste), `awarded` |
+| `klausur.KlausurVersuch.to_dict` / `from_dict` (classmethod) | Speichern/Laden eines Klausurversuchs |
+| `KlausurReviewScreen._show_loesung_items(kf)` | baut die Bewertungszeilen in `ids.loesung_items_container` |
+| `KlausurReviewScreen._berechne_checkbox_punkte(kf)` | Punkte aus den Häkchen |
+| `MSTLernapp` (in `main.pyc`) | u. a. `progress`, `qpool`, `all_questions_list`, `fsh` (`fsh.ret_directory` = Datenordner), `footer_version_text`, `current_learn_module`, `current_topic_learner`, `start_learn_session(...)`, `start_topic_learning_session(...)`, `root` (ScreenManager: `learn`, `klausur_review`, …) |
+
+---
+
+## 7. Testen
+
+### 7.1 Testumgebung (Pflicht)
+
+```bash
+S=/tmp/mst-test                                   # Agenten: eigenes Scratchpad verwenden
+APP=~/.local/share/mst-lernapp
+ML="$HOME/Documents/Uni Hannes Blum/WS 2026/MST: Prozesse & Bauelemente/Lernapp/MSTModloader"
+rm -rf $S/home && mkdir -p $S/home/Documents
+cp -a ~/Documents/MST_Lernapp $S/home/Documents/   # Kopie der Nutzerdaten
+
+KIVY_NO_ARGS=1 HOME=$S/home MST_LERNAPP_DIR=$APP/app \
+  $APP/venv/bin/python "$ML/MSTModloader.py"
+```
+
+- `HOME` umleiten → App liest und schreibt nur die Kopie.
+- `MST_LERNAPP_DIR` setzen, weil `app_ordner` mit `~` sonst ins Test-HOME zeigt.
+- `KIVY_NO_ARGS=1`, weil Kivy beim Import `sys.argv` auswertet.
+- Ein grafisches Display wird gebraucht (die App öffnet ein Fenster).
+
+### 7.2 Automatisierte Tests
+
+Ein Testskript startet den Loader per `runpy` und steuert die App mit zeitversetzten `Clock`-Aufrufen.
+Ergebnisse als JSON schreiben, Screenshots mit `Window.screenshot`:
+
+```python
+import json, os, runpy, sys, traceback
+from kivy.clock import Clock
+R = {}
+
+def at(t):
+    def deco(fn):
+        def run(dt):
+            try: fn()
+            except Exception: R.setdefault("errors", []).append(traceback.format_exc())
+        Clock.schedule_once(run, t); return fn
+    return deco
+
+def app():
+    from kivymd.app import MDApp
+    return MDApp.get_running_app()
+
+@at(2)
+def pruefen():
+    a = app()
+    R["footer"] = a.footer_version_text
+    from filtering import SortType
+    a.start_learn_session(["all"], [SortType.CATALOG_ASC], [])   # Kategorien leer lassen!
+    sc = a.root.get_screen("learn"); sc.show_module_question(); sc.show_module_answer()
+    R["punkte"] = sc.ids.single_points_label.text
+
+@at(4)
+def ende():
+    from kivy.core.window import Window
+    Window.screenshot(name=os.environ["OUT"] + "/bild.png"); app().stop()
+
+try:
+    sys.argv = [os.environ["LOADER"]]
+    runpy.run_path(os.environ["LOADER"], run_name="__main__")
+finally:
+    json.dump(R, open(os.environ["OUT"] + "/ergebnis.json", "w"), ensure_ascii=False, indent=1, default=str)
+```
+
+Aufruf wie in 7.1 plus `OUT=$S LOADER="$ML/MSTModloader.py"`, Skript mit `python -I` starten.
+
+Hinweise:
+- Der Kategorienfilter der App ist ein **UND-Filter** – mit mehreren Kategorien findet sie oft keine Fragen.
+- Checkboxen per `cb.active = True/False` setzen; das löst dieselben Ereignisse aus wie ein Klick.
+- `Window.screenshot(name="x/bild.png")` speichert als `x/bild0001.png` (Kivy hängt eine Nummer an).
+- Screenshots direkt nach einem Bildschirmwechsel können Animationen zeigen (z. B. fehlende Checkboxen) – etwas später aufnehmen.
+- Die Snackbar kann die Fußzeile verdecken.
+
+### 7.3 Checkliste
+
+- [ ] Funktion der Mod in Lernen, Themen-Lernen und ggf. Klausur-Bewertung
+- [ ] Fortschritt/Statistik: `a.progress.get_entry(q).score[-1]` stimmt nach `record_*_answer_and_next`
+- [ ] Fußzeile zählt richtig (`0 Mods`, `1 Mod`, `2 Mods`), kaputte Mods werden nicht gezählt
+- [ ] `--ohne-mods` und `loader_aktiv: false` liefern die unveränderte App
+- [ ] Zusammenspiel mit `teilpunktemod` (beide aktiv)
+- [ ] Log ohne `Fehler in Huelle` (`grep -r "Fehler in Huelle\|nicht geladen" ~/.kivy/logs/`)
+- [ ] schmales Fenster (z. B. 420 px Breite): nichts ragt aus dem Bild, Texte umbrechen
+
+### 7.4 Echte Daten prüfen
+
+```bash
+python3 -c "
+import json
+B='$HOME/Documents/MST_Lernapp_Backup_2026-12-27/MST_Lernapp_Daten/statistics/progress.json'
+a=json.load(open(B)); b=json.load(open('$HOME/Documents/MST_Lernapp/statistics/progress.json'))
+[d.pop('updated_at',None) for d in (a,b)]; print('gleich wie Sicherung:', a==b)"
+```
+
+`False` ist nicht automatisch ein Fehler: Der Nutzer lernt mit der App, Änderungen können von ihm
+stammen. Zeitstempel der Datei und das App-Log (`Antwort übernommen`) zeigen, wann geschrieben wurde.
+Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist (Dateizeiten vorher/nachher vergleichen).
+
+---
+
+## 8. Bestehende Mod: `teilpunktemod`
+
+Bei Antworten, deren Punkte im Fragenkatalog als Summe notiert sind (z. B. „0,5 + 0,5“), zeigt die Mod
+unter der Antwort eingerückte Checkboxen je Teilpunkt mit Beschreibung (212 Antworten, 569 Teilpunkte).
+
+- Haken an der Antwort setzt alle Teilpunkte; alle Teilpunkte gesetzt ⇔ Antwort-Haken gesetzt.
+- Umhüllt: `AnswerItem.get_awarded_points`, `reset_selection` (in `answer_item` **und** `learnscreen`),
+  `LearnScreen._display_answer_items`, `record_module_answer_and_next`, `record_topic_answer_and_next`,
+  `KlausurReviewScreen._show_loesung_items`, `_berechne_checkbox_punkte`,
+  `KlausurVersuch.to_dict`/`from_dict`.
+- Teilpunktzeilen haben das Attribut `row.teilpunkt_zeile = True` (zum Erkennen in Tests/anderen Mods).
+- Speichert Auswahlen in `<Datenordner>/statistics/teilpunkte_auswahl.json`, bei Klausuren im Versuch
+  unter `teilpunkte_auswahl`.
+- Dateien: `daten/teilpunkte.json` (Beschreibungen), `daten/... - mit Teilpunkten.xlsx` (Katalog-Kopie
+  mit Spalte „Teilpunkte (Mod)“), `quelle/labels.py` (Beschreibungen zum Bearbeiten),
+  `quelle/build_teilpunkte.py` (erzeugt `daten/` neu).
+- xlsx nur per XML-Patch schreiben, **nicht mit openpyxl speichern** (verwirft EMF/WMF-Grafiken).
+- Begriffe stammen, wo vorhanden, aus den Unterstreichungen im Fragenkatalog-PDF; die übrigen wurden
+  aus den Musterlösungen abgeleitet. Ändert sich der Fragenkatalog, müssen `labels.py` und `daten/`
+  angepasst werden.
+
+Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod zusammen getestet werden.
+
+---
+
+## 9. Bedienung
+
+- Menüeintrag „MST Lernapp“, Rechtsklick: *Ohne Mods starten*, *MSTModloader ein/aus*, *Mod-Ordner öffnen*
+- Terminal (`mst-lernapp` = `MSTModloader.py` mit venv-Python):
+
+| Befehl | Wirkung |
+|--------|---------|
+| `mst-lernapp` | App mit Mods starten |
+| `mst-lernapp --ohne-mods` | einmalig ohne Mods (Statuszeile: `0 Mods geladen`) |
+| `mst-lernapp --mods` | Status von Loader und Mods |
+| `mst-lernapp --mod NAME an\|aus\|umschalten` | `laden` einer Mod setzen |
+| `mst-lernapp --loader an\|aus\|umschalten` | `loader_aktiv` setzen |
+| `mst-lernapp --ordner` | Loader-Ordner im Dateimanager öffnen |
+| `MSTModloader.py --einrichten --app ORDNER --python PY [--app-exe EXE]` | Konfiguration setzen, unter Windows mit Entpacken (benutzen die Installer) |
+
+Auf dem Rechner des Entwicklers heißt der Starter `mst-lernapp` (Loader im Uni-Ordner). Über die
+Installer eingerichtete Systeme haben `mst-lernapp-mods` (Linux) bzw. Verknüpfungen (Windows).
+
+---
+
+## 10. Fehlersuche
+
+| Symptom | Ursache / Lösung |
+|---------|------------------|
+| Meldung „keine Lernapp (main.pyc) gefunden“ | `app_ordner` in `loader_config.json` prüfen (bzw. `MST_LERNAPP_DIR`) |
+| „… ist fehlerhaft“ beim Start | JSON-Syntaxfehler in einer Config; korrigieren oder löschen (wird neu angelegt) |
+| Mod fehlt in der Zählung | Log: `[MSTModloader] <name> nicht geladen` mit Traceback |
+| Mod wirkt nicht, App läuft | Log: `Fehler in Huelle fuer …`; oder Methode in neuer App-Version geändert |
+| `bad magic number` / Importfehler bei `.pyc` | falsches Python; venv-Python 3.11 verwenden |
+| „Keine Fragen gefunden“ | Kategorienfilter (UND-Verknüpfung) – Kategorien leer lassen |
+| Test schreibt in echte Daten | `HOME` nicht umgeleitet – sofort abbrechen, mit Sicherung vergleichen |
+| Installer: „Keine MST-Lernapp gefunden“ | Windows: exe noch in ihrer zip oder in einem nicht durchsuchten Ordner (Suchtiefe 3). Linux: kein Ordner mit `main.pyc` + `app.kv` oder kein passendes Python mit kivy/kivymd |
+| Windows: App startet nicht, kein Fenster | `pythonw.exe` zeigt keine Fehler. Zum Ansehen mit `python\python.exe MSTModloader.py` aus einer Eingabeaufforderung starten |
+
+---
+
+## 11. Installation und Verteilung
+
+### 11.1 Was verteilt wird
+
+| Paket | Inhalt |
+|-------|--------|
+| `MSTModloader-<version>-Windows.zip` | `MSTModloader.py`, `README.md`, `DOKUMENTATION.md`, `Windows_installieren.bat`, `installer/install_windows.ps1`, `installer/mst_exe_entpacken.py`, `mods/_vorlage`. **Nicht** enthalten: `AGENTS.md`, Konfigurationsdateien, Mods |
+| `MSTModloader-<version>-Linux.zip` | wie Windows, aber mit `Linux_installieren.sh` statt der Windows-Skripte |
+| `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
+
+### 11.2 Was die Installer tun
+
+Beide Installer suchen eine vorhandene App, brechen ohne Fund ab, nehmen bei mehreren die erste
+gefundene und tragen sie mit `MSTModloader.py --einrichten` in `loader_config.json` ein. Ist der
+MSTModloader schon installiert, wird er **aktualisiert**: Programmdateien werden ersetzt, installierte
+Mods und `mod_config.json` bleiben, in `loader_config.json` werden nur `app_ordner`, `python` und
+`app_exe` neu gesetzt (`loader_aktiv` bleibt). Unter Windows wird Python nicht erneut geladen.
+
+**Windows** (`Windows_installieren.bat` → `installer/install_windows.ps1`, Ziel `%LOCALAPPDATA%\MSTModloader`):
+1. Suche nach `MSTLernapp*.exe` (Tiefe 3) in: Paketordner und dessen Elternordner, Desktop, Downloads,
+   Dokumente, OneDrive, `%LOCALAPPDATA%\Programs`, Programme, Programme (x86), Benutzerordner.
+   Innerhalb eines Ortes alphabetisch, der erste Treffer zählt.
+2. Dateien kopieren.
+3. Python 3.12.10 embeddable von python.org laden (SHA-256 fest im Skript) nach `python\`, falls nicht vorhanden.
+4. `python\python.exe MSTModloader.py --einrichten --app app --python python\pythonw.exe --app-exe <exe>`:
+   entpackt die exe nach `app\`.
+5. Verknüpfungen: Desktop + Startmenüordner „MST Lernapp Mods“ (mit Mods, ohne Mods, Loader ein-aus,
+   Mod-Ordner öffnen); Symbol aus der exe.
+
+Warum Entpacken? Die Windows-App ist eine PyInstaller-onefile-exe (Python 3.12.10, Kivy, KivyMD, SDL2
+usw. eingebaut). In eine laufende exe kann man keinen Code einschleusen. `mst_exe_entpacken.py` liest
+das CArchive der exe: Binärdateien und Daten werden kopiert, Module aus dem PYZ-Archiv als `.pyc`
+geschrieben (ohne Standardbibliothek, die liefert das Python von python.org in identischer Version),
+das Hauptskript wird `main.pyc`, die Laufzeit-Hooks landen in `_rthooks/`. Die exe wird nur gelesen.
+
+**Linux** (`Linux_installieren.sh`, Ziel `~/.local/share/MSTModloader`):
+1. Kandidaten: `~/.local/share/mst-lernapp/app`, `/opt/mst-lernapp/app`, dann Ordner mit `main.pyc`
+   (Tiefe 4) in `~/.local/share`, `~/Applications`, `~/Apps`, `~/.local/opt`, `/opt`, `~`.
+   Gültig nur mit `app.kv` und `learnscreen.pyc` **und** einem Python, dessen Bytecode-Magic zu
+   `main.pyc` passt und das `kivy` + `kivymd` importieren kann (`../venv`, `venv`, `../.venv`,
+   `python3.11`–`python3.13`, `python3`).
+2. Dateien kopieren, `--einrichten`, Starter `~/.local/bin/mst-lernapp-mods`, Menüeintrag
+   `mst-lernapp-mods.desktop` (Aktionen wie beim Original). Ein bestehender Starter `mst-lernapp`
+   wird nicht angefasst.
+
+Eine offizielle Linux-Version der App gibt es nicht; auf dem Entwicklerrechner wurde sie aus dem APK
+(Python-3.11-Bytecode) mit einer passenden venv eingerichtet.
+
+### 11.3 Pakete bauen
+
+```bash
+cd MSTModloader && python3 installer/pakete_bauen.py            # Loader + teilpunktemod
+python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods
+```
+
+Ausgabe nach `dist/` (wird mit eingecheckt), Dateinamen mit `LOADER_VERSION` bzw. `VERSION` der Mod. `.bat`/`.ps1`
+erhalten Windows-Zeilenenden, `.sh` das Ausführrecht. Neue Dateien, die mit dem Loader verteilt werden
+sollen, in `GEMEINSAM` bzw. `PLATTFORMEN` eintragen.
+
+### 11.4 Teststand Windows
+
+Auf dem Entwicklerrechner (Linux, ohne Wine) geprüft: Entpacken der echten exe, automatisches
+Neu-Entpacken, nachgebildete PyInstaller-Umgebung (`frozen`, `_MEIPASS`, Kivy-Pfade, Hooks), Import
+von App-Modulen aus dem entpackten Ordner unter Python 3.12, dass alle weggelassenen
+Standardbibliotheks-Module im embeddable Python enthalten sind, die Prüfsumme des Python-Downloads.
+**Nicht** geprüft: der PowerShell-Installer selbst und der tatsächliche Start der App unter Windows.
+Wer das auf Windows testet: zuerst `python\python.exe MSTModloader.py` in einer Eingabeaufforderung
+starten, damit Fehler sichtbar sind.
+
+---
+
+MSTModloader, Teilpunkte-Mod und Dokumentation wurden von **Claude** und **Hannes** erstellt.
