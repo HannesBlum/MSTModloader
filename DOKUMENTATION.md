@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) nur teilweise, siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
+Loader-Version 2.1 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe), siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
 [Abschnitt 1](#1-eine-mod-schreiben).
@@ -195,9 +195,12 @@ unter der Antwort eingerückte Checkboxen je Teilpunkt mit Beschreibung (212 Ant
 den Daten; die App zeigt davon 211 Antworten mit 566 Teilpunkten, weil sie eine Frage in 15.9 gar nicht
 lädt, Issue #14).
 
-Die Mod braucht nur `daten/teilpunkte.json` und den **originalen**, in die App importierten Katalog; die
-xlsx-Kopie ist nur zum Nachlesen. Geprüft (teilpunktemod 1.2): frischer Datenordner mit nur dem
-Original-Katalog, für alle 329 Fragen stehen unter jeder Antwort genau ihre Teilpunkte mit Beschreibung.
+**Funktioniert nur mit der mitgelieferten xlsx:** Die Mod braucht die xlsx-Kopie aus `daten/`, die die
+Teilpunkte beinhaltet. Sie muss in die App importiert werden.
+
+**Installation:** die zip in den Ordner `mods/` des MSTModloaders entpacken, sodass
+`mods/teilpunktemod/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch eingetragen und
+geladen, danach die xlsx aus `daten/` in der App importieren. Zum Entfernen den Ordner löschen.
 
 - Haken an der Antwort setzt alle Teilpunkte; alle Teilpunkte gesetzt ⇔ Antwort-Haken gesetzt.
 - Umhüllt: `AnswerItem.get_awarded_points`, `reset_selection` (in `answer_item` **und** `learnscreen`),
@@ -208,7 +211,7 @@ Original-Katalog, für alle 329 Fragen stehen unter jeder Antwort genau ihre Tei
 - Speichert Auswahlen in `<Datenordner>/statistics/teilpunkte_auswahl.json`, bei Klausuren im Versuch
   unter `teilpunkte_auswahl`.
 - Dateien: `daten/teilpunkte.json` (Beschreibungen), `daten/... - mit Teilpunkten.xlsx` (Katalog-Kopie
-  mit Spalte „Teilpunkte (Mod)“), `quelle/labels.py` (Beschreibungen zum Bearbeiten),
+  mit Spalte „Teilpunkte (Mod)“, wird in die App importiert), `quelle/labels.py` (Beschreibungen zum Bearbeiten),
   `quelle/build_teilpunkte.py` (erzeugt `daten/` neu).
 - xlsx nur per XML-Patch schreiben, **nicht mit openpyxl speichern** (verwirft EMF/WMF-Grafiken).
 - Begriffe stammen, wo vorhanden, aus den Unterstreichungen im Fragenkatalog-PDF; die übrigen wurden
@@ -334,9 +337,10 @@ Auf dem Entwicklerrechner (Linux, ohne Wine) geprüft: Entpacken der echten exe,
 Neu-Entpacken, nachgebildete PyInstaller-Umgebung (`frozen`, `_MEIPASS`, Kivy-Pfade, Hooks), Import
 von App-Modulen aus dem entpackten Ordner unter Python 3.12, dass alle weggelassenen
 Standardbibliotheks-Module im embeddable Python enthalten sind, die Prüfsumme des Python-Downloads.
-**Nicht** geprüft: der PowerShell-Installer selbst und der tatsächliche Start der App unter Windows.
-Wer das auf Windows testet: zuerst `python\python.exe MSTModloader.py` in einer Eingabeaufforderung
-starten, damit Fehler sichtbar sind.
+
+Auf echtem Windows hat der Nutzer getestet (Rückmeldung vom 28.12.2026): Es funktioniert alles wie
+gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTModloader.py` in einer
+Eingabeaufforderung starten, damit sie sichtbar sind.
 
 ---
 
@@ -666,7 +670,7 @@ Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weit
 
 **Versionen:** Loader 2.1 · teilpunktemod 1.2 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
 Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle vier Pakete am 28.12. neu
-gebaut und getestet).
+gebaut und getestet); die README und Doku in den Loader-Paketen sind älter als die im Repository.
 
 **Fertig und getestet:**
 - Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
@@ -675,20 +679,20 @@ gebaut und getestet).
   identische Antworten (#13)
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
-- Windows: Entpacken der exe und PyInstaller-Umgebung nur unter Linux geprüft (3.4)
+- Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
 - README mit Download-Links und Agenten-Prompt (Abschnitt 0 der README); Testsuite `tests/`
 
 **Offene Issues** (aktueller Stand immer mit `gh issue list`):
 
 | # | Thema | Was zu tun ist |
 |---|-------|----------------|
-| 4 | Windows nicht auf echtem Windows getestet | **Der Nutzer testet selbst** auf seinem Windows-PC. Auf seine Rückmeldung warten, gemeldete Fehler als Issues anlegen und beheben |
 | 5 | fehlschlagendes `install()` lässt Hüllen aktiv | Loader: Hüllen einer Mod sammeln und bei Fehler in `install()` zurücknehmen; Fix-Vorschlag im Issue |
 | 9 | neuer Katalog: geänderte Antworten verlieren Teilpunkte | erst bei neuem Katalog relevant: `quelle/build_teilpunkte.py` erneut ausführen |
 | 14 | App: gleiche Fragetexte überschreiben sich (15.9) | upstream; nur im Katalog oder per Mod lösbar, Vorschläge im Issue; nicht ohne Rückfrage angehen (ändert Fragen-IDs) |
 | 6, 7, 8 | Katalog-Inhalt (14.1, 14.2 Gleichungen als Bild, abgeleitete Beschriftungen) | inhaltlich, nur auf Wunsch |
 | 10 | App: Kategorienfilter UND-verknüpft | upstream, nur als Hinweis dokumentiert |
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
+| 15 | Testsuite: `topic` schlägt sporadisch fehl | Ursache unbekannt; Suite wiederholen, nächster Schritt im Issue |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).
@@ -697,7 +701,7 @@ gebaut und getestet).
 - `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
   bestehen – **die Historie wird nicht umgeschrieben** (Entscheidung vom 28.12.2026).
 - Das Repository bleibt privat; Download-Links funktionieren daher nur angemeldet.
-- Die xlsx-Kopie bleibt in der teilpunktemod-zip (nur zum Nachlesen, die Mod braucht sie nicht).
+- Die xlsx-Kopie bleibt in der teilpunktemod-zip (die Mod braucht sie, sie muss in die App importiert werden).
 
 ---
 
