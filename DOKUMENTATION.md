@@ -250,8 +250,8 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.0, braucht Loader 2.2). Ein oranger Rahmen markiert das
-aktuelle Element.
+App vollständig mit der Tastatur bedienen (Version 1.1, braucht Loader 2.2). Das aktuelle
+Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
 |-------|---------|
@@ -272,6 +272,9 @@ im Textfeld bewegen den Cursor; Pfeil rechts bei sichtbarer Lösung speichert wi
   Bedienelemente ist selbst ein Halt.
 - **Vorauswahl** (`vorauswahl`): beim Lernen „Antwort“, nach der Lösung das erste Kästchen, in der Klausur das
   Antwortfeld. In Dialogen nie eine Aktion wie „Löschen“, wenn es „Abbrechen“ o. Ä. gibt.
+- **Rand** (`rand`): liegt auf dem vorhandenen Rand des Widgets, mit dessen Radius und Farbe (`line_color`, bei Kästchen
+  und Symbolen deren Farbe). Elemente ohne eigenen Rand bekommen ihn in der Primärfarbe, Gefülltes (Buttons,
+  gesetzte Haken, eingeschaltete Schalter) mit etwas Abstand. So passt er auch zu hellem Design und anderen Farben (Wunsch des Nutzers).
 - **Dialoge** schirmen ab: Kürzel der App wirken nicht auf die Seite dahinter (App-Fehler #17).
 - Gehaltenes Enter oder links/rechts löst nur einmal aus.
 - Umhüllt: `MSTLernapp.show_dialog` (ergänzt die Übersicht von Strg+H). Tasten über `api.taste`.
@@ -729,7 +732,7 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.0 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.1 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
 Fragenkatalog vom 05.11.2026. **`dist/` ist älter als der Code:** Die Loader-Pakete enthalten
 Loader 2.1, für keyboardonly gibt es noch kein Paket. Neu bauen nur auf Anweisung.
 

@@ -1,7 +1,7 @@
 """Keyboardonly: die Lernapp vollstaendig ohne Maus bedienen.
 
-Ein Rahmen markiert das aktuelle Element (Button, Kaestchen, Schalter, Listeneintrag, Bild,
-Textfeld). Die Elemente werden auf jeder Seite und in jedem Dialog aus dem Widget-Baum
+Das aktuelle Element (Button, Kaestchen, Schalter, Listeneintrag, Bild,
+Textfeld) bekommt einen breiteren Rand in Form und Farbe der App. Die Elemente werden auf jeder Seite und in jedem Dialog aus dem Widget-Baum
 gelesen, es gibt keine festen Listen. Tastenbelegung: DOKUMENTATION.md, Abschnitt 2.2.
 """
 import re
@@ -9,7 +9,7 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.0"
+VERSION = "1.1"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
@@ -28,7 +28,6 @@ BLAETTERN = ("lern_bb_1", "lern_bb_4", "klausur_btn_zurueck", "klausur_btn_weite
 # Seiten, auf denen die Markierung beim Zurueckkommen dort steht, wo sie war
 MERKEN = ("main", "chapters", "search", "settings", "progress", "info")
 HARMLOS = re.compile(r"abbr|nein|zurück|schließen|weiter|ok\b", re.I)
-FARBE = (1, 0.5, 0, 1)
 
 
 class Navigator:
@@ -58,9 +57,10 @@ class Navigator:
         self._auto_bis = 0              # so lange wird die Vorauswahl nachgefuehrt
         self._maus = False
         self._fehler = False
+        self._letztes = None
         with Window.canvas.after:
-            self._farbe = Color(*FARBE[:3], 0)
-            self._linie = Line(width=dp(1.6), rounded_rectangle=(0, 0, 1, 1, 1))
+            self._farbe = Color(1, 1, 1, 0)
+            self._linie = Line(width=dp(1.5), rounded_rectangle=(0, 0, 1, 1, 1))
         Window.bind(on_touch_down=self._touch)
         Clock.schedule_interval(self.tick, 1 / 30)
 
@@ -205,7 +205,7 @@ class Navigator:
     def _abstand(self, w, sv, richtung):
         """Pixel, die w in dieser Richtung ausserhalb des sichtbaren Bereichs liegt (<= 0: sichtbar)."""
         _x, y, _r, o = self.rechteck(w)
-        _x, su, _r, so = self.rechteck(sv, False)
+        _x, su, _r, so = self.rechteck(sv)
         if o - y > sv.height:                   # hoeher als der Bereich: Anfang genuegt
             return su - o if richtung > 0 else y - so
         return su - y if richtung > 0 else o - so
@@ -256,20 +256,33 @@ class Navigator:
         self.markiere(ziel)
 
     # ---- Rahmen -----------------------------------------------------------
-    def rechteck(self, w, zeile=True):
-        """x, y, rechts, oben in Fensterkoordinaten; Kaestchen zaehlen mit ihrer ganzen Zeile."""
-        if zeile and isinstance(w, (self.Haken, self.Schalter)):
-            p = w.parent
-            for _ in range(2):
-                if p is None or p is self.window:
-                    break
-                if any(isinstance(c, self.Label) and not isinstance(c, self.Icon) and c.text for c in p.children):
-                    w = p
-                    break
-                p = p.parent
+    def rechteck(self, w):
+        """x, y, rechts, oben in Fensterkoordinaten."""
         x, y = w.to_window(w.x, w.y)
         r, o = w.to_window(w.right, w.top)
         return x, y, r, o
+
+    def rand(self, w):
+        """(Rechteck, Radius, Farbe) des breiteren Rands: moeglichst der eigene Rand des Widgets."""
+        dp, primaer = self.dp, self.app.theme_cls.primaryColor
+        x, y, r, o = self.rechteck(w)
+        if isinstance(w, self.Haken):               # das gezeichnete Kaestchen im 24er-Icon
+            mx, my, h = (x + r) / 2, (y + o) / 2, w.font_size * 0.36 + (dp(4) if w.active else 0)
+            return (mx - h, my - h, mx + h, my + h), dp(5 if w.active else 2), w.color
+        radius = getattr(w, "radius", None) or 0
+        radius = radius if isinstance(radius, (int, float)) else max(radius)
+        linie = getattr(w, "line_color", None)
+        voll = getattr(w, "style", None) == "filled" or isinstance(w, self.Schalter) and w.active
+        if linie and linie[3] > 0 and not voll:     # hat einen Rand: genau dort, gleiche Farbe
+            return (x, y, r, o), radius, linie
+        if isinstance(w, self.Text):
+            return (x, y, r, o), radius, primaer
+        if voll:                                    # Rand in Fuellfarbe braucht Abstand
+            a = dp(4)
+            return (x - a, y - a, r + a, o + a), radius + a, primaer
+        if isinstance(w, self.Icon):                # Symbolknopf: Farbe des Symbols
+            return (x, y, r, o), radius, w.color
+        return (x, y, r, o), radius or dp(8), primaer
 
     def tick(self, _dt=0):
         try:
@@ -307,22 +320,23 @@ class Navigator:
         if w is None or self._maus:
             self._farbe.a = 0
             return
-        x, y, r, o = self.rechteck(w)
+        (x, y, r, o), radius, farbe = self.rand(w)
         sv = self._vorfahr(w, self.Scroll)
         if sv is not None:
-            _x, su, _r, so = self.rechteck(sv, False)
+            _x, su, _r, so = self.rechteck(sv)
             y, o = max(y, su), min(o, so)
             if o - y < 2:
                 self._farbe.a = 0
                 return
-        a = self.dp(2)
-        x, y = max(x - a, a), max(y - a, a)
-        r, o = min(r + a, self.window.width - a), min(o + a, self.window.height - a)
-        neu = (x, y, max(r - x, 1), max(o - y, 1), self.dp(6))
-        if neu != getattr(self, "_letztes", None):
+        a = self.dp(1.5)                        # halbe Strichbreite, am Fensterrand nichts abschneiden
+        x, y = max(x, a), max(y, a)
+        r, o = min(r, self.window.width - a), min(o, self.window.height - a)
+        b, h = max(r - x, 1), max(o - y, 1)
+        neu = (x, y, b, h, max(min(radius, b / 2, h / 2), 1))
+        if neu != self._letztes:
             self._letztes = neu
             self._linie.rounded_rectangle = neu
-        self._farbe.a = 1
+        self._farbe.rgba = farbe
 
     def _touch(self, *_a):
         self._maus = True                       # Maus benutzt: Rahmen bis zur naechsten Taste weg

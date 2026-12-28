@@ -153,7 +153,7 @@ Beim nächsten Start wird die Mod automatisch eingetragen und geladen, dann noch
 
 ## 4. Keyboardonly (keyboardonly)
 
-Die App vollständig ohne Maus bedienen. Ein oranger Rahmen zeigt, welches Element gerade ausgewählt ist.
+Die App vollständig ohne Maus bedienen. Das ausgewählte Element hat einen breiteren Rand in der Farbe der App.
 
 | Taste | Wirkung |
 |-------|---------|
