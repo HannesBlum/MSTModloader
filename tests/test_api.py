@@ -1,4 +1,4 @@
-"""Prueft ModAPI.wrap (Fehlerverhalten, classmethod/staticmethod, Verschachtelung). Aufruf: python3 tests/test_api.py MSTModloader.py"""
+"""Prueft ModAPI.wrap (Fehlerverhalten, classmethod/staticmethod, Verschachtelung) und ModAPI.taste. Aufruf: python3 tests/test_api.py MSTModloader.py"""
 import importlib.util, logging, sys
 logging.basicConfig(level=logging.ERROR, format="LOG %(message)s")
 spec = importlib.util.spec_from_file_location("ml", sys.argv[1]); ml = importlib.util.module_from_spec(spec); spec.loader.exec_module(ml)
@@ -37,4 +37,17 @@ except KeyError: R["anderer_fehler"] = False
 api.wrap(K, "cm", h_durch); R["classmethod"] = K.cm(5) == ("K", 5) and isinstance(K.__dict__["cm"], classmethod)
 api.wrap(K, "sm", h_durch); R["staticmethod"] = K.sm(1) == 2 and K().sm(1) == 2
 api.wrap(K, "ok3", h_durch); api.wrap(K, "ok3", h_durch); calls.clear(); R["verschachtelt"] = K().ok3(1) == 2 and len(calls) == 2
+# api.taste: Namen, Modifikatoren, Wiederholung, Reihenfolge, Verbrauch, Fehler
+t = ml._Tastatur(); ml.ModAPI._tastatur = t; log = []
+api.taste(lambda *a: log.append(("erste", *a)))
+def zweite(taste, mods, gehalten):
+    log.append(("zweite", taste, mods, gehalten))
+    if taste == "f1": raise ValueError("tastenfehler")
+    return taste == "enter"
+api.taste(zweite)
+R["taste_verbraucht"] = t.key_down(None, 13, 0, None, ["shift", "numlock"]) is True and log == [("zweite", "enter", {"shift"}, False)]
+log.clear(); t.key_down(None, 13, 0, None, []); t.key_up(None, 13); t.key_down(None, 13, 0, None, [])
+R["taste_gehalten"] = [x[3] for x in log] == [True, False]
+log.clear(); R["taste_weiter"] = t.key_down(None, 97, 0, "A", []) is False and [x[:2] for x in log] == [("zweite", "a"), ("erste", "a")]
+log.clear(); R["taste_fehler"] = t.key_down(None, 282, 0, chr(282), []) is False and [x[:2] for x in log] == [("zweite", "f1"), ("erste", "f1")]
 print(R); print("ALLE OK" if all(R.values()) else "FEHLGESCHLAGEN")

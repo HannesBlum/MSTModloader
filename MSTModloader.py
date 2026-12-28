@@ -32,11 +32,12 @@ import runpy
 import shutil
 import subprocess
 import sys
+import time
 import traceback
 import types
 from pathlib import Path
 
-LOADER_VERSION = "2.1"
+LOADER_VERSION = "2.2"
 WINDOWS = os.name == "nt"
 LOADER_DIR = Path(__file__).resolve().parent
 MODS_DIR = LOADER_DIR / "mods"
@@ -161,6 +162,48 @@ def sync_mod_config():
 
 
 # ----------------------------------------------------------------------------
+# Tastatur
+# ----------------------------------------------------------------------------
+class _Tastatur:
+    """Verteilt Tastendruecke des Kivy-Fensters an die mit api.taste angemeldeten Funktionen."""
+
+    # Namen wie in der App (handle_keyboard_shortcut), dazu einige weitere
+    NAMEN = {8: "backspace", 9: "tab", 13: "enter", 271: "enter", 27: "escape", 32: "space",
+             127: "delete", 273: "up", 274: "down", 275: "right", 276: "left", 278: "home",
+             279: "end", 280: "pageup", 281: "pagedown", **{281 + n: f"f{n}" for n in range(1, 13)}}
+    # So lange ohne Wiederholung gilt eine Taste auch ohne key_up als losgelassen
+    # (z. B. wenn ein Dateidialog das Loslassen verschluckt hat)
+    PAUSE = 0.7
+
+    def __init__(self):
+        self.funktionen = []        # (Funktion, Logger), zuletzt angemeldete zuerst
+        self._gedrueckt = {}        # Tastencode -> Zeitpunkt des letzten key_down
+
+    def verbinden(self, window):
+        if self.funktionen:
+            # zuletzt gebunden = zuerst gefragt, also vor Textfeldern und Kuerzeln der App
+            window.bind(on_key_down=self.key_down, on_key_up=self.key_up)
+
+    def key_down(self, _window, key, _scancode=None, codepoint=None, modifiers=None, *_a):
+        jetzt = time.monotonic()
+        gehalten = jetzt - self._gedrueckt.get(key, -self.PAUSE) < self.PAUSE
+        self._gedrueckt[key] = jetzt
+        taste = self.NAMEN.get(key) or (codepoint or "").lower() or str(key)
+        mods = frozenset(modifiers or ()) & {"shift", "ctrl", "alt", "meta"}
+        for func, log in self.funktionen:
+            try:
+                if func(taste, mods, gehalten):
+                    return True
+            except Exception:
+                log.exception("Fehler in Tastenfunktion fuer %r", taste)
+        return False
+
+    def key_up(self, _window, key, *_a):
+        self._gedrueckt.pop(key, None)
+        return False
+
+
+# ----------------------------------------------------------------------------
 # Schnittstelle fuer Mods
 # ----------------------------------------------------------------------------
 class ModAPI:
@@ -171,11 +214,13 @@ class ModAPI:
     api.modul("learnscreen")        Modul der App importieren
     api.wrap(ziel, "methode", f)    Methode/Funktion umhuellen: f(original, *args, **kw)
     api.nach_app_start(f)           f(app) einmal ausfuehren, sobald die App aufgebaut ist
+    api.taste(f)                    f(taste, modifikatoren, gehalten) bei jedem Tastendruck; True = verbraucht
     api.app()                       laufende App (MDApp) oder None
     api.daten_ordner()              Datenordner der App (Fortschritt, Statistik ...)
     """
 
     _start_callbacks = []
+    _tastatur = _Tastatur()
 
     def __init__(self, name, folder, app_folder):
         self.name = name
@@ -244,6 +289,17 @@ class ModAPI:
             except Exception:
                 log.exception("Fehler in nach_app_start")
         ModAPI._start_callbacks.append(run)
+
+    def taste(self, func):
+        """func(taste, modifikatoren, gehalten) bei jedem Tastendruck aufrufen (seit Loader 2.2).
+
+        taste: "enter", "up", "escape", "f1", "a" ... ; modifikatoren: Menge aus shift, ctrl,
+        alt, meta; gehalten: True bei automatischer Wiederholung. Gibt func True zurueck, bekommen
+        weder Textfelder noch die Kuerzel der App noch andere Mods die Taste. Spaeter
+        geladene Mods werden zuerst gefragt. Fehler werden protokolliert, die Taste gilt
+        dann als nicht verbraucht.
+        """
+        ModAPI._tastatur.funktionen.insert(0, (func, self.log))
 
     def app(self):
         try:
@@ -512,6 +568,8 @@ def main(argv):
                     cb(app)
                 except Exception:
                     traceback.print_exc()
+            from kivy.core.window import Window
+            ModAPI._tastatur.verbinden(Window)
         Clock.schedule_once(after_build, 0)
 
     runpy.run_path(str(main_file), run_name="__main__")
