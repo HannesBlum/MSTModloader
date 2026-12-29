@@ -1,0 +1,7 @@
+{
+  "_hinweis": "klausur: Datum der Klausur (JJJJ-MM-TT). trend_tage: so viele Tage fliessen in den Trend ein. pause_minuten: so lange nach dem letzten Tastendruck oder Klick zaehlt die Zeit noch als Lernzeit. tagesbeginn_uhr: bis zu dieser Stunde zaehlt Lernen noch zum Vortag.",
+  "klausur": "2027-02-26",
+  "trend_tage": 14,
+  "pause_minuten": 5,
+  "tagesbeginn_uhr": 4
+}

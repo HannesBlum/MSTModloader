@@ -3,7 +3,7 @@
   MSTModloader-<version>-Windows.zip   Loader + Windows-Installer (ohne Mods, ohne AGENTS.md)
   MSTModloader-<version>-Linux.zip     Loader + Linux-Installer   (ohne Mods, ohne AGENTS.md)
   MST-Lernapp-Linux-<version>.zip      Installer fuer die App selbst unter Linux (aus der eigenen APK)
-  <mod>-<version>.zip                  je Mod ein Paket (Standard: teilpunktemod und keyboardonly), zum Entpacken nach mods/
+  <mod>-<version>.zip                  je Mod ein Paket (Standard: teilpunktemod, keyboardonly und betterstatistics), zum Entpacken nach mods/
 
   python3 installer/pakete_bauen.py                 alles bauen
   python3 installer/pakete_bauen.py loader          nur die beiden Loader-Pakete
@@ -97,7 +97,7 @@ def mod_paket(name):
 
 if __name__ == "__main__":
     AUSGABE.mkdir(exist_ok=True)
-    ziele = sys.argv[1:] or ["loader", "app-linux", "teilpunktemod", "keyboardonly"]
+    ziele = sys.argv[1:] or ["loader", "app-linux", "teilpunktemod", "keyboardonly", "betterstatistics"]
     pakete = []
     for z in ziele:
         if z == "loader":

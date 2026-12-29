@@ -177,6 +177,22 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 `mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
 Braucht MSTModloader 2.2 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
+## 5. Betterstatistics (betterstatistics)
+
+Diese Mod ergänzt oben auf der Statistikseite eine Karte mit zwei Graphen. Ein Knopf wechselt zwischen ihnen:
+
+- **Lernfortschritt** pro Tag, mit Trend bis zur Klausur und dem Datum, an dem du bei gleichem Tempo 100 % erreichst.
+  Es zählt das letzte Ergebnis jeder Frage, der Trend nutzt die letzten 14 Tage.
+- **Lernzeit** pro Tag. Nach 5 Minuten ohne Taste oder Klick pausiert die Uhr, Lernen bis 4 Uhr zählt zum Vortag.
+
+Darunter steht die Effizienz dieser Woche (Fortschritt pro Stunde). Mit der Maus oder per Tippen siehst du den Wert eines Tages.
+Tage vor der Installation werden aus dem App-Log geschätzt (blasse Balken).
+
+**Klausurdatum ändern:** `mods/betterstatistics/einstellungen.json` bearbeiten (Format JJJJ-MM-TT) und die App neu starten.
+
+**Installation:** den Ordner `betterstatistics` nach `mods/` kopieren, sodass `mods/betterstatistics/mod.py` entsteht.
+Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen. Unter Windows noch nicht getestet (Issue #18).
+
 ---
 
 Bekannte Einschränkungen stehen in den [Issues](https://github.com/DergrosseMann/MSTModloader/issues).

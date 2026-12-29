@@ -23,6 +23,7 @@ der Datei, das Testen in Abschnitt 9. Projektstand: [Abschnitt 11](#11-projektst
 - [2. Bestehende Mods](#2-bestehende-mods)
    - [2.1 teilpunktemod](#21-teilpunktemod)
    - [2.2 keyboardonly](#22-keyboardonly)
+   - [2.3 betterstatistics](#23-betterstatistics)
 - [3. Installation und Verteilung](#3-installation-und-verteilung)
    - [3.1 Was verteilt wird](#31-was-verteilt-wird)
    - [3.2 Was die Installer tun](#32-was-die-installer-tun)
@@ -283,6 +284,38 @@ Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. A
 - `app.keyboardonly` ist der `Navigator` (für Tests und andere Mods).
 - Datei-Auswahldialoge gehören zum System und haben ihre eigene Tastaturbedienung.
 
+### 2.3 betterstatistics
+
+Karte oben auf der Statistikseite (Version 1.0). Ein Knopf wechselt zwischen Lernfortschritt (mit Trend bis zur
+Klausur) und Lernzeit pro Tag; darunter steht die Effizienz dieser Woche. Maus oder Tippen zeigt den Wert eines Tages.
+
+Festlegungen des Nutzers (29.12.2026):
+
+- **Fortschritt** = Summe über alle Fragen von (letztes Ergebnis ÷ Maximum) ÷ Anzahl aller Fragen (329). Nie beantwortete
+  Fragen zählen 0. Der Wert kann sinken.
+- **Trend** = Durchschnitt der letzten 14 Kalendertage, freie Tage eingerechnet, bei kürzerer Historie ab dem ersten
+  Lerntag; linear bis zur Klausur (26.02.2027), höchstens 100 %. Heute zählt erst mit, wenn heute schon geantwortet wurde.
+- **Lernzeit** = Zeit zwischen Tasten und Klicks in der App (alle Seiten), je Pause höchstens 5 Minuten.
+- **Tag**: bis 4 Uhr zählt Lernen zum Vortag. **Woche**: ab Montag.
+- **Effizienz** = Zuwachs seit Montag ÷ Lernzeit seit Montag (Prozentpunkte pro Stunde).
+
+Technik:
+
+- `einstellungen.json` (Mod-Ordner): `klausur`, `trend_tage`, `pause_minuten`, `tagesbeginn_uhr`. Ungültige Werte werden
+  protokolliert und durch Standardwerte ersetzt. Ein Update der Mod überschreibt die Datei.
+- `verlauf.py` rechnet und speichert (ohne Kivy), `karte.py` zeichnet mit den Farben aus `theme_cls`, `mod.py` verbindet beides mit der App.
+- Tageswerte: `<Datenordner>/statistics/betterstatistics.json`. Geschrieben wird nach jeder Antwort, bei Aktivität höchstens
+  einmal pro Minute und beim Beenden. Eine unlesbare Datei wird umbenannt, nicht überschrieben.
+- **Nachtragen:** Die App speichert je Frage alle Ergebnisse, aber nur den letzten Zeitpunkt. Beim Start ergänzt die Mod fehlende
+  Tage aus dem App-Log („Antwort übernommen“, nur mit Thema). Der letzte Versuch wird über die Uhrzeit zugeordnet, frühere
+  reihum in Katalogreihenfolge. Frühere Tageswerte und Zeiten sind deshalb Schätzungen (`"geschaetzt": true`, blasse Balken).
+  Zeiten aus dem Log gibt es nur für Tage mit Antworten.
+- Umhüllt: `Progress.record_attempt`, `ProgressScreen.build_statistics`, `MSTLernapp._reset_all_progress_data`
+  („Fortschritt zurücksetzen“ leert auch diesen Verlauf). Aktivität kommt über `on_key_up` und `on_touch_down` des Fensters,
+  weil keyboardonly das Drücken der Tasten verbraucht.
+- Klausurversuche zählen zur Lernzeit, nicht zum Fortschritt: Die App trägt sie dort nicht ein.
+- `app.betterstatistics` ist das `Statistik`-Objekt (für Tests und andere Mods).
+
 ---
 
 ## 3. Installation und Verteilung
@@ -296,6 +329,7 @@ Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. A
 | `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
 | `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.2) |
+| `betterstatistics-<version>.zip` | Ordner `betterstatistics/` zum Entpacken nach `mods/` (noch nicht gebaut) |
 
 ### 3.2 Was die Installer tun
 
@@ -454,7 +488,8 @@ Lernapp/MSTModloader/
 └── mods/
     ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
     ├── teilpunktemod/    Teilpunkte-Mod (2.1)
-    └── keyboardonly/     Bedienung ohne Maus (2.2)
+    ├── keyboardonly/     Bedienung ohne Maus (2.2)
+    └── betterstatistics/ Lernfortschritt, Trend und Lernzeit (2.3)
 ```
 
 | Was | Pfad |
@@ -635,6 +670,8 @@ installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HO
 | `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • N Mods geladen“ (N = Ordner in `mods/`) |
 | `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
 | `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (35 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
+| `tests/test_betterstatistics_logik.py` | Rechenlogik ohne App: Tagesgrenze, Pausen, Trend, Effizienz, Nachtragen aus dem Log, Speichern, Einstellungen |
+| `tests/test_betterstatistics.py` | Mod betterstatistics in der App (25 Prüfungen, ohne keyboardonly 24): Fortschritt nachgerechnet, Antwort, Lernzeit, Texte, Umschalten, schmales Fenster, Zurücksetzen, Beenden |
 
 Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
 `tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
@@ -737,8 +774,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 29.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.3 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` enthält noch keyboardonly 1.2, sonst Stand des Codes (alle fünf Pakete am 28.12. gebaut;
+**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.3 · betterstatistics 1.0 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` enthält noch keyboardonly 1.2 und kein betterstatistics, sonst Stand des Codes (alle fünf Pakete am 28.12. gebaut;
 Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
@@ -747,6 +784,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 - teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
   identische Antworten (#13)
 - keyboardonly und `api.taste` (Loader 2.2), getestet unter Linux; unter Windows noch nicht (#18)
+- betterstatistics (2.3), getestet unter Linux; unter Windows noch nicht (#18)
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
 - Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
@@ -764,7 +802,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
-| 18 | Windows: Loader 2.2 und keyboardonly ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
+| 18 | Windows: Loader 2.2, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).

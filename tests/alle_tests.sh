@@ -43,6 +43,10 @@ for t in learn topic review footer; do
   TP_OUT="$T" TEST=$t TAG=t lauf $t "$HIER/test_app.py"
 done
 OUT="$T/voll.json" lauf voll "$HIER/test_vollstaendigkeit.py"
+if [ -d "$MODS/betterstatistics" ]; then
+  python3 -I "$HIER/test_betterstatistics_logik.py" "$MODS/betterstatistics" 2>&1 | tail -1 > "$T/bs_logik.txt"
+  OUT="$T/bs.json" lauf bs "$HIER/test_betterstatistics.py"
+fi
 if [ -d "$MODS/keyboardonly" ]; then
   for t in lernen themen seiten klausur; do
     TEIL=$t OUT="$T/tasten_$t.json" lauf "tasten_$t" "$HIER/test_keyboardonly.py"
@@ -83,6 +87,13 @@ if any(p.parent.name == "keyboardonly" for p in mods):
         fehl = [k for k, v in t.items() if not v] + ([] if len(t) == n else [f"{len(t)} statt {n} Pruefungen"])
         print(("OK    " if not fehl else "FEHLER"), f"tasten {teil}", "" if not fehl else (fehl, str(d.get("info", d))[-600:]))
         ok &= not fehl
+if any(p.parent.name == "betterstatistics" for p in mods):
+    logik = (T / "bs_logik.txt").read_text().strip()
+    d = lade("bs.json"); t = d.get("tests", {}); n = 24 + any(p.parent.name == "keyboardonly" for p in mods)
+    fehl = [k for k, v in t.items() if not v] + ([] if len(t) == n else [f"{len(t)} statt {n} Pruefungen"])
+    print(("OK    " if logik == "ALLE OK" else "FEHLER"), "betterstatistics logik", "" if logik == "ALLE OK" else logik)
+    print(("OK    " if not fehl else "FEHLER"), "betterstatistics", "" if not fehl else (fehl, str(d.get("info", d))[-600:]))
+    ok &= not fehl and logik == "ALLE OK"
 api = (T / "api.txt").read_text().strip(); print("OK    " if api == "ALLE OK" else "FEHLER", "api", "" if api == "ALLE OK" else api); ok &= api == "ALLE OK"
 h = (T / "huellenfehler.txt").read_text().strip(); print("OK    " if not h else "FEHLER", "log", h[:300]); ok &= not h
 sys.exit(0 if ok else 1)
