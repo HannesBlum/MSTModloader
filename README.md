@@ -166,6 +166,8 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 | Umschalt+Enter | Absatz in der Antwort |
 | Esc | Textfeld verlassen, Dialog schließen oder zurück |
 
+- Bei jeder neuen Frage ist das Antwortfeld schon ausgewählt (ab Version 1.3): Enter, Antwort tippen, Enter für die Lösung,
+  Kästchen abhaken, Pfeil rechts für die nächste Frage.
 - Beim Schreiben bewegen die Pfeiltasten den Cursor.
 - Ist die Lösung sichtbar, speichert Pfeil rechts deine Häkchen als Bewertung und geht weiter, genau wie „Bestätigen“.
 - Im Bildzoom verschieben die Pfeile das Bild. Zu den Buttons kommst du dort mit Tab.

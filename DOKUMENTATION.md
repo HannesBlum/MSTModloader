@@ -250,7 +250,7 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.2, braucht Loader 2.2). Das aktuelle
+App vollständig mit der Tastatur bedienen (Version 1.3, braucht Loader 2.2). Das aktuelle
 Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
@@ -265,13 +265,15 @@ Element bekommt einen breiteren Rand.
 
 Entscheidungen des Nutzers (28.12.2026): Enter im Notizfeld zeigt die Lösung bzw. geht in der Klausur weiter; Pfeile
 im Textfeld bewegen den Cursor; Pfeil rechts bei sichtbarer Lösung speichert wie bisher die Häkchen.
+Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. Ablauf beim Lernen: Enter, tippen, Enter
+(Lösung), Kästchen mit Enter setzen, Pfeil rechts (nächste Frage, wieder Antwortfeld).
 
 - **Elemente** kommen bei jedem Tastendruck aus dem Widget-Baum (`Navigator.elemente`), es gibt keine Listen je
   Seite. Bedienbar ist ein sichtbares, aktives Widget, das Kästchen, Schalter oder Textfeld ist oder eine Aktion auf
   `on_release`/`on_press` hat. Neue Widgets anderer Mods werden so automatisch erreicht. Scrollbarer Text ohne
   Bedienelemente ist selbst ein Halt.
-- **Vorauswahl** (`vorauswahl`): beim Lernen „Antwort“, nach der Lösung das erste Kästchen, in der Klausur das
-  Antwortfeld. In Dialogen nie eine Aktion wie „Löschen“, wenn es „Abbrechen“ o. Ä. gibt.
+- **Vorauswahl** (`vorauswahl`): beim Lernen und in der Klausur das Antwortfeld (auch nach dem Blättern über einen Knopf),
+  nach der Lösung das erste Kästchen. Sie scrollt nicht, damit die Frage von oben lesbar bleibt; erst Enter scrollt zum Feld. In Dialogen nie eine Aktion wie „Löschen“, wenn es „Abbrechen“ o. Ä. gibt.
 - **Rand** (`rand`): liegt auf dem vorhandenen Rand des Widgets, mit dessen Radius und Farbe (`line_color`, bei Kästchen
   und Symbolen deren Farbe). Elemente ohne eigenen Rand bekommen ihn in der Primärfarbe, Gefülltes (Buttons,
   gesetzte Haken, eingeschaltete Schalter) mit etwas Abstand. So passt er auch zu hellem Design und anderen Farben (Wunsch des Nutzers).
@@ -632,7 +634,7 @@ installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HO
 | `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung; `ModAPI.taste`: Namen, Wiederholung, Reihenfolge, Verbrauch, Fehler (ohne App, System-Python reicht) |
 | `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • N Mods geladen“ (N = Ordner in `mods/`) |
 | `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
-| `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (28 Prüfungen: Menü, Filter, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (12: Start bis Bewertung, Strg+H) |
+| `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (35 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
 
 Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
 `tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
@@ -733,10 +735,10 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 ## 11. Projektstand und nächste Schritte
 
-Stand 28.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
+Stand 29.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.2 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle fünf Pakete am 28.12. neu gebaut;
+**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.3 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` enthält noch keyboardonly 1.2, sonst Stand des Codes (alle fünf Pakete am 28.12. gebaut;
 Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**

@@ -9,12 +9,13 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.2"
+VERSION = "1.3"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
          "Pfeil hoch / runter = voriges / nächstes Element (scrollt mit)\n"
          "Enter = markiertes Element auslösen, Feld öffnen, Antwort bestätigen\n"
+         "Bei jeder neuen Frage ist das Antwortfeld ausgewählt: Enter und lostippen\n"
          "Umschalt+Enter = Absatz im Antwortfeld\n"
          "Pfeil links / rechts = vorige / nächste Frage, sonst voriges / nächstes Element\n"
          "Esc = Textfeld verlassen, sonst zurück\n"
@@ -22,9 +23,9 @@ HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
          "Bildzoom: Pfeile verschieben das Bild, Plus / Minus zoomen\n\n")
 
 FRAGEN_SEITEN = ("learn", "klausur", "klausur_review")     # links/rechts wechselt die Frage
-# Buttons, auf denen die Markierung beim Fragenwechsel stehen bleibt
-BLAETTERN = ("lern_bb_1", "lern_bb_4", "klausur_btn_zurueck", "klausur_btn_weiter",
-             "review_btn_zurueck", "review_btn_weiter")
+# Buttons, auf denen die Markierung beim Fragenwechsel stehen bleibt (nur in der Bewertung:
+# beim Lernen und in der Klausur ist bei jeder Frage das Antwortfeld ausgewaehlt)
+BLAETTERN = ("review_btn_zurueck", "review_btn_weiter")
 # Seiten, auf denen die Markierung beim Zurueckkommen dort steht, wo sie war
 MERKEN = ("main", "chapters", "search", "settings", "progress", "info")
 HARMLOS = re.compile(r"abbr|nein|zurück|schließen|weiter|ok\b", re.I)
@@ -161,8 +162,9 @@ class Navigator:
             # Nie eine Aktion wie "Loeschen" vorauswaehlen, wenn es einen harmlosen Knopf gibt
             return next((k for k in reversed(knoepfe) if HARMLOS.search(self.text(k))), (knoepfe or inhalt)[-1])
         if self.seite == "learn":
-            return haken[0] if haken else (
-                self.id("lern_bb_3") if self.id("lern_bb_3") in els else inhalt[0])
+            # Loesung: erstes Kaestchen. Frage: Antwortfeld. Sonst der Hauptknopf
+            knopf = [self.id("lern_bb_3")] if self.id("lern_bb_3") in els else []
+            return (haken or felder or knopf or inhalt)[0]
         if self.seite == "klausur_review":
             return (haken or felder or inhalt)[0]
         if self.seite in ("klausur", "search"):
@@ -347,6 +349,7 @@ class Navigator:
     # ---- Ausloesen --------------------------------------------------------
     def ausloesen(self, w):
         if isinstance(w, self.Text):
+            self.zeige(w)                       # die Vorauswahl scrollt nicht, das Feld kann verdeckt sein
             w.focus = True
             w.do_cursor_movement("cursor_end", control=True)
         elif isinstance(w, self.Schalter):

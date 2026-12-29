@@ -81,8 +81,8 @@ def lernen():
     bild("k_lernen")
     l = sc(); f = nav().id("note_input_field"); mode = str(l.mode); frage = l.ids.question_label.text
     R["leerer_knopf_uebersprungen"] = nav().id("lern_bb_4") not in nav().elemente()
-    R["lernen_vorauswahl"] = nav().marke() is nav().id("lern_bb_3")
-    bis(lambda w: w is f, "up"); druck("enter"); R["feld_offen"] = f.focus; f.text = ""
+    R["lernen_vorauswahl"] = nav().marke() is f
+    druck("enter"); R["feld_offen"] = f.focus; f.text = ""
     for z in "ab": druck(z)
     druck("left"); druck("c"); druck("right"); druck("enter", "shift"); druck("d")
     R["feld_text"] = f.text == "acb\nd" and l.ids.question_label.text == frage; INFO["feld_text"] = f.text
@@ -109,9 +109,46 @@ def lernen():
     yield 1
     R["rechts_naechste"] = l.ids.question_label.text != frage and str(l.mode) == mode
     R["rechts_speichert"] = a.progress.get_entry(q).score[-1] == .5
+    # Dort ist wieder das Feld gewaehlt: Enter, tippen, Enter, Haken, rechts, Feld
+    R["naechste_feld"] = nav().marke() is f and not f.focus
+    druck("enter"); f.text = ""; druck("x"); R["naechste_tippen"] = f.focus and f.text == "x"
+    druck("enter")
+    yield 1
+    R["naechste_haken"] = str(l.mode) != mode and isinstance(nav().marke(), nav().Haken)
+    druck("right")
+    yield 1
+    R["uebernaechste_feld"] = nav().marke() is f and str(l.mode) == mode
+    druck("left")
+    yield 1
     druck("left")
     yield 1
     R["links_vorige"] = l.ids.question_label.text == frage
+    # Auch nach dem Blaettern ueber einen Knopf ist das Feld gewaehlt
+    druck("enter"); druck("enter")
+    yield 1
+    bis(lambda w: w is nav().id("lern_bb_3")); druck("enter")          # Bestaetigen
+    yield 1
+    R["bestaetigen_feld"] = nav().marke() is f and str(l.mode) == mode and l.ids.question_label.text != frage
+    bis(lambda w: w is nav().id("lern_bb_1")); druck("enter")          # vorige Frage
+    yield 1
+    R["knopf_feld"] = nav().marke() is f and str(l.mode) == mode and l.ids.question_label.text == frage
+    # Feld ausserhalb des Bilds: Die Frage bleibt von oben lesbar, erst Enter scrollt zum Feld
+    from kivy.core.window import Window
+    Window.size = (900, 420)
+    yield .5
+    l.show_module_question()
+    yield 1
+    sv = nav()._vorfahr(f, nav().Scroll); sv.scroll_y = 1
+    yield .2
+    unten = nav()._abstand(f, sv, 1); oben = sv.scroll_y
+    druck("enter")
+    yield .3
+    INFO["klein"] = (unten, oben, nav()._abstand(f, sv, 1), nav()._abstand(f, sv, -1), sv.height, f.height)
+    R["enter_scrollt_zum_feld"] = unten > 0 and f.focus and nav()._abstand(f, sv, 1) <= 1
+    bild("k_klein")
+    yield .2
+    druck("escape"); Window.size = (900, 900)
+    yield .7
     # Dialog: Kategorien, Buchstaben loesen dahinter nichts aus, Esc schliesst
     l.open_category_dialog()
     yield .8
@@ -145,6 +182,7 @@ def themen():
         vor = nav().kontext(); m = nav().marke()
         weg.append((str(l.mode)[8:], l.ids.meta_label.text[-25:], l.ids.question_label.text[:25], (txt() or "")[:25] or type(m).__name__))
         druck("right" if isinstance(m, nav().Haken) else "enter")
+        if isinstance(m, nav().Text): druck("enter")        # Feld geoeffnet, nochmal Enter zeigt die Loesung
         yield .6
         if nav().dialog() is not None: weg.append(("dialog", txt())); break
         ok &= nav().kontext() != vor and nav().marke() is not None
@@ -237,6 +275,9 @@ def klausur():
         druck("left")
         yield .7
         R["klausur_gespeichert"] = k.index == 0 and feld.text == "x"
+        bis(lambda w: w is nav().id("klausur_btn_weiter")); druck("enter")
+        yield .7
+        R["klausur_knopf_feld"] = k.index == 1 and nav().marke() is feld
         k.index = len(k.versuch.fragen) - 1; k.show_frage()
         yield .7
         druck("enter"); druck("y"); druck("enter")
