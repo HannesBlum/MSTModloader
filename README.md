@@ -7,10 +7,11 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 | Paket | Kurz |
 |-------|------|
 | [MST-Lernapp-Linux-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.1.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| MSTModloader 2.2: 
-[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.2-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.2-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
-| [teilpunktemod-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.2.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
-| [keyboardonly-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.2.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
+| MSTModloader 2.3: 
+[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.3-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.3-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| [teilpunktemod-1.3.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
+| [keyboardonly-1.4.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
+| [betterstatistics-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
 
 Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
@@ -31,7 +32,7 @@ Befehle auf meinem Rechner ausführen. Sag mir vor jedem Schritt kurz, was du vo
 Die Pakete habe ich heruntergeladen, meist liegen sie in Downloads:
 - MST-Lernapp-Linux-<Version>.zip (nur für Linux)
 - MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip
-- Mods: teilpunktemod-<Version>.zip und/oder keyboardonly-<Version>.zip
+- Mods: teilpunktemod-<Version>.zip, keyboardonly-<Version>.zip und/oder betterstatistics-<Version>.zip
 
 So gehst du vor:
 1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich
@@ -173,9 +174,9 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 - Im Bildzoom verschieben die Pfeile das Bild. Zu den Buttons kommst du dort mit Tab.
 - Strg+H zeigt alle Tasten. Die Maus funktioniert weiter.
 
-**Installation:** [keyboardonly-1.2.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.2.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+**Installation:** [keyboardonly-1.4.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
-Braucht MSTModloader 2.2 oder neuer. Unter Windows noch nicht getestet (Issue #18).
+Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ## 5. Betterstatistics (betterstatistics)
 
@@ -190,8 +191,9 @@ Tage vor der Installation werden aus dem App-Log geschätzt (blasse Balken).
 
 **Klausurdatum ändern:** `mods/betterstatistics/einstellungen.json` bearbeiten (Format JJJJ-MM-TT) und die App neu starten.
 
-**Installation:** den Ordner `betterstatistics` nach `mods/` kopieren, sodass `mods/betterstatistics/mod.py` entsteht.
-Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen. Unter Windows noch nicht getestet (Issue #18).
+**Installation:** [betterstatistics-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+`mods/betterstatistics/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
+Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ---
 
