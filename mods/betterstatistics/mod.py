@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from . import verlauf
 
 NAME = "Betterstatistics"
-VERSION = "1.0"
+VERSION = "1.1"
 BESCHREIBUNG = "Statistik: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit, Effizienz"
 
 SPEICHERN_ALLE = 60                             # Sekunden, solange nur Lernzeit dazukommt
@@ -20,7 +20,7 @@ def jetzt():
 
 class Statistik:
     def __init__(self, app, api, einst):
-        self.app, self.log = app, api.log
+        self.app, self.api, self.log = app, api, api.log
         self.pfad = api.daten_ordner() / "statistics" / verlauf.DATEI
         self.verlauf = verlauf.Verlauf(self.pfad, einst, api.log.warning)
         self.karte = None
@@ -69,7 +69,6 @@ class Statistik:
                 self.speichere()
         except Exception:
             self.log.exception("Lernzeit konnte nicht gezaehlt werden")
-        return False                            # Taste oder Klick nie verbrauchen
 
     def beantwortet(self):
         self.verlauf.beantwortet(jetzt(), self.aktuell())
@@ -98,7 +97,7 @@ class Statistik:
         if self.karte is None:
             from .karte import Karte
             erste = seite.ids.score_histogram.parent        # Karte "Verteilung der erreichten Punktquote"
-            karte = Karte(self.stand)
+            karte = Karte(self.api, self.stand)
             erste.parent.add_widget(karte, index=len(erste.parent.children))        # ganz oben
             self.karte = karte
         self.verlauf.aktiv(jetzt())
@@ -106,6 +105,8 @@ class Statistik:
 
 
 def install(api):
+    if not hasattr(api, "eingabe"):
+        raise RuntimeError("Betterstatistics braucht MSTModloader 2.3 oder neuer")
     einst = verlauf.einstellungen(api.ordner / "einstellungen.json", api.log.warning)
     progress, progresscreen = api.modul("progress"), api.modul("progresscreen")
     laufend = {}                                # "s": Statistik, sobald die App laeuft
@@ -123,12 +124,11 @@ def install(api):
         return ergebnis
 
     def start(app):
-        from kivy.core.window import Window
         s = laufend["s"] = Statistik(app, api, einst)
         app.betterstatistics = s                # fuer Tests und andere Mods
-        # on_key_up: das Druecken verbrauchen andere Mods, das Loslassen niemand
-        Window.bind(on_touch_down=s.aktiv, on_key_up=s.aktiv)
-        app.bind(on_stop=s.beende)
+        api.eingabe(s.aktiv)
+        api.beim_beenden(s.beende)
+        api.mauszeiger(lambda x, y: s.karte and s.karte.graph.mauszeiger(x, y))
 
         def zuruecksetzen(original, self, *args, **kwargs):
             ergebnis = original(self, *args, **kwargs)

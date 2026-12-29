@@ -2,11 +2,9 @@
 from datetime import timedelta
 
 from kivy.core.text import Label as Schrift
-from kivy.core.window import Window
 from kivy.graphics import Color, Ellipse, Line, Rectangle, RoundedRectangle
 from kivy.metrics import dp, sp
 from kivy.uix.widget import Widget
-from kivymd.app import MDApp
 from kivymd.uix.boxlayout import MDBoxLayout
 from kivymd.uix.button import MDButton, MDButtonIcon, MDButtonText
 from kivymd.uix.card import MDCard
@@ -31,13 +29,13 @@ def kurz(tag):
 class Graph(Widget):
     """Zeichnet selbst; daten setzt die Karte. Maus oder Tippen zeigt den Wert eines Tages."""
 
-    def __init__(self, bei_auswahl, **kwargs):
+    def __init__(self, api, bei_auswahl, **kwargs):
         super().__init__(**kwargs)
+        self.api = api
         self.bei_auswahl = bei_auswahl          # f(Tag oder None)
         self.art, self.verlauf, self.heute, self.aktuell = "fortschritt", None, None, 0
         self._tag = None
         self.bind(pos=self.zeichne, size=self.zeichne)
-        Window.bind(mouse_pos=self._maus)
 
     def setze(self, art, verlauf, heute, aktuell):
         self.art, self.verlauf, self.heute, self.aktuell = art, verlauf, heute, aktuell
@@ -77,7 +75,7 @@ class Graph(Widget):
         self.canvas.clear()
         if self.verlauf is None or self.width < dp(120):
             return
-        farben = MDApp.get_running_app().theme_cls
+        farben = self.api.app().theme_cls
         self.linie, self.schrift = farben.primaryColor, farben.onPrimaryContainerColor
         self.von, self.bis = self._bereich()
         self.px, self.py = self.x + dp(48), self.y + dp(24)
@@ -155,7 +153,7 @@ class Graph(Widget):
         self._punkt(weg[-2], weg[-1])
 
     def _punkt(self, x, y):
-        for farbe, r in ((MDApp.get_running_app().theme_cls.primaryContainerColor, dp(6)), (self.linie, dp(4))):
+        for farbe, r in ((self.api.app().theme_cls.primaryContainerColor, dp(6)), (self.linie, dp(4))):
             Color(*farbe)
             Ellipse(pos=(x - r, y - r), size=(2 * r, 2 * r))
 
@@ -210,9 +208,9 @@ class Graph(Widget):
             self.zeichne()
             self.bei_auswahl(tag)
 
-    def _maus(self, _window, pos):
-        if self.get_root_window() and MDApp.get_running_app().root.current == "progress":
-            self._waehle(*self.to_widget(*pos))
+    def mauszeiger(self, x, y):
+        if self.get_root_window() and self.api.app().root.current == "progress":
+            self._waehle(*self.to_widget(x, y))
 
     def on_touch_down(self, touch):
         if self.collide_point(*touch.pos) and not touch.is_mouse_scrolling:
@@ -223,9 +221,10 @@ class Graph(Widget):
 class Karte(MDCard):
     """Titel mit Umschaltknopf, Graph und darunter die Kennzahlen."""
 
-    def __init__(self, stand, **kwargs):
+    def __init__(self, api, stand, **kwargs):
         super().__init__(orientation="vertical", padding=dp(16), spacing=dp(8), radius=dp(16), elevation=1,
                          theme_bg_color="Custom", size_hint_y=None, **kwargs)
+        self.api = api
         self.stand = stand                      # f() -> (Verlauf, heute, aktueller Anteil)
         self.art = "fortschritt"
         self.bind(minimum_height=self.setter("height"))
@@ -238,7 +237,7 @@ class Karte(MDCard):
         kopf.add_widget(self.titel)
         kopf.add_widget(self.knopf)
         self.zeile = self._label("Body", "medium")      # aktueller Stand oder Wert des gewaehlten Tages
-        self.graph = Graph(self._zeige_tag, size_hint_y=None, height=dp(230))
+        self.graph = Graph(api, self._zeige_tag, size_hint_y=None, height=dp(230))
         self.zeile2 = self._label("Body", "medium")
         self.effizienz = self._label("Title", "small")
         for w in (kopf, self.zeile, self.graph, self.zeile2, self.effizienz):
@@ -254,7 +253,7 @@ class Karte(MDCard):
 
     def aktualisiere(self):
         v, heute, aktuell = self.stand()
-        self.md_bg_color = MDApp.get_running_app().theme_cls.primaryContainerColor
+        self.md_bg_color = self.api.app().theme_cls.primaryContainerColor
         fortschritt = self.art == "fortschritt"
         self.titel.text = "Lernfortschritt" if fortschritt else "Lernzeit pro Tag"
         self.knopf_text.text = "Lernzeit" if fortschritt else "Fortschritt"

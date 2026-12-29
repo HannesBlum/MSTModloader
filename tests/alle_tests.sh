@@ -39,6 +39,7 @@ app_test() { KIVY_NO_ARGS=1 HOME="$T/home_$1" MST_LERNAPP_DIR="$APP/app" LOADER=
 
 echo "Loader: $LOADER"
 python3 -I "$HIER/test_api.py" "$LOADER" 2>/dev/null | tail -1 > "$T/api.txt"
+python3 -I "$HIER/test_schnittstelle.py" "$MODS" "$APP/app" 2>&1 | tail -1 > "$T/schnittstelle.txt"
 for t in learn topic review footer; do
   TP_OUT="$T" TEST=$t TAG=t lauf $t "$HIER/test_app.py"
 done
@@ -53,7 +54,7 @@ if [ -d "$MODS/keyboardonly" ]; then
   done
 fi
 wait
-grep -h "Fehler in Huelle\|Fehler in Tastenfunktion\|Markierung konnte nicht\|nicht geladen" "$T"/*.log > "$T/huellenfehler.txt"
+grep -h "Fehler in Huelle\|Fehler in Tastenfunktion\|Fehler in Ereignisfunktion\|Fehler in nach_app_start\|Markierung konnte nicht\|nicht geladen" "$T"/*.log > "$T/huellenfehler.txt"
 
 python3 -I - "$T" "$MODS" <<'PY'
 import json, sys, pathlib
@@ -89,11 +90,12 @@ if any(p.parent.name == "keyboardonly" for p in mods):
         ok &= not fehl
 if any(p.parent.name == "betterstatistics" for p in mods):
     logik = (T / "bs_logik.txt").read_text().strip()
-    d = lade("bs.json"); t = d.get("tests", {}); n = 24 + any(p.parent.name == "keyboardonly" for p in mods)
+    d = lade("bs.json"); t = d.get("tests", {}); n = 25 + any(p.parent.name == "keyboardonly" for p in mods)
     fehl = [k for k, v in t.items() if not v] + ([] if len(t) == n else [f"{len(t)} statt {n} Pruefungen"])
     print(("OK    " if logik == "ALLE OK" else "FEHLER"), "betterstatistics logik", "" if logik == "ALLE OK" else logik)
     print(("OK    " if not fehl else "FEHLER"), "betterstatistics", "" if not fehl else (fehl, str(d.get("info", d))[-600:]))
     ok &= not fehl and logik == "ALLE OK"
+s = (T / "schnittstelle.txt").read_text().strip(); print("OK    " if s == "ALLE OK" else "FEHLER", "schnittstelle", "" if s == "ALLE OK" else s); ok &= s == "ALLE OK"
 api = (T / "api.txt").read_text().strip(); print("OK    " if api == "ALLE OK" else "FEHLER", "api", "" if api == "ALLE OK" else api); ok &= api == "ALLE OK"
 h = (T / "huellenfehler.txt").read_text().strip(); print("OK    " if not h else "FEHLER", "log", h[:300]); ok &= not h
 sys.exit(0 if ok else 1)

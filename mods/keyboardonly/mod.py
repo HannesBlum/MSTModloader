@@ -9,7 +9,7 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.3"
+VERSION = "1.4"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
@@ -32,9 +32,8 @@ HARMLOS = re.compile(r"abbr|nein|zurück|schließen|weiter|ok\b", re.I)
 
 
 class Navigator:
-    def __init__(self, app, log):
+    def __init__(self, app, api):
         from kivy.clock import Clock
-        from kivy.core.window import Window
         from kivy.graphics import Color, Line
         from kivy.metrics import dp
         from kivy.uix.behaviors import ButtonBehavior
@@ -46,7 +45,7 @@ class Navigator:
         from kivymd.uix.dialog import MDDialog
         from kivymd.uix.label import MDIcon
         from kivymd.uix.selectioncontrol import MDCheckbox, MDSwitch
-        self.app, self.log, self.dp, self.window = app, log, dp, Window
+        self.app, self.log, self.dp, self.window = app, api.log, dp, api.fenster()
         self.Button, self.Label, self.Scroll, self.Text = ButtonBehavior, Label, ScrollView, TextInput
         self.Leiste, self.Haken, self.Schalter = MDTopAppBar, MDCheckbox, MDSwitch
         self.Dialoge, self.Icon = (MDDialog, ModalView), MDIcon
@@ -59,10 +58,10 @@ class Navigator:
         self._maus = False
         self._fehler = False
         self._letztes = None
-        with Window.canvas.after:
+        with self.window.canvas.after:
             self._farbe = Color(1, 1, 1, 0)
             self._linie = Line(width=dp(1.5), rounded_rectangle=(0, 0, 1, 1, 1))
-        Window.bind(on_touch_down=self._touch)
+        api.eingabe(self._eingabe)
         Clock.schedule_interval(self.tick, 1 / 30)
 
     # ---- Umgebung ---------------------------------------------------------
@@ -342,9 +341,9 @@ class Navigator:
             self._linie.width = a
         self._farbe.rgba = farbe
 
-    def _touch(self, *_a):
-        self._maus = True                       # Maus benutzt: Rahmen bis zur naechsten Taste weg
-        return False
+    def _eingabe(self, art):
+        if art == "maus":
+            self._maus = True                   # Maus benutzt: Rahmen bis zur naechsten Taste weg
 
     # ---- Ausloesen --------------------------------------------------------
     def ausloesen(self, w):
@@ -441,11 +440,11 @@ class Navigator:
 
 
 def install(api):
-    if not hasattr(api, "taste"):
-        raise RuntimeError("Keyboardonly braucht MSTModloader 2.2 oder neuer")
+    if not hasattr(api, "eingabe"):
+        raise RuntimeError("Keyboardonly braucht MSTModloader 2.3 oder neuer")
 
     def start(app):
-        nav = Navigator(app, api.log)
+        nav = Navigator(app, api)
         app.keyboardonly = nav                  # fuer Tests und andere Mods
         api.taste(nav.taste)
 

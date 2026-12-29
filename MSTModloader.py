@@ -37,7 +37,7 @@ import traceback
 import types
 from pathlib import Path
 
-LOADER_VERSION = "2.2"
+LOADER_VERSION = "2.3"
 WINDOWS = os.name == "nt"
 LOADER_DIR = Path(__file__).resolve().parent
 MODS_DIR = LOADER_DIR / "mods"
@@ -204,6 +204,36 @@ class _Tastatur:
 
 
 # ----------------------------------------------------------------------------
+# Ereignisse von Fenster und App
+# ----------------------------------------------------------------------------
+class _Ereignisse:
+    """Meldet Eingaben, Mauszeiger und das Beenden der App an die Mods. Verbraucht nie etwas."""
+
+    def __init__(self):
+        self.eingabe, self.zeiger, self.beenden = [], [], []        # je (Funktion, Logger)
+
+    def verbinden(self, app, window):
+        # Nur binden, was gebraucht wird: ohne Mods bleibt die App unberuehrt.
+        # Nach der Tastatur verbunden, also auch vor Mods gefragt, die eine Taste verbrauchen.
+        if self.eingabe:
+            window.bind(on_key_down=lambda *_a: self.melde(self.eingabe, "taste"),
+                        on_touch_down=lambda *_a: self.melde(self.eingabe, "maus"))
+        if self.zeiger:
+            window.bind(mouse_pos=lambda _w, pos: self.melde(self.zeiger, *pos))
+        if self.beenden:
+            app.bind(on_stop=lambda a: self.melde(self.beenden, a))
+
+    @staticmethod
+    def melde(funktionen, *args):
+        for func, log in funktionen:
+            try:
+                func(*args)
+            except Exception:
+                log.exception("Fehler in Ereignisfunktion %s", getattr(func, "__name__", func))
+        return False
+
+
+# ----------------------------------------------------------------------------
 # Schnittstelle fuer Mods
 # ----------------------------------------------------------------------------
 class ModAPI:
@@ -215,12 +245,17 @@ class ModAPI:
     api.wrap(ziel, "methode", f)    Methode/Funktion umhuellen: f(original, *args, **kw)
     api.nach_app_start(f)           f(app) einmal ausfuehren, sobald die App aufgebaut ist
     api.taste(f)                    f(taste, modifikatoren, gehalten) bei jedem Tastendruck; True = verbraucht
+    api.eingabe(f)                  f("taste" oder "maus") bei jeder Eingabe, auch wenn sie jemand verbraucht
+    api.mauszeiger(f)               f(x, y) bei jeder Mausbewegung (Fensterkoordinaten)
+    api.beim_beenden(f)             f(app) beim Beenden, bevor die App speichert
     api.app()                       laufende App (MDApp) oder None
+    api.fenster()                   Fenster der App (Kivy Window), zum Lesen und Zeichnen
     api.daten_ordner()              Datenordner der App (Fortschritt, Statistik ...)
     """
 
     _start_callbacks = []
     _tastatur = _Tastatur()
+    _ereignisse = _Ereignisse()
 
     def __init__(self, name, folder, app_folder):
         self.name = name
@@ -300,6 +335,25 @@ class ModAPI:
         dann als nicht verbraucht.
         """
         ModAPI._tastatur.funktionen.insert(0, (func, self.log))
+
+    # Die folgenden drei beobachten nur (seit Loader 2.3). Anmelden in install(api) oder nach_app_start;
+    # Fehler werden protokolliert.
+    def eingabe(self, func):
+        """func(art) bei jedem Tastendruck ("taste") und jedem Klick, Tippen oder Scrollen ("maus")."""
+        ModAPI._ereignisse.eingabe.append((func, self.log))
+
+    def mauszeiger(self, func):
+        """func(x, y) bei jeder Bewegung des Mauszeigers, in Fensterkoordinaten."""
+        ModAPI._ereignisse.zeiger.append((func, self.log))
+
+    def beim_beenden(self, func):
+        """func(app) beim Beenden der App, bevor sie selbst speichert."""
+        ModAPI._ereignisse.beenden.append((func, self.log))
+
+    def fenster(self):
+        """Fenster der App. Eingaben bitte ueber taste, eingabe und mauszeiger, nicht per bind."""
+        from kivy.core.window import Window
+        return Window
 
     def app(self):
         try:
@@ -570,6 +624,7 @@ def main(argv):
                     traceback.print_exc()
             from kivy.core.window import Window
             ModAPI._tastatur.verbinden(Window)
+            ModAPI._ereignisse.verbinden(app, Window)
         Clock.schedule_once(after_build, 0)
 
     runpy.run_path(str(main_file), run_name="__main__")

@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.2 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
+Loader-Version 2.3 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
 [Abschnitt 1](#1-eine-mod-schreiben).
@@ -20,6 +20,7 @@ der Datei, das Testen in Abschnitt 9. Projektstand: [Abschnitt 11](#11-projektst
    - [1.4 api.wrap im Detail](#14-apiwrap-im-detail)
    - [1.5 Muster](#15-muster)
    - [1.6 Tasten mit api.taste](#16-tasten-mit-apitaste)
+   - [1.7 Nur über die Schnittstelle](#17-nur-über-die-schnittstelle)
 - [2. Bestehende Mods](#2-bestehende-mods)
    - [2.1 teilpunktemod](#21-teilpunktemod)
    - [2.2 keyboardonly](#22-keyboardonly)
@@ -122,12 +123,16 @@ damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
 | `api.name` | Ordnername der Mod |
 | `api.ordner` | Ordner der Mod (`pathlib.Path`) |
 | `api.app_ordner` | Ordner der gestarteten App |
-| `api.loader_version` | z. B. `"2.2"` |
+| `api.loader_version` | z. B. `"2.3"` |
 | `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
 | `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
 | `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (1.4); gibt das bisherige Original zurück |
 | `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
 | `api.taste(f)` | `f(taste, modifikatoren, gehalten)` bei jedem Tastendruck; `True` = verbraucht (1.6, seit Loader 2.2) |
+| `api.eingabe(f)` | `f("taste")` bzw. `f("maus")` bei jedem Tastendruck, Klick, Tippen oder Scrollen, auch wenn eine Mod die Taste verbraucht (seit Loader 2.3) |
+| `api.mauszeiger(f)` | `f(x, y)` bei jeder Mausbewegung, in Fensterkoordinaten (seit Loader 2.3) |
+| `api.beim_beenden(f)` | `f(app)` beim Beenden, bevor die App selbst speichert (seit Loader 2.3) |
+| `api.fenster()` | Fenster der App (Kivy `Window`), zum Lesen und Zeichnen (seit Loader 2.3) |
 | `api.app()` | laufende `MDApp` oder `None` |
 | `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
 | `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
@@ -213,6 +218,30 @@ api.taste(taste)                       # in install(api) oder nach dem App-Start
   verbraucht ist. Enter, Pfeile, Rücktaste usw. dagegen nicht.
 - Die Tastenverteilung wird nur an das Fenster gebunden, wenn beim Aufbau der App eine Funktion angemeldet ist.
 
+### 1.7 Nur über die Schnittstelle
+
+**Alles, was App, Fenster oder Datenordner betrifft, läuft über `api`** (Regel des Nutzers vom 29.12.2026). Eine Mod greift nicht
+selbst an der Schnittstelle vorbei:
+
+| Nicht | Sondern |
+|-------|---------|
+| `import learnscreen` | `api.modul("learnscreen")` |
+| `LearnScreen.methode = ...` | `api.wrap(...)` |
+| `MDApp.get_running_app()` | `api.app()` |
+| `app.fsh.ret_directory` | `api.daten_ordner()` |
+| `from kivy.core.window import Window` | `api.fenster()` |
+| `Window.bind(on_key_down=...)`, `on_touch_down`, `mouse_pos` | `api.taste`, `api.eingabe`, `api.mauszeiger` |
+| `app.bind(on_stop=...)`, `on_start` | `api.beim_beenden`, `api.nach_app_start` |
+| `logging.getLogger(...)` | `api.log` |
+
+Fehlt eine Schnittstelle, wird sie im Loader ergänzt (`LOADER_VERSION` erhöhen, 12.3), nicht in der Mod umgangen. Die Mod prüft in
+`install` mit `hasattr(api, "...")`, ob der Loader neu genug ist. Erlaubt bleiben eigene Kivy- und KivyMD-Widgets samt deren `bind`,
+`Clock` und `metrics`. `tests/test_schnittstelle.py` prüft den Quelltext aller Mods darauf. Direktes Überschreiben von
+Methoden (zweite Zeile) erkennt der Test nicht.
+
+`api.eingabe`, `api.mauszeiger` und `api.beim_beenden` beobachten nur: Sie verbrauchen nichts, Rückgabewerte sind egal, Fehler
+werden protokolliert. Anmelden in `install(api)` oder `nach_app_start`; ohne Anmeldung bindet der Loader nichts.
+
 ---
 
 ## 2. Bestehende Mods
@@ -251,7 +280,7 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.3, braucht Loader 2.2). Das aktuelle
+App vollständig mit der Tastatur bedienen (Version 1.4, braucht Loader 2.3). Das aktuelle
 Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
@@ -280,13 +309,13 @@ Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. A
   gesetzte Haken, eingeschaltete Schalter) mit etwas Abstand. So passt er auch zu hellem Design und anderen Farben (Wunsch des Nutzers).
 - **Dialoge** schirmen ab: Kürzel der App wirken nicht auf die Seite dahinter (App-Fehler #17).
 - Gehaltenes Enter oder links/rechts löst nur einmal aus.
-- Umhüllt: `MSTLernapp.show_dialog` (ergänzt die Übersicht von Strg+H). Tasten über `api.taste`.
+- Umhüllt: `MSTLernapp.show_dialog` (ergänzt die Übersicht von Strg+H). Tasten über `api.taste`, Mausklicks über `api.eingabe`.
 - `app.keyboardonly` ist der `Navigator` (für Tests und andere Mods).
 - Datei-Auswahldialoge gehören zum System und haben ihre eigene Tastaturbedienung.
 
 ### 2.3 betterstatistics
 
-Karte oben auf der Statistikseite (Version 1.0). Ein Knopf wechselt zwischen Lernfortschritt (mit Trend bis zur
+Karte oben auf der Statistikseite (Version 1.1, braucht Loader 2.3). Ein Knopf wechselt zwischen Lernfortschritt (mit Trend bis zur
 Klausur) und Lernzeit pro Tag; darunter steht die Effizienz dieser Woche. Maus oder Tippen zeigt den Wert eines Tages.
 
 Festlegungen des Nutzers (29.12.2026):
@@ -311,8 +340,8 @@ Technik:
   reihum in Katalogreihenfolge. Frühere Tageswerte und Zeiten sind deshalb Schätzungen (`"geschaetzt": true`, blasse Balken).
   Zeiten aus dem Log gibt es nur für Tage mit Antworten.
 - Umhüllt: `Progress.record_attempt`, `ProgressScreen.build_statistics`, `MSTLernapp._reset_all_progress_data`
-  („Fortschritt zurücksetzen“ leert auch diesen Verlauf). Aktivität kommt über `on_key_up` und `on_touch_down` des Fensters,
-  weil keyboardonly das Drücken der Tasten verbraucht.
+  („Fortschritt zurücksetzen“ leert auch diesen Verlauf). Aktivität kommt über `api.eingabe`, der Wert unter der Maus über
+  `api.mauszeiger`, gespeichert wird zuletzt in `api.beim_beenden`.
 - Klausurversuche zählen zur Lernzeit, nicht zum Fortschritt: Die App trägt sie dort nicht ein.
 - `app.betterstatistics` ist das `Statistik`-Objekt (für Tests und andere Mods).
 
@@ -328,8 +357,8 @@ Technik:
 | `MSTModloader-<version>-Linux.zip` | wie Windows, aber mit `Linux_installieren.sh` statt der Windows-Skripte |
 | `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
-| `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.2) |
-| `betterstatistics-<version>.zip` | Ordner `betterstatistics/` zum Entpacken nach `mods/` (noch nicht gebaut) |
+| `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.3) |
+| `betterstatistics-<version>.zip` | Ordner `betterstatistics/` zum Entpacken nach `mods/` (braucht Loader 2.3) |
 
 ### 3.2 Was die Installer tun
 
@@ -440,7 +469,7 @@ Auf echtem Windows hat der Nutzer getestet (Rückmeldung vom 28.12.2026): Es fun
 gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTModloader.py` in einer
 Eingabeaufforderung starten, damit sie sichtbar sind.
 
-Dieser Test betraf Loader 2.1. Loader 2.2 und keyboardonly sind unter Windows noch nicht getestet (Issue #18).
+Dieser Test betraf Loader 2.1. Loader 2.3, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
 
 ---
 
@@ -666,12 +695,13 @@ installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HO
 
 | Datei | prüft |
 |-------|-------|
-| `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung; `ModAPI.taste`: Namen, Wiederholung, Reihenfolge, Verbrauch, Fehler (ohne App, System-Python reicht) |
+| `tests/test_api.py` | `ModAPI.wrap`: Fehler in Hülle → Original läuft weiter, App-Fehler werden weitergegeben, classmethod/staticmethod, Verschachtelung; `ModAPI.taste`: Namen, Wiederholung, Reihenfolge, Verbrauch, Fehler; `eingabe`/`mauszeiger`/`beim_beenden` (ohne App, System-Python reicht) |
+| `tests/test_schnittstelle.py` | Quelltext aller Mods: keine Zugriffe an `api` vorbei (1.7), mit Gegenprobe |
 | `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • N Mods geladen“ (N = Ordner in `mods/`) |
 | `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
 | `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (35 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
 | `tests/test_betterstatistics_logik.py` | Rechenlogik ohne App: Tagesgrenze, Pausen, Trend, Effizienz, Nachtragen aus dem Log, Speichern, Einstellungen |
-| `tests/test_betterstatistics.py` | Mod betterstatistics in der App (25 Prüfungen, ohne keyboardonly 24): Fortschritt nachgerechnet, Antwort, Lernzeit, Texte, Umschalten, schmales Fenster, Zurücksetzen, Beenden |
+| `tests/test_betterstatistics.py` | Mod betterstatistics in der App (26 Prüfungen, ohne keyboardonly 25): Fortschritt nachgerechnet, Antwort, Lernzeit, Texte, Umschalten, schmales Fenster, Zurücksetzen, Beenden |
 
 Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
 `tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
@@ -774,8 +804,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 29.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.2 · teilpunktemod 1.2 · keyboardonly 1.3 · betterstatistics 1.0 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` enthält noch keyboardonly 1.2 und kein betterstatistics, sonst Stand des Codes (alle fünf Pakete am 28.12. gebaut;
+**Versionen:** Loader 2.3 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle sechs Pakete am 29.12. gebaut;
 Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
@@ -783,7 +813,8 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
   `wrap` gibt App-Fehler weiter (#1)
 - teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
   identische Antworten (#13)
-- keyboardonly und `api.taste` (Loader 2.2), getestet unter Linux; unter Windows noch nicht (#18)
+- Schnittstelle vollständig über den Loader (2.3, Abschnitt 1.7): alle Mods ohne direkte Zugriffe, per Test geprüft
+- keyboardonly und `api.taste`, getestet unter Linux; unter Windows noch nicht (#18)
 - betterstatistics (2.3), getestet unter Linux; unter Windows noch nicht (#18)
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
@@ -802,7 +833,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
-| 18 | Windows: Loader 2.2, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
+| 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).
@@ -837,6 +868,8 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
    und fragen. Beispiel: Der Zeilenumbruch in der MSTModloader-Zeile der README-Downloadtabelle ist
    absichtlich.
 8. **Pakete in `dist/` nur auf ausdrückliche Anweisung neu bauen** ([3.3](#33-pakete-bauen)).
+9. **Mods erreichen App, Fenster und Datenordner nur über `api`** ([1.7](#17-nur-über-die-schnittstelle)). Fehlt etwas, den
+   Loader erweitern.
 
 Wo das Projekt gerade steht und was als Nächstes ansteht: [Abschnitt 11](#11-projektstand-und-nächste-schritte).
 

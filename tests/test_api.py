@@ -50,4 +50,15 @@ log.clear(); t.key_down(None, 13, 0, None, []); t.key_up(None, 13); t.key_down(N
 R["taste_gehalten"] = [x[3] for x in log] == [True, False]
 log.clear(); R["taste_weiter"] = t.key_down(None, 97, 0, "A", []) is False and [x[:2] for x in log] == [("zweite", "a"), ("erste", "a")]
 log.clear(); R["taste_fehler"] = t.key_down(None, 282, 0, chr(282), []) is False and [x[:2] for x in log] == [("zweite", "f1"), ("erste", "f1")]
+# api.eingabe, mauszeiger, beim_beenden: nur bei Bedarf gebunden, verbrauchen nichts, Fehler stoeren andere nicht
+class Quelle:
+    def __init__(self): self.b = {}
+    def bind(self, **k): self.b.update(k)
+e = ml._Ereignisse(); ml.ModAPI._ereignisse = e; w, a = Quelle(), Quelle()
+e.verbinden(a, w); R["ohne_mods_unberuehrt"] = not w.b and not a.b
+log.clear(); api.eingabe(lambda art: 1 / 0); api.eingabe(lambda art: log.append(art) or True)
+api.mauszeiger(lambda x, y: log.append((x, y))); api.beim_beenden(lambda app: log.append(app))
+e.verbinden(a, w)
+R["ereignisse_verbrauchen_nichts"] = [w.b["on_key_down"](w, 13), w.b["on_touch_down"](w, None), w.b["mouse_pos"](w, (3, 4)), a.b["on_stop"](a)] == [False] * 4
+R["ereignisse"] = log == ["taste", "maus", (3, 4), a]
 print(R); print("ALLE OK" if all(R.values()) else "FEHLGESCHLAGEN")

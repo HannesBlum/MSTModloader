@@ -2,7 +2,7 @@
 Ergebnis nach $OUT, Bilder daneben.
 
 Nicht direkt starten, sondern ueber tests/alle_tests.sh (Test-HOME mit Datenkopie)."""
-import json, os, pathlib, runpy, sys, traceback
+import json, os, pathlib, pwd, runpy, sys, traceback
 from datetime import date, datetime, timedelta
 from kivy.clock import Clock
 
@@ -80,6 +80,8 @@ def ablauf():
     g = k.graph; y = g.center_y
     g._waehle(g._x(date(2026, 12, 29)), y); R["wert_tag"] = k.zeile.text == "29.12.2026: 11,0 %"
     g._waehle(g._x(date(2027, 1, 1)), y); R["wert_trend"] = k.zeile.text == "01.01.2027: Trend 30,0 %"
+    # Mauszeiger kommt ueber api.mauszeiger
+    Window.mouse_pos = g.to_window(g._x(date(2026, 12, 28)), y); R["mauszeiger"] = k.zeile.text.startswith("28.12.2026")
     k.knopf.dispatch("on_release")
     yield .5
     R["umgeschaltet"] = g.art == "zeit" and k.titel.text == "Lernzeit pro Tag" and k.knopf_text.text == "Fortschritt"
@@ -143,6 +145,10 @@ def weiter(it):
         Clock.schedule_once(lambda _dt: weiter(it), t)
 
 
+# Ohne vorhandenen Verlauf beginnen, damit das Nachtragen geprueft wird - nur in der Datenkopie
+HEIM = pathlib.Path(os.environ["HOME"]).resolve()
+if HEIM == pathlib.Path(pwd.getpwuid(os.getuid()).pw_dir).resolve(): sys.exit("Nur mit Test-HOME starten")
+(HEIM / "Documents/MST_Lernapp/statistics/betterstatistics.json").unlink(missing_ok=True)
 Clock.schedule_once(lambda _dt: weiter(ablauf()), 1.5)
 sys.argv = [os.environ["LOADER"]]
 try:

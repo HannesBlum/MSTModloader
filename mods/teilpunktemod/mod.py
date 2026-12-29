@@ -17,18 +17,16 @@ Gespeicherte Teilpunkt-Haekchen: <App-Datenordner>/statistics/teilpunkte_auswahl
 from __future__ import annotations
 
 import json
-import logging
 import os
 import re
 import tempfile
-from pathlib import Path
 
 NAME = "Teilpunkte"
-VERSION = "1.2"
+VERSION = "1.3"
 BESCHREIBUNG = "Teilpunkte einzeln abhaken (Lernen und Klausur-Bewertung)"
 SELECTION_FILE = "teilpunkte_auswahl.json"
 
-log = logging.getLogger("learn_module")  # wird in install() durch api.log ersetzt
+API = log = None                         # setzt install(): Schnittstelle des MSTModloaders
 
 
 def _info(msg):
@@ -79,17 +77,15 @@ CATALOG = None
 # ----------------------------------------------------------------------------
 # Gespeicherte Teilpunkt-Auswahl (Lernmodus)
 # ----------------------------------------------------------------------------
-def _selection_path(app):
+def _selection_path():
     try:
-        d = app.fsh.ret_directory
-        d = d() if callable(d) else d
-        return Path(d) / "statistics" / SELECTION_FILE
+        return API.daten_ordner() / "statistics" / SELECTION_FILE
     except Exception:
         return None
 
 
-def _load_selection(app):
-    p = _selection_path(app)
+def _load_selection():
+    p = _selection_path()
     if p and p.exists():
         try:
             return json.load(open(p, encoding="utf-8")).get("auswahl", {})
@@ -98,11 +94,11 @@ def _load_selection(app):
     return {}
 
 
-def _save_selection(app, qid, sel_by_idx):
-    p = _selection_path(app)
+def _save_selection(qid, sel_by_idx):
+    p = _selection_path()
     if not p:
         return
-    data = _load_selection(app)
+    data = _load_selection()
     data[str(qid)] = {str(k): list(v) for k, v in sel_by_idx.items()}
     p.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".tp_", suffix=".json")
@@ -122,7 +118,6 @@ def _make_sub_row(main_row, main_label, main_checkbox, text, last=False):
     """Eine eingerueckte Teilpunkt-Zeile im Stil der Antwortzeile."""
     from kivy.metrics import dp
     from kivy.uix.anchorlayout import AnchorLayout
-    from kivymd.app import MDApp
     from kivymd.uix.boxlayout import MDBoxLayout
     from kivymd.uix.label import MDLabel
     from kivymd.uix.selectioncontrol import MDCheckbox
@@ -148,9 +143,8 @@ def _make_sub_row(main_row, main_label, main_checkbox, text, last=False):
     if hasattr(main_label, "role"):
         lbl.role = _smaller_role(main_label.role)
     try:
-        app = MDApp.get_running_app()
         lbl.theme_text_color = "Custom"
-        lbl.text_color = app.theme_cls.onSurfaceVariantColor
+        lbl.text_color = API.app().theme_cls.onSurfaceVariantColor
     except Exception:
         pass
     # Schrift etwas kleiner als die Antwort, folgt Aenderungen der Antwortschrift
@@ -190,14 +184,13 @@ class _Guard:
 # ----------------------------------------------------------------------------
 def _learn_add_subrows(screen, question):
     from kivy.clock import Clock
-    from kivymd.app import MDApp
 
     layout = getattr(screen, "answer_items_layout", None)
     items = getattr(screen, "current_answer_items", None) or []
     cbs = getattr(screen, "answer_checkbox_widgets", None) or {}
     if layout is None or not items:
         return
-    app = MDApp.get_running_app()
+    app = API.app()
 
     stored = {}
     entry = None
@@ -206,7 +199,7 @@ def _learn_add_subrows(screen, question):
     except Exception:
         pass
     if entry is not None and getattr(entry, "selected_answer_indices", None):
-        stored = _load_selection(app).get(str(question.id), {})
+        stored = _load_selection().get(str(question.id), {})
 
     # Hauptzeilen ueber ihre Reihenfolge zuordnen: answer_checkbox_widgets hat AnswerItem
     # (Dataclass, eq=True) als Schluessel, gleiche Antworten fallen dort zusammen (Issue #13).
@@ -389,8 +382,8 @@ def _review_points(kf, orig_value):
 # Installation
 # ----------------------------------------------------------------------------
 def install(api):
-    global CATALOG, log
-    log = api.log
+    global CATALOG, API, log
+    API, log = api, api.log
     CATALOG = _Catalog(api.ordner / "daten" / "teilpunkte.json")
 
     answer_item = api.modul("answer_item")
@@ -427,7 +420,7 @@ def install(api):
         q, snap = _snapshot_learn(self)
         res = original(self, *a, **kw)
         if q is not None and snap:
-            _save_selection(api.app(), q.id, snap)
+            _save_selection(q.id, snap)
         return res
     api.wrap(LS, "record_module_answer_and_next", record)
     api.wrap(LS, "record_topic_answer_and_next", record)
