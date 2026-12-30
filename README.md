@@ -31,8 +31,8 @@ Befehle auf meinem Rechner ausführen. Sag mir vor jedem Schritt kurz, was du vo
 
 Die Pakete habe ich heruntergeladen, meist liegen sie in Downloads:
 - MST-Lernapp-Linux-<Version>.zip (nur für Linux)
-- MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip
-- Mods: teilpunktemod-<Version>.zip, keyboardonly-<Version>.zip und/oder betterstatistics-<Version>.zip
+- MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip (nicht zwingend, nur für Mods)
+- Mods: teilpunktemod-<Version>.zip, keyboardonly-<Version>.zip und/oder betterstatistics-<Version>.zip (benötigen den Modloader)
 
 So gehst du vor:
 1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich
@@ -41,12 +41,12 @@ So gehst du vor:
    Ordner und führe dort "bash MST-Lernapp_installieren.sh" aus. Der Installer sucht meine
    Android-Version der App (MST-Lernapp…Android.zip oder .apk). Findet er sie nicht, frag mich nach
    dem Pfad und übergib ihn als Argument.
-3. Entpacke den MSTModloader in einen eigenen Ordner und führe den Installer aus:
+3. Falls vorhanden, Entpacke den MSTModloader in einen eigenen Ordner und führe den Installer aus:
    - Linux: bash Linux_installieren.sh
    - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File installer\install_windows.ps1
      (nicht die .bat, die wartet am Ende auf einen Tastendruck). Die MSTLernapp-exe muss vorher
      aus ihrer zip entpackt sein; findet der Installer sie nicht, frag mich, wo sie liegt.
-4. Entpacke jede Mod-zip in den Ordner mods des installierten Loaders, sodass z. B.
+4. Falls vorhanden, Entpacke jede Mod-zip in den Ordner mods des installierten Loaders, sodass z. B.
    mods/teilpunktemod/mod.py entsteht:
    - Linux: ~/.local/share/MSTModloader/mods
    - Windows: %LOCALAPPDATA%\MSTModloader\mods
