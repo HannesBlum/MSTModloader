@@ -6,17 +6,20 @@ Achtung: Alles hiervon habe ich gevibecoded, um Probleme, die mich gestört habe
 
 Support für Windows, Ports für Linux und Mac (Mac ungetestet, Issue #21), leider kein Support für Android.
 
+Version 1.0.0 ist die erste öffentliche Version. Unter Linux ist sie getestet. Unter Windows lief eine frühere
+Beta, 1.0.0 selbst ist dort noch nicht getestet (Issue #18).
+
 ## Downloads
 
 | Paket | Kurz |
 |-------|------|
-| [MST-Lernapp-Linux-1.2.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.2.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| [MST-Lernapp-Mac-1.0.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Mac-1.0.zip) | Dasselbe für Mac (ungetestet, Issue #21). |
-| MSTModloader 2.4: 
-[Windows](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Linux.zip) · [Mac](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Mac.zip) | Lädt Mods aus `mods/` für die Lernapp. |
-| [teilpunktemod-1.3.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
-| [keyboardonly-1.4.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
-| [betterstatistics-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
+| [MST-Lernapp-Linux-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/MST-Lernapp-Linux-1.0.0.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
+| [MST-Lernapp-Mac-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/MST-Lernapp-Mac-1.0.0.zip) | Dasselbe für Mac (ungetestet, Issue #21). |
+| MSTModloader 1.0.0: 
+[Windows](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/MSTModloader-1.0.0-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/MSTModloader-1.0.0-Linux.zip) · [Mac](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/MSTModloader-1.0.0-Mac.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| [teilpunktemod-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/teilpunktemod-1.0.0.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
+| [keyboardonly-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/keyboardonly-1.0.0.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
+| [betterstatistics-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/betterstatistics-1.0.0.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
 
 Reihenfolge: (unter Linux und auf dem Mac zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
@@ -192,16 +195,16 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 | Umschalt+Enter | Absatz in der Antwort |
 | Esc | Textfeld verlassen, Dialog schließen oder zurück |
 
-- Bei jeder neuen Frage ist das Antwortfeld schon ausgewählt (ab Version 1.3): Enter, Antwort tippen, Enter für die Lösung,
+- Bei jeder neuen Frage ist das Antwortfeld schon ausgewählt: Enter, Antwort tippen, Enter für die Lösung,
   Kästchen abhaken, Pfeil rechts für die nächste Frage.
 - Beim Schreiben bewegen die Pfeiltasten den Cursor.
 - Ist die Lösung sichtbar, speichert Pfeil rechts deine Häkchen als Bewertung und geht weiter, genau wie „Bestätigen“.
 - Im Bildzoom verschieben die Pfeile das Bild. Zu den Buttons kommst du dort mit Tab.
 - Strg+H zeigt alle Tasten. Die Maus funktioniert weiter.
 
-**Installation:** [keyboardonly-1.4.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+**Installation:** [keyboardonly-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/keyboardonly-1.0.0.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
-Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
+Braucht MSTModloader 1.0.0 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ## 5. Betterstatistics (betterstatistics)
 
@@ -216,13 +219,19 @@ Tage vor der Installation werden aus dem App-Log geschätzt (blasse Balken).
 
 **Klausurdatum ändern:** `mods/betterstatistics/einstellungen.json` bearbeiten (Format JJJJ-MM-TT) und die App neu starten.
 
-**Installation:** [betterstatistics-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+**Installation:** [betterstatistics-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/betterstatistics-1.0.0.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/betterstatistics/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
-Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
+Braucht MSTModloader 1.0.0 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ---
 
 Bekannte Einschränkungen stehen in den [Issues](https://github.com/HannesBlum/MSTModloader/issues).
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Ausgenommen sind die Inhalte des MST-Fragenkatalogs und alles, was daraus
+abgeleitet ist: `mods/teilpunktemod/daten/` und die Beschreibungen in `mods/teilpunktemod/quelle/labels.py`
+(siehe [LIZENZ.md](mods/teilpunktemod/LIZENZ.md)). Die MST-Lernapp selbst ist nicht Teil dieses Projekts und wird nicht mitgeliefert.
 
 ---
 

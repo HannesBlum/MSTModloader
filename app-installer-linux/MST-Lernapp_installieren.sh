@@ -18,7 +18,7 @@
 # Alles wird im Benutzerordner installiert, ohne Administratorrechte.
 set -euo pipefail
 
-INSTALLER_VERSION="1.2"
+INSTALLER_VERSION="1.0.0"
 UV_VERSION="0.14.0"
 declare -A UV_SHA256=(
     [x86_64]="5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from . import verlauf
 
 NAME = "Betterstatistics"
-VERSION = "1.1"
+VERSION = "1.0.0"
 BESCHREIBUNG = "Statistik: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit, Effizienz"
 
 SPEICHERN_ALLE = 60                             # Sekunden, solange nur Lernzeit dazukommt
@@ -106,7 +106,7 @@ class Statistik:
 
 def install(api):
     if not hasattr(api, "eingabe"):
-        raise RuntimeError("Betterstatistics braucht MSTModloader 2.3 oder neuer")
+        raise RuntimeError("Betterstatistics braucht MSTModloader 1.0.0 oder neuer")
     einst = verlauf.einstellungen(api.ordner / "einstellungen.json", api.log.warning)
     progress, progresscreen = api.modul("progress"), api.modul("progresscreen")
     laufend = {}                                # "s": Statistik, sobald die App laeuft

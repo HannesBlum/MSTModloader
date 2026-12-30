@@ -37,7 +37,7 @@ import traceback
 import types
 from pathlib import Path
 
-LOADER_VERSION = "2.4"
+LOADER_VERSION = "1.0.0"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 LOADER_DIR = Path(__file__).resolve().parent
@@ -327,7 +327,7 @@ class ModAPI:
         ModAPI._start_callbacks.append(run)
 
     def taste(self, func):
-        """func(taste, modifikatoren, gehalten) bei jedem Tastendruck aufrufen (seit Loader 2.2).
+        """func(taste, modifikatoren, gehalten) bei jedem Tastendruck aufrufen.
 
         taste: "enter", "up", "escape", "f1", "a" ... ; modifikatoren: Menge aus shift, ctrl,
         alt, meta; gehalten: True bei automatischer Wiederholung. Gibt func True zurueck, bekommen
@@ -337,7 +337,7 @@ class ModAPI:
         """
         ModAPI._tastatur.funktionen.insert(0, (func, self.log))
 
-    # Die folgenden drei beobachten nur (seit Loader 2.3). Anmelden in install(api) oder nach_app_start;
+    # Die folgenden drei beobachten nur. Anmelden in install(api) oder nach_app_start;
     # Fehler werden protokolliert.
     def eingabe(self, func):
         """func(art) bei jedem Tastendruck ("taste") und jedem Klick, Tippen oder Scrollen ("maus")."""

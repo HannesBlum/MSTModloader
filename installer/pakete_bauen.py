@@ -23,6 +23,7 @@ AUSGABE = ML / "dist"
 
 GEMEINSAM = [
     "MSTModloader.py",
+    "LICENSE",
     "README.md",
     "DOKUMENTATION.md",
     "installer/mst_exe_entpacken.py",
@@ -36,10 +37,10 @@ PLATTFORMEN = {
 # App-Installer: Ordner mit dem Installer (und INSTALLER_VERSION), Dateien relativ zum Repository
 APP_INSTALLER = {
     "Linux": ("app-installer-linux", ["app-installer-linux/MST-Lernapp_installieren.sh",
-                                      "app-installer-linux/requirements.txt", "app-installer-linux/LIESMICH.md"]),
+                                      "app-installer-linux/requirements.txt", "app-installer-linux/LIESMICH.md", "LICENSE"]),
     "Mac": ("app-installer-mac", ["app-installer-mac/MST-Lernapp_installieren.sh", "app-installer-linux/requirements.txt",
                                   "app-installer-mac/LIESMICH.md", "app-installer-mac/mac_dateidialog.py",
-                                  "installer/mac_app_anlegen.py"]),
+                                  "installer/mac_app_anlegen.py", "LICENSE"]),
 }
 CRLF = {".bat", ".ps1"}                 # Windows-Skripte mit Windows-Zeilenenden
 AUSFUEHRBAR = {".sh"}
@@ -100,6 +101,7 @@ def mod_paket(name):
     version = _konstante(ordner / "mod.py", "VERSION")
     ziel = AUSGABE / f"{name}-{version}.zip"
     with zipfile.ZipFile(ziel, "w") as z:
+        _schreibe(z, ML / "LICENSE", f"{name}/LICENSE")
         for p in sorted(ordner.rglob("*")):
             if p.is_file() and not (set(p.relative_to(ordner).parts) & IGNORIEREN):
                 _schreibe(z, p, f"{name}/{p.relative_to(ordner).as_posix()}")

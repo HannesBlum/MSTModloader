@@ -9,7 +9,7 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.4"
+VERSION = "1.0.0"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
@@ -441,7 +441,7 @@ class Navigator:
 
 def install(api):
     if not hasattr(api, "eingabe"):
-        raise RuntimeError("Keyboardonly braucht MSTModloader 2.3 oder neuer")
+        raise RuntimeError("Keyboardonly braucht MSTModloader 1.0.0 oder neuer")
 
     def start(app):
         nav = Navigator(app, api)

@@ -22,7 +22,7 @@ import re
 import tempfile
 
 NAME = "Teilpunkte"
-VERSION = "1.3"
+VERSION = "1.0.0"
 BESCHREIBUNG = "Teilpunkte einzeln abhaken (Lernen und Klausur-Bewertung)"
 SELECTION_FILE = "teilpunkte_auswahl.json"
 

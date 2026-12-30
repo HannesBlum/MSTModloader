@@ -10,8 +10,8 @@ labels: bug
 
 ## Betroffen
 - Teil: <!-- Loader / teilpunktemod / Installer Windows / Installer Linux / Inhalt (Fragenkatalog) / App (upstream) -->
-- Version: <!-- z. B. MSTModloader 2.1, teilpunktemod 1.1, MST-Lernapp 2.3.2 -->
-- System: <!-- Linux / Windows -->
+- Version: <!-- z. B. MSTModloader 1.0.0, teilpunktemod 1.0.0, MST-Lernapp 2.3.2 -->
+- System: <!-- Linux / Windows / macOS -->
 
 ## Reproduzieren
 1.

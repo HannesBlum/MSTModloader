@@ -12,7 +12,7 @@
 # Muss mit dem Bash 3.2 von macOS laufen: kein mapfile, keine assoziativen Arrays.
 set -euo pipefail
 
-INSTALLER_VERSION="1.0"
+INSTALLER_VERSION="1.0.0"
 UV_VERSION="0.14.0"
 UV_SHA256_aarch64="9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1"
 UV_SHA256_x86_64="07fdb9ee2c47f75a690aa112499a47795d16f4d4c6003e1fb039d129a7f75f45"

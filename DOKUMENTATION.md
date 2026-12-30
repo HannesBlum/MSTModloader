@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.4 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows); macOS nur nachgebildet, siehe [3.5](#35-macos) · Stand 30.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
+Loader-Version 1.0.0 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit einer Beta (Loader 2.1), siehe [3.4](#34-teststand-windows); macOS nur nachgebildet, siehe [3.5](#35-macos) · Stand 30.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
 [Abschnitt 1](#1-eine-mod-schreiben).
@@ -124,16 +124,16 @@ damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
 | `api.name` | Ordnername der Mod |
 | `api.ordner` | Ordner der Mod (`pathlib.Path`) |
 | `api.app_ordner` | Ordner der gestarteten App |
-| `api.loader_version` | z. B. `"2.4"` |
+| `api.loader_version` | z. B. `"1.0.0"` |
 | `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
 | `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
 | `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (1.4); gibt das bisherige Original zurück |
 | `api.nach_app_start(f)` | `f(app)` einmal nach `build()` ausführen; Fehler werden protokolliert |
-| `api.taste(f)` | `f(taste, modifikatoren, gehalten)` bei jedem Tastendruck; `True` = verbraucht (1.6, seit Loader 2.2) |
-| `api.eingabe(f)` | `f("taste")` bzw. `f("maus")` bei jedem Tastendruck, Klick, Tippen oder Scrollen, auch wenn eine Mod die Taste verbraucht (seit Loader 2.3) |
-| `api.mauszeiger(f)` | `f(x, y)` bei jeder Mausbewegung, in Fensterkoordinaten (seit Loader 2.3) |
-| `api.beim_beenden(f)` | `f(app)` beim Beenden, bevor die App selbst speichert (seit Loader 2.3) |
-| `api.fenster()` | Fenster der App (Kivy `Window`), zum Lesen und Zeichnen (seit Loader 2.3) |
+| `api.taste(f)` | `f(taste, modifikatoren, gehalten)` bei jedem Tastendruck; `True` = verbraucht (1.6) |
+| `api.eingabe(f)` | `f("taste")` bzw. `f("maus")` bei jedem Tastendruck, Klick, Tippen oder Scrollen, auch wenn eine Mod die Taste verbraucht |
+| `api.mauszeiger(f)` | `f(x, y)` bei jeder Mausbewegung, in Fensterkoordinaten |
+| `api.beim_beenden(f)` | `f(app)` beim Beenden, bevor die App selbst speichert |
+| `api.fenster()` | Fenster der App (Kivy `Window`), zum Lesen und Zeichnen |
 | `api.app()` | laufende `MDApp` oder `None` |
 | `api.daten_ordner()` | Datenordner der App (`app.fsh.ret_directory`), vor dem App-Start `None` |
 | `api.patches` | Liste der umhüllten Stellen dieser Mod, z. B. `"LearnScreen._display_answer_items"` |
@@ -163,7 +163,7 @@ api.wrap(ziel, "name", huelle)
   Wirft das **Original** einen Fehler, wird er unverändert an die App weitergegeben, genau wie ohne
   Mod (die App reagiert also wie gewohnt darauf). Fängt die Hülle den Fehler des Originals selbst ab
   und behandelt ihn, gilt das Ergebnis der Hülle. Wirft sie danach einen *anderen* Fehler, wird dieser
-  protokolliert und der ursprüngliche Fehler des Originals weitergegeben (seit Loader 2.1).
+  protokolliert und der ursprüngliche Fehler des Originals weitergegeben.
 - Wirft `install` eine Exception, wird die Mod nicht gezählt – **aber bereits angemeldete Hüllen
   und `nach_app_start`-Funktionen bleiben aktiv.** Darum in `install` erst alles Fehleranfällige,
   dann die `api.wrap`-Aufrufe.
@@ -281,7 +281,7 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.4, braucht Loader 2.3). Das aktuelle
+App vollständig mit der Tastatur bedienen (Version 1.0.0, braucht Loader 1.0.0). Das aktuelle
 Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
@@ -296,7 +296,7 @@ Element bekommt einen breiteren Rand.
 
 Entscheidungen des Nutzers (28.12.2026): Enter im Notizfeld zeigt die Lösung bzw. geht in der Klausur weiter; Pfeile
 im Textfeld bewegen den Cursor; Pfeil rechts bei sichtbarer Lösung speichert wie bisher die Häkchen.
-Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. Ablauf beim Lernen: Enter, tippen, Enter
+Seit 29.12.2026: Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. Ablauf beim Lernen: Enter, tippen, Enter
 (Lösung), Kästchen mit Enter setzen, Pfeil rechts (nächste Frage, wieder Antwortfeld).
 
 - **Elemente** kommen bei jedem Tastendruck aus dem Widget-Baum (`Navigator.elemente`), es gibt keine Listen je
@@ -316,7 +316,7 @@ Seit 1.3 (29.12.2026): Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. A
 
 ### 2.3 betterstatistics
 
-Karte oben auf der Statistikseite (Version 1.1, braucht Loader 2.3). Ein Knopf wechselt zwischen Lernfortschritt (mit Trend bis zur
+Karte oben auf der Statistikseite (Version 1.0.0, braucht Loader 1.0.0). Ein Knopf wechselt zwischen Lernfortschritt (mit Trend bis zur
 Klausur) und Lernzeit pro Tag; darunter steht die Effizienz dieser Woche. Maus oder Tippen zeigt den Wert eines Tages.
 
 Festlegungen des Nutzers (29.12.2026):
@@ -360,8 +360,8 @@ Technik:
 | `MST-Lernapp-Mac-<version>.zip` | Installer für die App unter macOS (`app-installer-mac/`), mit `requirements.txt` aus `app-installer-linux/` und `mac_app_anlegen.py` ([3.5](#35-macos)) |
 | `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
-| `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.3) |
-| `betterstatistics-<version>.zip` | Ordner `betterstatistics/` zum Entpacken nach `mods/` (braucht Loader 2.3) |
+| `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 1.0.0) |
+| `betterstatistics-<version>.zip` | Ordner `betterstatistics/` zum Entpacken nach `mods/` (braucht Loader 1.0.0) |
 
 ### 3.2 Was die Installer tun
 
@@ -462,6 +462,10 @@ Nach dem Bauen:
 - Inhalt prüfen (`unzip -p <zip> <pfad> | cmp - <datei>`) und unter Linux einmal aus den zips in ein
   Test-HOME installieren, dann `LOADER=<testhome>/.local/share/MSTModloader/MSTModloader.py bash tests/alle_tests.sh`.
 
+**Release veröffentlichen** (nur auf Anweisung des Nutzers): Die Download-Links der README zeigen auf das GitHub-Release
+(`releases/download/v<version>/…`), nicht auf `dist/`. Nach dem Push also
+`gh release create v<version> dist/*.zip --title "..." --notes-file text.md` ausführen und die Links ohne Anmeldung prüfen.
+
 ### 3.4 Teststand Windows
 
 Auf dem Entwicklerrechner (Linux, ohne Wine) geprüft: Entpacken der echten exe, automatisches
@@ -473,7 +477,7 @@ Auf echtem Windows hat der Nutzer getestet (Rückmeldung vom 28.12.2026): Es fun
 gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTModloader.py` in einer
 Eingabeaufforderung starten, damit sie sichtbar sind.
 
-Dieser Test betraf Loader 2.1. Neuere Loader (aktuell 2.4), die neue Suche und Schlussmeldung des Installers, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
+Dieser Test betraf die Beta mit Loader 2.1. Version 1.0.0, die neue Suche und Schlussmeldung des Installers, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
 
 ### 3.5 macOS
 
@@ -622,7 +626,7 @@ weil ein umgeleitetes `HOME` sonst auch den App-Pfad `~/...` umleitet).
   "mods": {
     "teilpunktemod": {
       "laden": true,
-      "version": "1.1",
+      "version": "1.0.0",
       "beschreibung": "Teilpunkte einzeln abhaken (Lernen und Klausur-Bewertung)"
     }
   }
@@ -831,22 +835,25 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.4 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.2 · App-Installer Mac 1.0 · MST-Lernapp 2.3.2 ·
+**Versionen:** alles 1.0.0 (Loader, teilpunktemod, keyboardonly, betterstatistics, App-Installer Linux und Mac), erste öffentliche Version vom 30.12.2026 · MST-Lernapp 2.3.2 ·
 Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle acht Pakete, gebaut am 30.12.;
 App-Installer, Loader und Mods unter Linux aus den zips installiert und getestet).
+
+**Alte Nummern gehören zur Beta:** Loader 2.4 = v0.2.4, 2.3 = v0.2.3 usw.; ebenso die alten Nummern der Mods und App-Installer.
+Alte Commits und Issues nennen noch diese Nummern. 1.0.0 ist also neuer als 2.4.
 
 **Fertig und getestet:**
 - Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
   `wrap` gibt App-Fehler weiter (#1)
 - teilpunktemod: Lernen, Themen-Lernen, Klausur-Bewertung, Statistik, Wiederherstellen;
   identische Antworten (#13)
-- Schnittstelle vollständig über den Loader (2.3, Abschnitt 1.7): alle Mods ohne direkte Zugriffe, per Test geprüft
+- Schnittstelle vollständig über den Loader (Abschnitt 1.7): alle Mods ohne direkte Zugriffe, per Test geprüft
 - keyboardonly und `api.taste`, getestet unter Linux; unter Windows noch nicht (#18)
 - betterstatistics (2.3), getestet unter Linux; unter Windows noch nicht (#18)
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
 - Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
-- Mac-Port (Loader 2.4, App-Installer Mac 1.0): nur unter Linux nachgebildet getestet, auf keinem echten Mac (#21, 3.5)
+- Mac-Port (Loader und App-Installer Mac): nur unter Linux nachgebildet getestet, auf keinem echten Mac (#21, 3.5)
 - README mit Download-Links und Agenten-Prompt (Abschnitt 0 der README); Testsuite `tests/`
 
 **Offene Issues** (aktueller Stand immer mit `gh issue list`):
@@ -861,7 +868,7 @@ App-Installer, Loader und Mods unter Linux aus den zips installiert und getestet
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
-| 18 | Windows: Loader 2.4, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
+| 18 | Windows: Loader 1.0.0, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 | 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
 | 21 | macOS: Mac-Port ungetestet | kein Mac vorhanden; auf Rückmeldungen warten |
 | 23 | Installer auf Python und Pakete von 2.3.2 festgelegt | erst relevant, wenn eine neue App-Version Python oder Pakete wechselt (12.4) |
@@ -874,7 +881,9 @@ App-Installer, Loader und Mods unter Linux aus den zips installiert und getestet
 - `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
   bestehen – **die Historie wird nicht umgeschrieben** (Entscheidung vom 28.12.2026).
 - Teilweise abgeleitete Teilpunkt-Beschreibungen bleiben, wie sie sind (#8, am 30.12.2026 ohne Änderung geschlossen).
-- Das Repository bleibt privat; Download-Links funktionieren daher nur angemeldet.
+- Das Repository ist seit 30.12.2026 öffentlich, auch der Fragenkatalog darin (der Nutzer darf ihn weitergeben). Windows wird
+  veröffentlicht, obwohl 1.0.0 dort noch ungetestet ist.
+- Lizenz: MIT für den Code, der Fragenkatalog und Abgeleitetes sind ausgenommen (`mods/teilpunktemod/LIZENZ.md`).
 - Die xlsx-Kopie bleibt in der teilpunktemod-zip (die Mod braucht sie, sie muss in die App importiert werden).
 
 ---
@@ -940,10 +949,16 @@ neue App prüfen ([Abschnitt 8](#8-die-app-verstehen)), alle Tests aus [Abschnit
 
 ### 12.5 Repository und Issues
 
-Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweig `main`) mit einem **privaten**
+Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweige `indev` und `main`) mit einem **öffentlichen**
 GitHub-Repository als `origin` (`HannesBlum/MSTModloader`). Zugriff über die GitHub-CLI `gh`
 (`gh auth status`). **Vor Arbeitsbeginn `git pull --rebase`**: Der Nutzer bearbeitet Dateien auch
-direkt auf GitHub. Nach jedem Commit `git push`.
+direkt auf GitHub.
+
+**Zweige:** Gearbeitet wird nur auf `indev`; nach jedem Commit `git push` (nach `origin/indev`). **`main` ist der
+veröffentlichte Stand und wird nur auf ausdrückliche Anweisung des Nutzers aktualisiert** (Entscheidung vom 30.12.2026).
+Vorher Änderungen holen, die der Nutzer direkt auf `main` gemacht hat (`git fetch && git merge origin/main`), dann `indev`
+nach `main` übernehmen, ohne Force-Push. Auch `indev` ist öffentlich sichtbar. „fixes #12“ schließt ein Issue erst, wenn der
+Commit auf `main` ist; bis dahin im Issue kommentieren, dass der Fix auf `indev` liegt.
 
 **Jeder gefundene Fehler und jede bekannte Einschränkung wird als GitHub-Issue dokumentiert**, auch
 wenn er sofort behoben wird. Vorlage: `.github/ISSUE_TEMPLATE/fehler.md`. Pflichtinhalt:
@@ -962,7 +977,7 @@ Ablauf:
 ```bash
 gh issue create --title "..." --label bug,loader --body-file text.md   # Fehler gefunden
 git commit -m "Kurzbeschreibung (fixes #12)"                         # Fix mit Issue-Nummer
-git push                                                             # schließt #12 automatisch
+git push                                                             # nach indev; schließt #12 erst auf main
 gh issue comment 12 --body "Behoben in <commit>, Version X.Y: ..."   # Fix beschreiben
 gh issue close 12 --reason completed                                 # falls nicht automatisch
 ```
