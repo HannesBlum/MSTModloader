@@ -4,6 +4,8 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 
 Achtung: Alles hiervon habe ich gevibecoded, um Probleme, die mich gestört haben, zu lösen.
 
+Support für Windows, Ports für Linux, leider kein Support für Android.
+
 ## Downloads
 
 | Paket | Kurz |
