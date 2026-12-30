@@ -204,7 +204,7 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 
 **Installation:** [keyboardonly-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/keyboardonly-1.0.0.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
-Braucht MSTModloader 1.0.0 oder neuer. Unter Windows noch nicht getestet (Issue #18).
+Unter Windows noch nicht getestet (Issue #18).
 
 ## 5. Betterstatistics (betterstatistics)
 
