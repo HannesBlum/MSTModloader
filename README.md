@@ -10,12 +10,12 @@ Support für Windows, Ports für Linux, leider kein Support für Android.
 
 | Paket | Kurz |
 |-------|------|
-| [MST-Lernapp-Linux-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.1.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
+| [MST-Lernapp-Linux-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.1.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
 | MSTModloader 2.3: 
-[Windows](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.3-Windows.zip) · [Linux](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/MSTModloader-2.3-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
-| [teilpunktemod-1.3.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
-| [keyboardonly-1.4.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
-| [betterstatistics-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
+[Windows](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.3-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.3-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| [teilpunktemod-1.3.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
+| [keyboardonly-1.4.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
+| [betterstatistics-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
 
 Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
@@ -178,7 +178,7 @@ Mit dieser Mod bedienst du die App komplett ohne Maus. Das ausgewählte Element 
 - Im Bildzoom verschieben die Pfeile das Bild. Zu den Buttons kommst du dort mit Tab.
 - Strg+H zeigt alle Tasten. Die Maus funktioniert weiter.
 
-**Installation:** [keyboardonly-1.4.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+**Installation:** [keyboardonly-1.4.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/keyboardonly/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
 Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
@@ -195,13 +195,13 @@ Tage vor der Installation werden aus dem App-Log geschätzt (blasse Balken).
 
 **Klausurdatum ändern:** `mods/betterstatistics/einstellungen.json` bearbeiten (Format JJJJ-MM-TT) und die App neu starten.
 
-**Installation:** [betterstatistics-1.1.zip](https://github.com/DergrosseMann/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
+**Installation:** [betterstatistics-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/betterstatistics/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
 Braucht MSTModloader 2.3 oder neuer. Unter Windows noch nicht getestet (Issue #18).
 
 ---
 
-Bekannte Einschränkungen stehen in den [Issues](https://github.com/DergrosseMann/MSTModloader/issues).
+Bekannte Einschränkungen stehen in den [Issues](https://github.com/HannesBlum/MSTModloader/issues).
 
 ---
 

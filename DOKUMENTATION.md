@@ -910,7 +910,7 @@ neue App prüfen ([Abschnitt 8](#8-die-app-verstehen)), alle Tests aus [Abschnit
 ### 12.5 Repository und Issues
 
 Das Projekt ist ein Git-Repository (Ordner `MSTModloader`, Zweig `main`) mit einem **privaten**
-GitHub-Repository als `origin` (`DergrosseMann/MSTModloader`). Zugriff über die GitHub-CLI `gh`
+GitHub-Repository als `origin` (`HannesBlum/MSTModloader`). Zugriff über die GitHub-CLI `gh`
 (`gh auth status`). **Vor Arbeitsbeginn `git pull --rebase`**: Der Nutzer bearbeitet Dateien auch
 direkt auf GitHub. Nach jedem Commit `git push`.
 
