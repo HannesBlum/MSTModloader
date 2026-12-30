@@ -221,7 +221,7 @@ Tage vor der Installation werden aus dem App-Log geschätzt (blasse Balken).
 
 **Installation:** [betterstatistics-1.0.0.zip](https://github.com/HannesBlum/MSTModloader/releases/download/v1.0.0/betterstatistics-1.0.0.zip) in den Ordner `mods/` des MSTModloaders entpacken, sodass
 `mods/betterstatistics/mod.py` entsteht. Beim nächsten Start wird die Mod automatisch geladen. Zum Entfernen den Ordner löschen.
-Braucht MSTModloader 1.0.0 oder neuer. Unter Windows noch nicht getestet (Issue #18).
+Unter Windows noch nicht getestet (Issue #18).
 
 ---
 
