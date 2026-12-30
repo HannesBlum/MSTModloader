@@ -48,15 +48,24 @@ kandidaten() {
     suche "$HOME/Downloads" 4; suche "$HOME/Desktop" 4; suche "$HOME/Documents" 4
     suche "$HOME" 1         # nicht tiefer: macOS wuerde nach Zugriff auf Fotos, Kontakte usw. fragen
 }
+# Hoechste Versionsnummer im Dateinamen zuerst (2.10 vor 2.9), ohne Nummer zuletzt; bei gleicher bleibt die Reihenfolge
+neueste_zuerst() {
+    awk 'NF && !seen[$0]++ {
+        name = $0; sub(/.*\//, "", name); v = ""
+        if (match(name, /[0-9]+(\.[0-9]+)+/)) v = substr(name, RSTART, RLENGTH)
+        split(v, t, ".")
+        printf "%05d%05d%05d%05d%06d\t%s\n", t[1], t[2], t[3], t[4], 999999 - NR, $0
+    }' | LC_ALL=C sort -r | cut -f2-
+}
 KANDIDATEN=()
 if [ $# -gt 0 ]; then
     KANDIDATEN=("$@")
 else
-    while IFS= read -r k; do KANDIDATEN+=("$k"); done < <(kandidaten | awk 'NF && !seen[$0]++')
+    while IFS= read -r k; do KANDIDATEN+=("$k"); done < <(kandidaten | neueste_zuerst)
 fi
 [ ${#KANDIDATEN[@]} -gt 0 ] || abbruch "Keine Android-Version der MST-Lernapp gefunden (gesucht: 'MST-Lernapp*Android*.zip' oder 'mst*lernapp*.apk' in Downloads, Schreibtisch, Dokumente und im Benutzerordner). Hat macOS nach Zugriff auf diese Ordner gefragt, muss er erlaubt sein. Den Pfad kann man auch angeben: bash $0 /pfad/zur/datei.apk"
 for k in "${KANDIDATEN[@]}"; do [ -f "$k" ] || abbruch "Datei nicht gefunden: $k"; done
-echo "  Kandidaten: ${#KANDIDATEN[@]} (der erste gueltige wird verwendet)"
+echo "  Kandidaten: ${#KANDIDATEN[@]} (die neueste gueltige Version wird verwendet)"
 
 # ---------------------------------------------------------------- 2. uv
 schritt "Bereite uv vor ..."

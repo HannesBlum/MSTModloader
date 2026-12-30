@@ -7,7 +7,7 @@
 # App als Python-3.11-Bytecode; dieser Installer richtet sie damit nativ unter Linux ein:
 #
 # 1. sucht die Android-Version ("MST-Lernapp ... Android.zip" oder die .apk); keine -> Abbruch.
-#    Bei mehreren wird die erste gefundene genommen (oder der als Argument angegebene Pfad).
+#    Bei mehreren wird die neueste Version genommen (oder der als Argument angegebene Pfad).
 # 2. besorgt uv (vorhandenes uv im PATH, sonst uv 0.14.0 von GitHub mit Pruefsumme)
 # 3. richtet Python 3.11 und die noetigen Pakete (requirements.txt) in einer eigenen Umgebung ein
 # 4. entpackt die App aus der APK nach ~/.local/share/mst-lernapp/app (die APK bleibt unveraendert)
@@ -38,14 +38,13 @@ echo "=== MST-Lernapp - Installation fuer Linux (Installer $INSTALLER_VERSION) =
 
 # ---------------------------------------------------------------- benoetigte Werkzeuge
 fehlend=()
-for w in find awk sort tar sha256sum mktemp uname; do command -v "$w" >/dev/null 2>&1 || fehlend+=("$w"); done
+for w in find awk sort cut tar sha256sum mktemp uname; do command -v "$w" >/dev/null 2>&1 || fehlend+=("$w"); done
 command -v curl >/dev/null 2>&1 || command -v wget >/dev/null 2>&1 || fehlend+=("curl oder wget")
 [ ${#fehlend[@]} -eq 0 ] || abbruch "Benoetigte Programme fehlen: ${fehlend[*]}. Bitte ueber die Paketverwaltung installieren (meist in den Paketen findutils, coreutils, gawk, tar, curl)."
 
 # ---------------------------------------------------------------- 1. Android-Version suchen
 schritt "Suche die Android-Version der Lernapp ..."
 kandidaten() {
-    if [ $# -gt 0 ]; then printf '%s\n' "$@"; return; fi
     local ort
     for ort in "$QUELLE" "$(dirname "$QUELLE")" "$HOME/Downloads" "$HOME/Desktop" "$HOME/Schreibtisch" \
                "$HOME/Documents" "$HOME/Dokumente" "$HOME"; do
@@ -54,10 +53,19 @@ kandidaten() {
              -not -path "$ZIEL/*" 2>/dev/null | sort
     done
 }
-mapfile -t KANDIDATEN < <(kandidaten "$@" | awk 'NF && !seen[$0]++')
+# Hoechste Versionsnummer im Dateinamen zuerst (2.10 vor 2.9), ohne Nummer zuletzt; bei gleicher bleibt die Reihenfolge
+neueste_zuerst() {
+    awk 'NF && !seen[$0]++ {
+        name = $0; sub(/.*\//, "", name); v = ""
+        if (match(name, /[0-9]+(\.[0-9]+)+/)) v = substr(name, RSTART, RLENGTH)
+        split(v, t, ".")
+        printf "%05d%05d%05d%05d%06d\t%s\n", t[1], t[2], t[3], t[4], 999999 - NR, $0
+    }' | LC_ALL=C sort -r | cut -f2-
+}
+if [ $# -gt 0 ]; then KANDIDATEN=("$@"); else mapfile -t KANDIDATEN < <(kandidaten | neueste_zuerst); fi
 [ ${#KANDIDATEN[@]} -gt 0 ] || abbruch "Keine Android-Version der MST-Lernapp gefunden (gesucht: 'MST-Lernapp*Android*.zip' oder 'mst*lernapp*.apk' in Downloads, Desktop, Dokumente und im Benutzerordner). Den Pfad kann man auch angeben: bash $0 /pfad/zur/datei.apk"
 for k in "${KANDIDATEN[@]}"; do [ -f "$k" ] || abbruch "Datei nicht gefunden: $k"; done
-echo "  Kandidaten: ${#KANDIDATEN[@]} (der erste gueltige wird verwendet)"
+echo "  Kandidaten: ${#KANDIDATEN[@]} (die neueste gueltige Version wird verwendet)"
 
 # ---------------------------------------------------------------- 2. uv
 schritt "Bereite uv vor ..."

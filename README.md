@@ -72,7 +72,7 @@ nativ unter Linux ein. Die App wird nicht mitgeliefert, man braucht die eigene
 
 1. zip entpacken, `bash MST-Lernapp_installieren.sh` ausführen.
    - Gesucht wird die Android-zip/-apk im Paketordner, in Downloads, Desktop, Dokumente und im Benutzerordner.
-     Ohne Fund bricht der Installer ab, bei mehreren nimmt er die erste. Man kann den Pfad auch angeben:
+     Ohne Fund bricht der Installer ab, bei mehreren nimmt er die neueste Version (Nummer im Dateinamen). Man kann den Pfad auch angeben:
      `bash MST-Lernapp_installieren.sh /pfad/zur/app.apk`
    - Python muss nicht installiert sein. Python 3.11 und die Pakete richtet der Installer selbst über `uv` ein (Internet nötig, ohne Administratorrechte).
 2. Starten über das Menü „MST Lernapp“ oder `mst-lernapp`. Beim ersten Start den Fragenkatalog (xlsx) und die Grafiken (zip) importieren.
@@ -100,7 +100,7 @@ Unten im Hauptmenü der App steht, ob der Loader aktiv ist und wie viele Mods ge
 
 ### Installation
 
-Der Installer sucht eine vorhandene Lernapp. Findet er keine, bricht er ab. Bei mehreren nimmt er die erste gefundene,
+Der Installer sucht eine vorhandene Lernapp. Findet er keine, bricht er ab. Bei mehreren nimmt er unter Windows die neueste Version, unter Linux und auf dem Mac die erste eingerichtete App,
 welche das ist, steht danach in `loader_config.json`. Ein erneuter Aufruf aktualisiert den Loader,
 installierte Mods und Einstellungen bleiben erhalten.
 

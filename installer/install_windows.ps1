@@ -43,12 +43,22 @@ $orte = @(
     $env:USERPROFILE
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
 
-$exe = $null
+# Hoechste Versionsnummer im Dateinamen gewinnt (2.10 vor 2.9), ohne Nummer zuletzt;
+# bei gleicher Version der erste Fundort in der Reihenfolge oben
+function AppVersion($name) {
+    if ($name -match '\d+(\.\d+){1,3}') { return [version]$Matches[0] }
+    return [version]"0.0"
+}
+$treffer = @()
 foreach ($ort in $orte) {
-    $treffer = Get-ChildItem -Path $ort -Filter "MSTLernapp*.exe" -File -Recurse -Depth 3 -ErrorAction SilentlyContinue |
-        Where-Object { $_.FullName -notlike "$ziel*" } |
-        Sort-Object FullName | Select-Object -First 1
-    if ($treffer) { $exe = $treffer.FullName; break }
+    $treffer += @(Get-ChildItem -Path $ort -Filter "MSTLernapp*.exe" -File -Recurse -Depth 3 -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notlike "$ziel*" } | Sort-Object FullName)
+}
+$exe = $null
+$beste = $null
+foreach ($t in $treffer) {
+    $v = AppVersion $t.Name
+    if (($null -eq $beste) -or ($v -gt $beste)) { $exe = $t.FullName; $beste = $v }
 }
 if (-not $exe) {
     Abbruch ("Keine MST-Lernapp gefunden (gesucht: MSTLernapp*.exe auf Desktop, in Downloads, " +

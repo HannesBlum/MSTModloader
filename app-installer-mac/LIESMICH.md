@@ -12,7 +12,8 @@ mitgeliefert: Man braucht die eigene Datei `MST-Lernapp … Android.zip` (oder d
 2. Das Programm „Terminal“ öffnen, `bash ` tippen (mit Leerzeichen), die Datei
    `MST-Lernapp_installieren.sh` ins Terminal-Fenster ziehen und Enter drücken.
    - Fragt macOS, ob das Terminal auf Downloads, Schreibtisch oder Dokumente zugreifen darf: erlauben.
-     Dort wird die Android-Version gesucht (`MST-Lernapp*Android*.zip` oder `mst*lernapp*.apk`).
+     Dort wird die Android-Version gesucht (`MST-Lernapp*Android*.zip` oder `mst*lernapp*.apk`),
+     bei mehreren wird die neueste Version genommen (Nummer im Dateinamen).
    - Eine bestimmte Datei kann man angeben: `bash MST-Lernapp_installieren.sh /pfad/zur/app.apk`
    - Ohne gefundene Android-Version bricht der Installer ab.
 3. „MST Lernapp“ über Spotlight oder aus dem Ordner `Applications` (Programme) im eigenen Benutzerordner

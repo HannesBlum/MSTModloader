@@ -53,6 +53,13 @@ for sh in (mac_sh, (ML / "Mac_installieren.sh").read_text(encoding="utf-8")):
     neu = re.findall(r"mapfile|readarray|declare -A|\$\{\w+(?:,,|\^\^)|sha256sum|readlink -f|sed -i|xdg-|/proc/", code)
     pruefe("nur Befehle, die macOS kennt", not neu, neu)
 
+funktion = [s[s.index("neueste_zuerst() {"):].split("\n}\n", 1)[0] + "\n}\n" for s in (mac_sh, lin_sh)]
+liste = ["/a 9.9/MST-Lernapp 2.3.2 Android.zip", "/b/mst_lernapp-2.10.0-arm64-v8a-debug.apk", "/b/MST-Lernapp Android.zip",
+         "/c/MST-Lernapp 2.9 Android.zip", "/d/MST-Lernapp 2.10.0 Android.zip", "/a 9.9/MST-Lernapp 2.3.2 Android.zip"]
+aus = subprocess.run([BASH, "-c", funktion[0] + "neueste_zuerst"], input="\n".join(liste), capture_output=True, text=True).stdout
+pruefe("neueste App-Version zuerst (Mac und Linux)", funktion[0] == funktion[1]
+       and aus.splitlines() == [liste[1], liste[4], liste[3], liste[0], liste[2]], aus)
+
 # ------------------------------------------------------------------ Pakete, Test-HOME, Mac-Befehle
 home, werkzeug, pakete = T / "home", T / "bin", T / "pakete"
 for d in (home / "Downloads", home / "Documents", werkzeug, pakete):

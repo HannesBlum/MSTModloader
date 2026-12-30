@@ -10,7 +10,7 @@ mitgeliefert: Man braucht die eigene Datei `MST-Lernapp … Android.zip` (oder d
 2. `bash MST-Lernapp_installieren.sh` ausführen.
    - Gesucht wird `MST-Lernapp*Android*.zip` oder `mst*lernapp*.apk` im Ordner des Installers und
      dessen Elternordner, in Downloads, Desktop/Schreibtisch, Documents/Dokumente und im Benutzerordner
-     (bis 4 Ebenen tief). Die erste gültige Datei wird genommen.
+     (bis 4 Ebenen tief). Bei mehreren wird die neueste Version genommen (Nummer im Dateinamen).
    - Eine bestimmte Datei kann man angeben: `bash MST-Lernapp_installieren.sh /pfad/zur/app.apk`
    - Ohne gefundene Android-Version bricht der Installer ab.
 3. Die App über das Menü „MST Lernapp“ oder `mst-lernapp` starten und beim ersten Start den

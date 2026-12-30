@@ -365,8 +365,8 @@ Technik:
 
 ### 3.2 Was die Installer tun
 
-Beide Installer suchen eine vorhandene App, brechen ohne Fund ab, nehmen bei mehreren die erste
-gefundene und tragen sie mit `MSTModloader.py --einrichten` in `loader_config.json` ein. Ist der
+Beide Installer suchen eine vorhandene App, brechen ohne Fund ab, nehmen bei mehreren eine (Windows: die
+höchste Versionsnummer im Dateinamen der exe, Linux/Mac: den ersten eingerichteten App-Ordner) und tragen sie mit `MSTModloader.py --einrichten` in `loader_config.json` ein. Ist der
 MSTModloader schon installiert, wird er **aktualisiert**: Programmdateien werden ersetzt, installierte
 Mods und `mod_config.json` bleiben, in `loader_config.json` werden nur `app_ordner`, `python` und
 `app_exe` neu gesetzt (`loader_aktiv` bleibt). Unter Windows wird Python nicht erneut geladen.
@@ -374,7 +374,7 @@ Mods und `mod_config.json` bleiben, in `loader_config.json` werden nur `app_ordn
 **Windows** (`Windows_installieren.bat` → `installer/install_windows.ps1`, Ziel `%LOCALAPPDATA%\MSTModloader`):
 1. Suche nach `MSTLernapp*.exe` (Tiefe 3) in: Paketordner und dessen Elternordner, Desktop, Downloads,
    Dokumente, OneDrive, `%LOCALAPPDATA%\Programs`, Programme, Programme (x86), Benutzerordner.
-   Innerhalb eines Ortes alphabetisch, der erste Treffer zählt.
+   Die höchste Versionsnummer im Dateinamen gewinnt, bei gleicher der erste Ort in dieser Reihenfolge.
 2. Dateien kopieren.
 3. Python 3.12.10 embeddable von python.org laden (SHA-256 fest im Skript) nach `python\`, falls nicht vorhanden.
 4. `python\python.exe MSTModloader.py --einrichten --app app --python python\pythonw.exe --app-exe <exe>`:
@@ -409,7 +409,7 @@ Ziel `~/.local/share/mst-lernapp`, also genau dort, wo der Loader-Installer zuer
    von GitHub (x86_64/aarch64, SHA-256 fest im Skript).
 3. Python 3.11 (`UV_PYTHON_INSTALL_DIR=…/python`) und venv `…/venv`; Pakete exakt nach
    `requirements.txt` (KivyMD als Commit-Archiv, kein git nötig). Systemweites Python wird nicht gebraucht.
-4. Mit dem venv-Python: erste gültige Datei nehmen (APK direkt oder erste `.apk` in der zip),
+4. Mit dem venv-Python: die gültige Datei mit der höchsten Versionsnummer im Dateinamen nehmen (APK direkt oder erste `.apk` in der zip),
    `assets/private.tar` prüfen (`main.pyc`, `app.kv`, Magic von Python 3.11) und nach `app/` entpacken
    (über `app.neu`, dann Austausch).
 5. Starter `~/.local/bin/mst-lernapp` und `mst-lernapp.desktop` (Symbol `app/icon.png`). Startet ein
@@ -864,14 +864,13 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 | 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
 | 21 | macOS: Mac-Port ungetestet | kein Mac vorhanden; auf Rückmeldungen warten |
-| 22 | Installer nehmen bei mehreren App-Versionen die älteste | höchste Versionsnummer nehmen; ändert die Regel „die erste wird genommen“, daher erst nach Rückfrage |
 | 23 | Installer auf Python und Pakete von 2.3.2 festgelegt | erst relevant, wenn eine neue App-Version Python oder Pakete wechselt (12.4) |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).
 - Für macOS gibt es einen Port, auch ohne Testgerät; iOS wird nicht unterstützt (30.12.2026).
 - Installer brechen ab, wenn keine App gefunden wird; ist der Loader schon installiert, wird
-  **aktualisiert** (kein Abbruch). Bei mehreren Apps wird die erste genommen.
+  **aktualisiert** (kein Abbruch). Bei mehreren App-Versionen wird die neueste genommen (seit 30.12.2026, #22).
 - `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
   bestehen – **die Historie wird nicht umgeschrieben** (Entscheidung vom 28.12.2026).
 - Teilweise abgeleitete Teilpunkt-Beschreibungen bleiben, wie sie sind (#8, am 30.12.2026 ohne Änderung geschlossen).
