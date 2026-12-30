@@ -2,7 +2,7 @@
 
 Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 
-Achtung: Alles hiervon habe ich gevibecoded, um Probleme die mich störten zu lösen.
+Achtung: Alles hiervon habe ich gevibecoded, um Probleme, die mich gestört haben, zu lösen.
 
 ## Downloads
 
