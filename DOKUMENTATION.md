@@ -124,7 +124,7 @@ damit sie beim Testen mit umgeleitetem `HOME` ebenfalls umgeleitet werden.
 | `api.name` | Ordnername der Mod |
 | `api.ordner` | Ordner der Mod (`pathlib.Path`) |
 | `api.app_ordner` | Ordner der gestarteten App |
-| `api.loader_version` | z. B. `"2.3"` |
+| `api.loader_version` | z. B. `"2.4"` |
 | `api.log` | Logger (`logging.LoggerAdapter` auf den App-Logger `learn_module`); Meldungen erscheinen mit `[Mod <name>]` im App- und Kivy-Log |
 | `api.modul(name)` | `importlib.import_module(name)` – Modul der App holen |
 | `api.wrap(ziel, attr, huelle)` | Methode/Funktion umhüllen (1.4); gibt das bisherige Original zurück |
@@ -473,7 +473,7 @@ Auf echtem Windows hat der Nutzer getestet (Rückmeldung vom 28.12.2026): Es fun
 gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTModloader.py` in einer
 Eingabeaufforderung starten, damit sie sichtbar sind.
 
-Dieser Test betraf Loader 2.1. Loader 2.3, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
+Dieser Test betraf Loader 2.1. Neuere Loader (aktuell 2.4), die neue Suche und Schlussmeldung des Installers, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
 
 ### 3.5 macOS
 
@@ -538,7 +538,7 @@ Lernapp/MSTModloader/
 ├── app-installer-linux/       Installer für die App selbst unter Linux (aus der eigenen APK)
 ├── app-installer-mac/         Installer für die App selbst unter macOS (3.5)
 ├── tests/                 alle_tests.sh + Testskripte (9.2), werden nicht verteilt
-├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
+├── dist/                  fertige Pakete (Windows, Linux, Mac, Mods), mit eingecheckt
 └── mods/
     ├── _vorlage/mod.py   Beispiel-Mod, wird wegen "_" ignoriert
     ├── teilpunktemod/    Teilpunkte-Mod (2.1)
@@ -832,8 +832,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
 **Versionen:** Loader 2.4 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.2 · App-Installer Mac 1.0 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist **älter als der Code**: Loader 2.3 und App-Installer Linux 1.1, noch keine Mac-Pakete (alle sechs Pakete am 29.12. gebaut;
-Loader und Mods unter Linux aus den zips installiert und getestet).
+Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle acht Pakete, gebaut am 30.12.;
+App-Installer, Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
 - Loader mit Mod-Ordner, `loader_config.json` / `mod_config.json`, Fußzeile, Terminal-Befehle;
@@ -861,7 +861,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
-| 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
+| 18 | Windows: Loader 2.4, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 | 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
 | 21 | macOS: Mac-Port ungetestet | kein Mac vorhanden; auf Rückmeldungen warten |
 | 23 | Installer auf Python und Pakete von 2.3.2 festgelegt | erst relevant, wenn eine neue App-Version Python oder Pakete wechselt (12.4) |
@@ -980,7 +980,7 @@ Was geändert: Dateien und Änderungen in Stichpunkten
 Getestet:     wie geprüft wurde
 ```
 
-Bereiche: `Loader`, `Teilpunktemod`, `Windows`, `Linux`, `Doku`, `Pakete`. **Die Pakete in `dist/` werden nur auf
+Bereiche: `Loader`, `Teilpunktemod`, `Windows`, `Linux`, `Mac`, `Installer`, `Doku`, `Pakete`. **Die Pakete in `dist/` werden nur auf
 ausdrückliche Anweisung des Nutzers neu gebaut** ([3.3](#33-pakete-bauen)); sie können also älter
 sein als der Code.
 

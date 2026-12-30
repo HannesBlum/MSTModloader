@@ -10,14 +10,15 @@ Support für Windows, Ports für Linux und Mac (Mac ungetestet, Issue #21), leid
 
 | Paket | Kurz |
 |-------|------|
-| [MST-Lernapp-Linux-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.1.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| MSTModloader 2.3: 
-[Windows](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.3-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.3-Linux.zip) | Lädt Mods aus `mods/` für die Lernapp. |
+| [MST-Lernapp-Linux-1.2.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.2.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
+| [MST-Lernapp-Mac-1.0.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Mac-1.0.zip) | Dasselbe für den Mac (noch auf keinem echten Mac getestet, Issue #21). |
+| MSTModloader 2.4: 
+[Windows](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Linux.zip) · [Mac](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Mac.zip) | Lädt Mods aus `mods/` für die Lernapp. |
 | [teilpunktemod-1.3.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
 | [keyboardonly-1.4.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/keyboardonly-1.4.zip) | Mod: die App komplett mit der Tastatur bedienen, ohne Maus. |
 | [betterstatistics-1.1.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/betterstatistics-1.1.zip) | Mod: Lernfortschritt pro Tag mit Trend bis zur Klausur, Lernzeit und Effizienz. |
 
-Reihenfolge: (unter Linux zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
+Reihenfolge: (unter Linux und auf dem Mac zuerst die App einrichten) → MSTModloader installieren → Mods in `mods/` entpacken.
 Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md](DOKUMENTATION.md).
 
 ---
@@ -26,7 +27,7 @@ Ausführliche Dokumentation, auch zum Schreiben eigener Mods: [DOKUMENTATION.md]
 
 Statt selbst zu installieren, kann ein KI-Agent mit Zugriff auf deinen Rechner das erledigen, z. B. Claude Code
 oder ein anderer Coding-Agent im Terminal. Ein reiner Chat ohne Terminal kann nichts installieren.
-Lade vorher die Pakete oben herunter. Unter Linux brauchst du außerdem deine Android-Version der Lernapp, unter Windows die entpackte `MSTLernapp….exe`.
+Lade vorher die Pakete oben herunter. Unter Linux und auf dem Mac brauchst du außerdem deine Android-Version der Lernapp, unter Windows die entpackte `MSTLernapp….exe`.
 Dann kopiere diesen Prompt in deinen Agenten:
 
 ```text
@@ -34,28 +35,29 @@ Installiere mir bitte die MST-Lernapp mit dem MSTModloader und den Mods, die ich
 Befehle auf meinem Rechner ausführen. Sag mir vor jedem Schritt kurz, was du vorhast.
 
 Die Pakete habe ich heruntergeladen, meist liegen sie in Downloads:
-- MST-Lernapp-Linux-<Version>.zip (nur für Linux)
-- MSTModloader-<Version>-Windows.zip oder MSTModloader-<Version>-Linux.zip (nicht zwingend, nur für Mods)
+- MST-Lernapp-Linux-<Version>.zip (nur für Linux) oder MST-Lernapp-Mac-<Version>.zip (nur für Mac)
+- MSTModloader-<Version>-Windows.zip, MSTModloader-<Version>-Linux.zip oder MSTModloader-<Version>-Mac.zip (nicht zwingend, nur für Mods)
 - Mods: teilpunktemod-<Version>.zip, keyboardonly-<Version>.zip und/oder betterstatistics-<Version>.zip (benötigen den Modloader)
 
 So gehst du vor:
-1. Stelle fest, ob ich Windows oder Linux nutze, und finde die passenden zips. Fehlt eins, frag mich
+1. Stelle fest, ob ich Windows, Linux oder einen Mac nutze, und finde die passenden zips. Fehlt eins, frag mich
    (von den Mods reicht eine).
-2. Nur Linux: Gibt es den Befehl mst-lernapp noch nicht, entpacke MST-Lernapp-Linux in einen eigenen
+2. Nur Linux und Mac: Gibt es ~/.local/bin/mst-lernapp noch nicht, entpacke MST-Lernapp-Linux bzw. MST-Lernapp-Mac in einen eigenen
    Ordner und führe dort "bash MST-Lernapp_installieren.sh" aus. Der Installer sucht meine
    Android-Version der App (MST-Lernapp…Android.zip oder .apk). Findet er sie nicht, frag mich nach
    dem Pfad und übergib ihn als Argument.
 3. Falls vorhanden, Entpacke den MSTModloader in einen eigenen Ordner und führe den Installer aus:
    - Linux: bash Linux_installieren.sh
+   - Mac: bash Mac_installieren.sh
    - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File installer\install_windows.ps1
      (nicht die .bat, die wartet am Ende auf einen Tastendruck). Die MSTLernapp-exe muss vorher
      aus ihrer zip entpackt sein; findet der Installer sie nicht, frag mich, wo sie liegt.
 4. Falls vorhanden, Entpacke jede Mod-zip in den Ordner mods des installierten Loaders, sodass z. B.
    mods/teilpunktemod/mod.py entsteht:
-   - Linux: ~/.local/share/MSTModloader/mods
+   - Linux und Mac: ~/.local/share/MSTModloader/mods
    - Windows: %LOCALAPPDATA%\MSTModloader\mods
 5. Prüfe, dass Loader und Mods als aktiv gemeldet werden:
-   - Linux: mst-lernapp-mods --mods
+   - Linux und Mac: ~/.local/bin/mst-lernapp-mods --mods
    - Windows: "%LOCALAPPDATA%\MSTModloader\python\python.exe" "%LOCALAPPDATA%\MSTModloader\MSTModloader.py" --mods
 6. Sag mir am Ende, was installiert wurde und wie ich die App mit Mods starte.
 
