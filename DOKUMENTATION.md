@@ -802,7 +802,7 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 ## 11. Projektstand und nächste Schritte
 
-Stand 29.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
+Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
 **Versionen:** Loader 2.3 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
 Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle sechs Pakete am 29.12. gebaut;
@@ -828,12 +828,13 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 5 | fehlschlagendes `install()` lässt Hüllen aktiv | Loader: Hüllen einer Mod sammeln und bei Fehler in `install()` zurücknehmen; Fix-Vorschlag im Issue |
 | 9 | neuer Katalog: geänderte Antworten verlieren Teilpunkte | erst bei neuem Katalog relevant: `quelle/build_teilpunkte.py` erneut ausführen |
 | 14 | App: gleiche Fragetexte überschreiben sich (15.9) | upstream; nur im Katalog oder per Mod lösbar, Vorschläge im Issue; nicht ohne Rückfrage angehen (ändert Fragen-IDs) |
-| 6, 7, 8 | Katalog-Inhalt (14.1, 14.2 Gleichungen als Bild, abgeleitete Beschriftungen) | inhaltlich, nur auf Wunsch |
+| 6, 7 | Katalog-Inhalt (14.1, 14.2 Gleichungen als Bild) | inhaltlich, nur auf Wunsch |
 | 10 | App: Kategorienfilter UND-verknüpft | upstream, nur als Hinweis dokumentiert |
 | 11 | aarch64 / Alpine / NixOS | aarch64 ungetestet; Alpine/NixOS bewusst nicht unterstützt |
 | 16 | teilpunktemod: tief-/hochgestellte Zeichen erscheinen als Kästchen | Schrift der App hat sie nicht; Vorschläge im Issue |
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
 | 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
+| 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).
@@ -841,6 +842,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
   **aktualisiert** (kein Abbruch). Bei mehreren Apps wird die erste genommen.
 - `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
   bestehen – **die Historie wird nicht umgeschrieben** (Entscheidung vom 28.12.2026).
+- Teilweise abgeleitete Teilpunkt-Beschreibungen bleiben, wie sie sind (#8, am 30.12.2026 ohne Änderung geschlossen).
 - Das Repository bleibt privat; Download-Links funktionieren daher nur angemeldet.
 - Die xlsx-Kopie bleibt in der teilpunktemod-zip (die Mod braucht sie, sie muss in die App importiert werden).
 
