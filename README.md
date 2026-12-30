@@ -11,7 +11,7 @@ Support für Windows, Ports für Linux und Mac (Mac ungetestet, Issue #21), leid
 | Paket | Kurz |
 |-------|------|
 | [MST-Lernapp-Linux-1.2.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Linux-1.2.zip) | Richtet die Lernapp aus der eigenen Android-Version nativ unter Linux ein, ohne Mods. |
-| [MST-Lernapp-Mac-1.0.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Mac-1.0.zip) | Dasselbe für den Mac (noch auf keinem echten Mac getestet, Issue #21). |
+| [MST-Lernapp-Mac-1.0.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MST-Lernapp-Mac-1.0.zip) | Dasselbe für Mac (ungetestet, Issue #21). |
 | MSTModloader 2.4: 
 [Windows](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Windows.zip) · [Linux](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Linux.zip) · [Mac](https://github.com/HannesBlum/MSTModloader/raw/main/dist/MSTModloader-2.4-Mac.zip) | Lädt Mods aus `mods/` für die Lernapp. |
 | [teilpunktemod-1.3.zip](https://github.com/HannesBlum/MSTModloader/raw/main/dist/teilpunktemod-1.3.zip) | Mod: Teilpunkte wie „0,5 + 0,5“ einzeln abhaken, beim Lernen und in der Klausur-Bewertung. |
