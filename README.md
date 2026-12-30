@@ -66,7 +66,7 @@ originalen App. Verwende keine Administratorrechte. Bricht ein Installer ab, zei
 statt sie zu umgehen.
 ```
 
-## 1. Lernapp unter Linux (MST-Lernapp-Linux)
+## 1. Lernapp unter Linux / Mac
 
 Die Lernapp gibt es offiziell nur für Windows und Android. Dieses Paket richtet die **Android-Version**
 nativ unter Linux ein. Die App wird nicht mitgeliefert, man braucht die eigene
