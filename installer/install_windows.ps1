@@ -115,6 +115,7 @@ Verknuepfung "$startmenue\Mod-Ordner oeffnen.lnk" "$env:WINDIR\explorer.exe" "`"
 
 Write-Host ""
 Write-Host "Fertig." -ForegroundColor Green
+# [char]0xFC = ue-Umlaut: das Skript selbst bleibt reiner ASCII-Text
+Write-Host "MSTModloader nach $ziel installiert, bitte f$([char]0xFC)ge deine Mods in $ziel\mods ein."
 Write-Host "  Start:      Desktop / Startmenue -> 'MST Lernapp (Mods)'"
-Write-Host "  Mods:       Mod-Ordner in $ziel\mods entpacken (z. B. teilpunktemod.zip)"
 Write-Host "  Status:     `"$py`" `"$ziel\MSTModloader.py`" --mods"

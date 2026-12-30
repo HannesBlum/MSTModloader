@@ -831,8 +831,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.4 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.1 · App-Installer Mac 1.0 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist **älter als der Code**: Loader 2.3, noch keine Mac-Pakete (alle sechs Pakete am 29.12. gebaut;
+**Versionen:** Loader 2.4 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.2 · App-Installer Mac 1.0 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist **älter als der Code**: Loader 2.3 und App-Installer Linux 1.1, noch keine Mac-Pakete (alle sechs Pakete am 29.12. gebaut;
 Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
@@ -864,6 +864,8 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 | 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
 | 21 | macOS: Mac-Port ungetestet | kein Mac vorhanden; auf Rückmeldungen warten |
+| 22 | Installer nehmen bei mehreren App-Versionen die älteste | höchste Versionsnummer nehmen; ändert die Regel „die erste wird genommen“, daher erst nach Rückfrage |
+| 23 | Installer auf Python und Pakete von 2.3.2 festgelegt | erst relevant, wenn eine neue App-Version Python oder Pakete wechselt (12.4) |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).

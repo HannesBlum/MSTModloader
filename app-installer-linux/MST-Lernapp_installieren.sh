@@ -18,7 +18,7 @@
 # Alles wird im Benutzerordner installiert, ohne Administratorrechte.
 set -euo pipefail
 
-INSTALLER_VERSION="1.1"
+INSTALLER_VERSION="1.2"
 UV_VERSION="0.14.0"
 declare -A UV_SHA256=(
     [x86_64]="5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
@@ -171,6 +171,7 @@ fi
 
 echo
 echo "Fertig."
+echo "MST Lernapp nach $ZIEL installiert."
 echo "  Start:   Menue -> 'MST Lernapp'  oder  mst-lernapp"
 echo "  Beim ersten Start in der App den Fragenkatalog (xlsx) und die Grafiken (zip) importieren."
 echo "  Mods:    danach den MSTModloader fuer Linux installieren (findet diese Installation automatisch)."

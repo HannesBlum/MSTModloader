@@ -134,7 +134,7 @@ command -v update-desktop-database >/dev/null && update-desktop-database "$APPS"
 
 echo
 echo "Fertig."
+echo "MSTModloader nach $ZIEL installiert, bitte füge deine Mods in $ZIEL/mods ein."
 echo "  Start:   Menue -> 'MST Lernapp (Mods)'  oder  mst-lernapp-mods"
-echo "  Mods:    Mod-Ordner nach $ZIEL/mods entpacken (z. B. teilpunktemod.zip)"
 echo "  Status:  mst-lernapp-mods --mods"
 case ":$PATH:" in *":$BIN:"*) ;; *) echo "  Hinweis: $BIN ist nicht im PATH; Start dann ueber das Menue.";; esac

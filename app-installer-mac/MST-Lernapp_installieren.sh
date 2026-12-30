@@ -166,6 +166,7 @@ fi
 
 echo
 echo "Fertig."
+echo "MST Lernapp nach $ZIEL installiert."
 echo "  Start:   'MST Lernapp' im Ordner Programme des Benutzers ($HOME/Applications) oder ueber Spotlight"
 echo "           Fragt macOS nach Zugriff auf Dokumente: erlauben, dort liegen die Lerndaten."
 echo "  Beim ersten Start in der App den Fragenkatalog (xlsx) und die Grafiken (zip) importieren."

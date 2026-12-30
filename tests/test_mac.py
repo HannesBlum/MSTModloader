@@ -104,7 +104,7 @@ app_inst, mod_inst = pakete / "MST-Lernapp-Mac/MST-Lernapp_installieren.sh", pak
 rc, aus = lauf(BASH, mod_inst)
 pruefe("Loader-Installer bricht ohne App ab", rc == 1 and "Keine lauffaehige MST-Lernapp" in aus, aus)
 rc, aus = lauf(BASH, app_inst)
-pruefe("App-Installer", rc == 0 and "Fertig." in aus, aus)
+pruefe("App-Installer", rc == 0 and f"MST Lernapp nach {home}/.local/share/mst-lernapp installiert." in aus, aus)
 if rc:
     sys.exit(1)
 ziel, loader = home / ".local/share/mst-lernapp", home / ".local/share/MSTModloader"
@@ -112,7 +112,7 @@ pruefe("App entpackt", (ziel / "app/main.pyc").is_file() and (ziel / "app/app.kv
 dialog = ziel / "venv/lib/python3.11/site-packages/plyer/platforms/macosx/filechooser.py"
 pruefe("Datei-Dialog eingerichtet", dialog.read_bytes() == (ML / "app-installer-mac/mac_dateidialog.py").read_bytes())
 rc, aus = lauf(BASH, mod_inst)
-pruefe("Loader-Installer", rc == 0 and "Fertig." in aus, aus)
+pruefe("Loader-Installer", rc == 0 and f"MSTModloader nach {loader} installiert, bitte füge deine Mods in {loader}/mods ein." in aus, aus)
 for name, kennung in (("MST Lernapp", "de.mstmodloader.lernapp"), ("MST Lernapp (Mods)", "de.mstmodloader.mods")):
     inhalt = home / "Applications" / f"{name}.app" / "Contents"
     info = plistlib.loads((inhalt / "Info.plist").read_bytes())

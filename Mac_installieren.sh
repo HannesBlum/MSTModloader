@@ -99,9 +99,9 @@ VERSION="$(sed -n 's/^LOADER_VERSION = "\(.*\)"$/\1/p' "$ZIEL/MSTModloader.py")"
 
 echo
 echo "Fertig."
+echo "MSTModloader nach $ZIEL installiert, bitte füge deine Mods in $ZIEL/mods ein."
 echo "  Start:   'MST Lernapp (Mods)' im Ordner Programme des Benutzers ($HOME/Applications) oder ueber Spotlight"
 echo "           Fragt macOS nach Zugriff auf Dokumente: erlauben, dort liegen die Lerndaten."
-echo "  Mods:    Mod-Ordner nach $ZIEL/mods entpacken (z. B. teilpunktemod.zip)"
-echo "           Ordner im Finder oeffnen: $BIN/mst-lernapp-mods --ordner"
+echo "  Mods:    Ordner im Finder oeffnen: $BIN/mst-lernapp-mods --ordner"
 echo "  Status:  $BIN/mst-lernapp-mods --mods"
 echo "  Startet die App nicht: $HOME/Library/Logs/MSTModloader.log ansehen."
