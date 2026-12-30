@@ -4,7 +4,7 @@ Erweiterungen (Mods) für die MST-Lernapp, ohne die App selbst zu verändern.
 
 Achtung: Alles hiervon habe ich gevibecoded, um Probleme, die mich gestört haben, zu lösen.
 
-Support für Windows, Ports für Linux, leider kein Support für Android.
+Support für Windows, Ports für Linux und Mac (Mac ungetestet, Issue #21), leider kein Support für Android.
 
 ## Downloads
 
@@ -82,6 +82,17 @@ Installiert wird nach `~/.local/share/mst-lernapp`. Ein erneuter Aufruf aktualis
 Getestet wurde mit Fedora, Ubuntu 24.04, Debian 12, Arch Linux und openSUSE Tumbleweed, jeweils x86_64.
 Alpine und NixOS werden nicht unterstützt.
 
+### Lernapp auf dem Mac (MST-Lernapp-Mac)
+
+**Noch auf keinem echten Mac getestet (Issue #21).** Funktioniert wie unter Linux, für Apple Silicon und Intel ab macOS 11:
+
+1. zip entpacken. Im Terminal `bash ` tippen, `MST-Lernapp_installieren.sh` ins Fenster ziehen, Enter drücken.
+   Die Android-zip/-apk sucht der Installer in Downloads, Schreibtisch und Dokumente (Zugriff erlauben).
+2. „MST Lernapp“ über Spotlight oder aus `~/Applications` starten, den Zugriff auf Dokumente erlauben, dann
+   Fragenkatalog und Grafiken importieren.
+
+Startet die App nicht, hilft `~/Library/Logs/MST-Lernapp.log`.
+
 ## 2. MSTModloader
 
 Startet die vorhandene Lernapp und lädt vorher die Mods aus `mods/`. Ohne Mods läuft die App wie gewohnt.
@@ -107,6 +118,11 @@ installierte Mods und Einstellungen bleiben erhalten.
    Er braucht eine eingerichtete Lernapp, z. B. aus Abschnitt 1.
 2. Starten über das Menü „MST Lernapp (Mods)“ oder `mst-lernapp-mods`. Der Starter `mst-lernapp` bleibt unverändert und startet die App ohne Mods.
 
+**Mac** (noch auf keinem echten Mac getestet, Issue #21)
+1. zip entpacken, im Terminal `bash Mac_installieren.sh` ausführen. Er braucht die Lernapp aus Abschnitt 1.
+2. „MST Lernapp (Mods)“ über Spotlight oder aus `~/Applications` starten. Mods kommen nach `~/.local/share/MSTModloader/mods`,
+   den Ordner öffnet `~/.local/bin/mst-lernapp-mods --ordner`.
+
 **Android** wird nicht unterstützt: Eine Android-App kann man nicht von außen erweitern.
 
 ### Einstellungen
@@ -125,7 +141,7 @@ entfernte ausgetragen. Mit `"laden": false` wird eine Mod nicht geladen, bleibt 
 
 ### Bedienung im Terminal
 
-`START` steht unter Linux für `mst-lernapp-mods`, unter Windows für
+`START` steht unter Linux für `mst-lernapp-mods`, auf dem Mac für `~/.local/bin/mst-lernapp-mods`, unter Windows für
 `%LOCALAPPDATA%\MSTModloader\python\python.exe %LOCALAPPDATA%\MSTModloader\MSTModloader.py`.
 
 | Befehl | Wirkung |
@@ -140,6 +156,7 @@ entfernte ausgetragen. Mit `"laden": false` wird eine Mod nicht geladen, bleibt 
 
 - Windows: den Ordner `%LOCALAPPDATA%\MSTModloader`, die Desktop-Verknüpfung und den Startmenüordner „MST Lernapp Mods“ löschen.
 - Linux: `~/.local/share/MSTModloader`, `~/.local/bin/mst-lernapp-mods` und `~/.local/share/applications/mst-lernapp-mods.desktop` löschen.
+- Mac: `~/.local/share/MSTModloader`, `~/.local/bin/mst-lernapp-mods` und `~/Applications/MST Lernapp (Mods).app` löschen.
 
 Die Lerndaten liegen bei der App in „Dokumente/MST_Lernapp“ und bleiben erhalten.
 

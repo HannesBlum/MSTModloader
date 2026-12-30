@@ -2,12 +2,15 @@
 
   MSTModloader-<version>-Windows.zip   Loader + Windows-Installer (ohne Mods, ohne AGENTS.md)
   MSTModloader-<version>-Linux.zip     Loader + Linux-Installer   (ohne Mods, ohne AGENTS.md)
+  MSTModloader-<version>-Mac.zip       Loader + Mac-Installer     (ohne Mods, ohne AGENTS.md)
   MST-Lernapp-Linux-<version>.zip      Installer fuer die App selbst unter Linux (aus der eigenen APK)
+  MST-Lernapp-Mac-<version>.zip        Installer fuer die App selbst unter macOS (aus der eigenen APK)
   <mod>-<version>.zip                  je Mod ein Paket (Standard: teilpunktemod, keyboardonly und betterstatistics), zum Entpacken nach mods/
 
   python3 installer/pakete_bauen.py                 alles bauen
-  python3 installer/pakete_bauen.py loader          nur die beiden Loader-Pakete
+  python3 installer/pakete_bauen.py loader          nur die drei Loader-Pakete
   python3 installer/pakete_bauen.py app-linux       nur den App-Installer fuer Linux
+  python3 installer/pakete_bauen.py app-mac         nur den App-Installer fuer macOS
   python3 installer/pakete_bauen.py teilpunktemod   nur bestimmte Mods (mehrere moeglich, kombinierbar)
 """
 import ast
@@ -28,8 +31,16 @@ GEMEINSAM = [
 PLATTFORMEN = {
     "Windows": GEMEINSAM + ["Windows_installieren.bat", "installer/install_windows.ps1"],
     "Linux": GEMEINSAM + ["Linux_installieren.sh"],
+    "Mac": GEMEINSAM + ["Mac_installieren.sh", "installer/mac_app_anlegen.py"],
 }
-APP_LINUX = ["MST-Lernapp_installieren.sh", "requirements.txt", "LIESMICH.md"]
+# App-Installer: Ordner mit dem Installer (und INSTALLER_VERSION), Dateien relativ zum Repository
+APP_INSTALLER = {
+    "Linux": ("app-installer-linux", ["app-installer-linux/MST-Lernapp_installieren.sh",
+                                      "app-installer-linux/requirements.txt", "app-installer-linux/LIESMICH.md"]),
+    "Mac": ("app-installer-mac", ["app-installer-mac/MST-Lernapp_installieren.sh", "app-installer-linux/requirements.txt",
+                                  "app-installer-mac/LIESMICH.md", "app-installer-mac/mac_dateidialog.py",
+                                  "installer/mac_app_anlegen.py"]),
+}
 CRLF = {".bat", ".ps1"}                 # Windows-Skripte mit Windows-Zeilenenden
 AUSFUEHRBAR = {".sh"}
 IGNORIEREN = {"__pycache__", ".DS_Store"}
@@ -65,13 +76,13 @@ def loader_pakete():
     return ziele
 
 
-def app_linux_paket():
-    ordner = ML / "app-installer-linux"
-    version = _konstante_sh(ordner / "MST-Lernapp_installieren.sh", "INSTALLER_VERSION")
-    ziel = AUSGABE / f"MST-Lernapp-Linux-{version}.zip"
+def app_paket(plattform):
+    ordner, dateien = APP_INSTALLER[plattform]
+    version = _konstante_sh(ML / ordner / "MST-Lernapp_installieren.sh", "INSTALLER_VERSION")
+    ziel = AUSGABE / f"MST-Lernapp-{plattform}-{version}.zip"
     with zipfile.ZipFile(ziel, "w") as z:
-        for rel in APP_LINUX:
-            _schreibe(z, ordner / rel, f"MST-Lernapp-Linux/{rel}")
+        for rel in dateien:
+            _schreibe(z, ML / rel, f"MST-Lernapp-{plattform}/{Path(rel).name}")
     return ziel
 
 
@@ -97,13 +108,15 @@ def mod_paket(name):
 
 if __name__ == "__main__":
     AUSGABE.mkdir(exist_ok=True)
-    ziele = sys.argv[1:] or ["loader", "app-linux", "teilpunktemod", "keyboardonly", "betterstatistics"]
+    ziele = sys.argv[1:] or ["loader", "app-linux", "app-mac", "teilpunktemod", "keyboardonly", "betterstatistics"]
     pakete = []
     for z in ziele:
         if z == "loader":
             pakete += loader_pakete()
         elif z == "app-linux":
-            pakete.append(app_linux_paket())
+            pakete.append(app_paket("Linux"))
+        elif z == "app-mac":
+            pakete.append(app_paket("Mac"))
         else:
             pakete.append(mod_paket(z))
     for p in pakete:

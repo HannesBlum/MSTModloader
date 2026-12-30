@@ -12,7 +12,7 @@ alle Mods aus dem Ordner mods/, die in mod_config.json aktiviert sind.
   MSTModloader.py --einrichten --app ORDNER --python PYTHON [--app-exe EXE]
                                   Konfiguration setzen (benutzen die Installer)
 
-Laeuft unter Linux und Windows. Unter Windows wird die App (PyInstaller-exe) vom
+Laeuft unter Linux, macOS und Windows. Unter Windows wird die App (PyInstaller-exe) vom
 Installer in den Ordner app/ entpackt; der Loader entpackt sie automatisch neu,
 wenn sich die exe (app_exe in loader_config.json) geaendert hat.
 
@@ -37,8 +37,9 @@ import traceback
 import types
 from pathlib import Path
 
-LOADER_VERSION = "2.3"
+LOADER_VERSION = "2.4"
 WINDOWS = os.name == "nt"
+MAC = sys.platform == "darwin"
 LOADER_DIR = Path(__file__).resolve().parent
 MODS_DIR = LOADER_DIR / "mods"
 LOADER_CONFIG = LOADER_DIR / "loader_config.json"
@@ -404,6 +405,12 @@ def _message(msg, error=False):
             import ctypes
             ctypes.windll.user32.MessageBoxW(None, msg, "MST Lernapp – MSTModloader",
                                              0x10 if error else 0x40)
+        elif MAC:
+            # Text als Argumente, nicht im Skript. Kein Warten: der Loader beendet sich danach.
+            subprocess.Popen(["/usr/bin/osascript", "-e", "on run argv", "-e",
+                              "display alert (item 1 of argv) message (item 2 of argv)" + (" as critical" if error else ""),
+                              "-e", "end run", "MST Lernapp – MSTModloader", msg],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             subprocess.Popen(["notify-send", "-a", "MST Lernapp", "MST Lernapp – MSTModloader", msg])
     except Exception:
@@ -545,7 +552,7 @@ def main(argv):
         if WINDOWS:
             os.startfile(str(LOADER_DIR))
         else:
-            subprocess.Popen(["xdg-open", str(LOADER_DIR)])
+            subprocess.Popen(["/usr/bin/open" if MAC else "xdg-open", str(LOADER_DIR)])
         return
 
     if "--loader" in argv:

@@ -1,6 +1,6 @@
 # MSTModloader – Dokumentation
 
-Loader-Version 2.3 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows) · Stand 28.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
+Loader-Version 2.4 · getestet mit MST-Lernapp 2.3.2: Linux (Python 3.11 aus dem APK, Kivy 2.3.2, KivyMD 2.0.1.dev0); Windows (Python 3.12.10 aus der exe) mit Loader 2.1, siehe [3.4](#34-teststand-windows); macOS nur nachgebildet, siehe [3.5](#35-macos) · Stand 30.12.2026, Projektstand in [Abschnitt 11](#11-projektstand-und-nächste-schritte)
 
 Diese Datei ist für **Menschen und KI-Agenten** geschrieben. Wer eine Mod schreiben will, beginnt mit
 [Abschnitt 1](#1-eine-mod-schreiben).
@@ -30,6 +30,7 @@ der Datei, das Testen in Abschnitt 9. Projektstand: [Abschnitt 11](#11-projektst
    - [3.2 Was die Installer tun](#32-was-die-installer-tun)
    - [3.3 Pakete bauen](#33-pakete-bauen)
    - [3.4 Teststand Windows](#34-teststand-windows)
+   - [3.5 macOS](#35-macos)
 - [4. Bedienung](#4-bedienung)
 - [5. Dateien und Pfade](#5-dateien-und-pfade)
 - [6. Ablauf beim Start (main() in MSTModloader.py)](#6-ablauf-beim-start-main-in-mstmodloaderpy)
@@ -62,7 +63,7 @@ Python-3.11-Bytecode `.pyc` vorhanden) und lädt vorher **Mods** aus `mods/`.
 Mods verändern die App **nicht auf der Festplatte**, sondern ersetzen zur Laufzeit einzelne
 Methoden durch Hüllen (Monkeypatching), die das Original aufrufen und ergänzen.
 
-Läuft unter **Linux** und **Windows**, nicht unter Android (eine installierte Android-App lässt sich
+Läuft unter **Linux** und **Windows**, vorgesehen auch für **macOS** (ungetestet, [3.5](#35-macos)), nicht unter Android (eine installierte Android-App lässt sich
 nicht von außen erweitern; dafür müsste das APK umgebaut und neu signiert werden, was der Nutzer
 ausdrücklich nicht möchte). Installation und Verteilung: [Abschnitt 3](#3-installation-und-verteilung).
 
@@ -355,6 +356,8 @@ Technik:
 |-------|--------|
 | `MSTModloader-<version>-Windows.zip` | `MSTModloader.py`, `README.md`, `DOKUMENTATION.md`, `Windows_installieren.bat`, `installer/install_windows.ps1`, `installer/mst_exe_entpacken.py`, `mods/_vorlage`. **Nicht** enthalten: `AGENTS.md`, Konfigurationsdateien, Mods |
 | `MSTModloader-<version>-Linux.zip` | wie Windows, aber mit `Linux_installieren.sh` statt der Windows-Skripte |
+| `MSTModloader-<version>-Mac.zip` | wie Linux, aber mit `Mac_installieren.sh` und `installer/mac_app_anlegen.py` |
+| `MST-Lernapp-Mac-<version>.zip` | Installer für die App unter macOS (`app-installer-mac/`), mit `requirements.txt` aus `app-installer-linux/` und `mac_app_anlegen.py` ([3.5](#35-macos)) |
 | `MST-Lernapp-Linux-<version>.zip` | Installer für die **App selbst** unter Linux (`app-installer-linux/`): `MST-Lernapp_installieren.sh`, `requirements.txt`, `LIESMICH.md`. Enthält die App nicht, sondern richtet sie aus der eigenen Android-Version ein |
 | `teilpunktemod-<version>.zip` | Ordner `teilpunktemod/` zum Entpacken nach `mods/` |
 | `keyboardonly-<version>.zip` | Ordner `keyboardonly/` zum Entpacken nach `mods/` (braucht Loader 2.3) |
@@ -440,8 +443,9 @@ installieren, `MST-Lernapp_installieren.sh` mit einer Android-zip in `~/Download
 
 ```bash
 cd MSTModloader && python3 installer/pakete_bauen.py            # alles
-python3 installer/pakete_bauen.py loader                         # nur die zwei Loader-Pakete
+python3 installer/pakete_bauen.py loader                         # nur die drei Loader-Pakete
 python3 installer/pakete_bauen.py app-linux                      # nur den App-Installer Linux
+python3 installer/pakete_bauen.py app-mac                        # nur den App-Installer Mac
 python3 installer/pakete_bauen.py teilpunktemod andere_mod       # bestimmte Mods (kombinierbar)
 ```
 
@@ -470,6 +474,24 @@ gewollt (Issue #4, geschlossen). Treten doch Fehler auf: `python\python.exe MSTM
 Eingabeaufforderung starten, damit sie sichtbar sind.
 
 Dieser Test betraf Loader 2.1. Loader 2.3, keyboardonly und betterstatistics sind unter Windows noch nicht getestet (Issue #18).
+
+### 3.5 macOS
+
+**Auf keinem echten Mac getestet (#21)**, nur unter Linux nachgebildet (`tests/test_mac.py`, 9.2). Aufbau wie unter Linux,
+gleiche Ordner (`~/.local/share/mst-lernapp`, `~/.local/share/MSTModloader`), gleiches `requirements.txt`: Alle
+Pakete gibt es fertig für Apple Silicon und Intel (Pillow für Apple Silicon ab macOS 11). Unterschiede:
+
+- **Installer** laufen mit dem Bash 3.2 von macOS: kein `mapfile`, keine assoziativen Arrays, `shasum` statt `sha256sum`.
+  Sie durchsuchen nicht den ganzen Benutzerordner, sonst fragt macOS nach Zugriff auf Fotos, Kontakte usw.
+- **Programme:** `installer/mac_app_anlegen.py` legt `~/Applications/MST Lernapp.app` bzw. `MST Lernapp (Mods).app` an. Sie rufen
+  den Starter in `~/.local/bin` auf und schreiben die Ausgabe nach `~/Library/Logs/MST-Lernapp.log` bzw. `MSTModloader.log`.
+  Sie entstehen auf dem Mac selbst, sind also nicht als „aus dem Internet geladen“ markiert.
+- **Datei-Dialog:** Für die App ist der Mac ein Desktop mit Datei-Dialog (nur unter Linux nimmt sie den Import über Dateipfad).
+  Der Mac-Dialog von plyer 2.1.0 taugt nicht: Er braucht `pyobjus`, und das liefert Pfade als `bytes`, womit `Path(...)` in der App
+  abbricht. Der App-Installer ersetzt ihn im eigenen venv durch `mac_dateidialog.py` (über `osascript`). Die App bleibt unverändert.
+- **Loader** (`MAC` in `MSTModloader.py`): Meldungen über `osascript`, `--ordner` über `open`.
+
+iOS wird nicht unterstützt: kein Installer möglich, Mac mit Xcode und Apple-Konto nötig, der Datei-Dialog von plyer kann dort nur Fotos öffnen.
 
 ---
 
@@ -507,11 +529,14 @@ Lernapp/MSTModloader/
 ├── README.md             für Menschen: Download-Links, Installation, Bedienung
 ├── Windows_installieren.bat   Installer Windows (ruft installer/install_windows.ps1)
 ├── Linux_installieren.sh      Installer Linux
+├── Mac_installieren.sh        Installer macOS
 ├── installer/
 │   ├── install_windows.ps1    eigentlicher Windows-Installer (PowerShell 5.1, nur ASCII-Text)
+│   ├── mac_app_anlegen.py     legt unter macOS die .app zum Starten an
 │   ├── mst_exe_entpacken.py   entpackt die PyInstaller-exe der Windows-App
 │   └── pakete_bauen.py        baut die zip-Pakete nach dist/
 ├── app-installer-linux/       Installer für die App selbst unter Linux (aus der eigenen APK)
+├── app-installer-mac/         Installer für die App selbst unter macOS (3.5)
 ├── tests/                 alle_tests.sh + Testskripte (9.2), werden nicht verteilt
 ├── dist/                  fertige Pakete (Windows, Linux, Mods), mit eingecheckt
 └── mods/
@@ -549,7 +574,7 @@ Immer das venv-Python verwenden.
 6. Nur Windows: Ist `app_exe` gesetzt und hat sich die exe geändert (Pfad, Größe, Änderungszeit
    gegenüber `app/mst_entpackt.json`) oder fehlt `app/main.pyc`, wird die exe neu entpackt
    (erst nach `app.neu`, dann ausgetauscht).
-7. Prüfen, dass `<app_ordner>/main.pyc` existiert; sonst Meldung (Linux `notify-send`, Windows
+7. Prüfen, dass `<app_ordner>/main.pyc` existiert; sonst Meldung (Linux `notify-send`, macOS `osascript`, Windows
    Meldungsfenster) und Abbruch.
 8. `chdir` in den App-Ordner, App-Ordner vorne in `sys.path`, `sys.argv = [main.pyc]`. Ist der
    App-Ordner eine entpackte Windows-App (`mst_entpackt.json` vorhanden), wird die PyInstaller-Umgebung
@@ -702,6 +727,7 @@ installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HO
 | `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (35 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
 | `tests/test_betterstatistics_logik.py` | Rechenlogik ohne App: Tagesgrenze, Pausen, Trend, Effizienz, Nachtragen aus dem Log, Speichern, Einstellungen |
 | `tests/test_betterstatistics.py` | Mod betterstatistics in der App (26 Prüfungen, ohne keyboardonly 25): Fortschritt nachgerechnet, Antwort, Lernzeit, Texte, Umschalten, schmales Fenster, Zurücksetzen, Beenden |
+| `tests/test_mac.py` | Mac-Port ohne Mac (3.5): baut die Mac-Pakete, installiert sie mit nachgebildeten Mac-Befehlen in ein Test-HOME, aktualisiert, startet die App mit allen Mods und importiert den Katalog über den Mac-Dialog. Braucht die Android-zip im Ordner über dem Repository oder `MST_APK`, sonst übersprungen. `MAC_BASH` für ein Bash 3.2 |
 
 Ändert sich absichtlich ein Sollwert (z. B. neuer Katalog), die Tabelle `soll` in
 `tests/alle_tests.sh` und diese Beschreibung anpassen und im Commit begründen. Neue Funktionen
@@ -796,6 +822,7 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 | „Keine Fragen gefunden“ | Kategorienfilter (UND-Verknüpfung) – Kategorien leer lassen |
 | Test schreibt in echte Daten | `HOME` nicht umgeleitet – sofort abbrechen, mit Sicherung vergleichen |
 | Installer: „Keine MST-Lernapp gefunden“ | Windows: exe noch in ihrer zip oder in einem nicht durchsuchten Ordner (Suchtiefe 3). Linux: kein Ordner mit `main.pyc` + `app.kv` oder kein passendes Python mit kivy/kivymd |
+| Mac: App startet nicht | `~/Library/Logs/MSTModloader.log` bzw. `MST-Lernapp.log` ansehen; Zugriff auf Dokumente erlaubt? (Systemeinstellungen → Datenschutz) |
 | Windows: App startet nicht, kein Fenster | `pythonw.exe` zeigt keine Fehler. Zum Ansehen mit `python\python.exe MSTModloader.py` aus einer Eingabeaufforderung starten |
 
 ---
@@ -804,8 +831,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** Loader 2.3 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.1 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle sechs Pakete am 29.12. gebaut;
+**Versionen:** Loader 2.4 · teilpunktemod 1.3 · keyboardonly 1.4 · betterstatistics 1.1 · App-Installer Linux 1.1 · App-Installer Mac 1.0 · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist **älter als der Code**: Loader 2.3, noch keine Mac-Pakete (alle sechs Pakete am 29.12. gebaut;
 Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Fertig und getestet:**
@@ -819,6 +846,7 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 - Installer Linux (Loader und App), getestet auf Fedora, Ubuntu 24.04, Debian 12, Arch, openSUSE
   Tumbleweed (x86_64) in Containern (3.2)
 - Windows: vom Nutzer auf echtem Windows getestet, funktioniert wie gewollt (#4, 3.4)
+- Mac-Port (Loader 2.4, App-Installer Mac 1.0): nur unter Linux nachgebildet getestet, auf keinem echten Mac (#21, 3.5)
 - README mit Download-Links und Agenten-Prompt (Abschnitt 0 der README); Testsuite `tests/`
 
 **Offene Issues** (aktueller Stand immer mit `gh issue list`):
@@ -835,9 +863,11 @@ Loader und Mods unter Linux aus den zips installiert und getestet).
 | 17 | App: Kürzel wirken hinter offenen Dialogen | upstream; mit keyboardonly abgefangen |
 | 18 | Windows: Loader 2.3, keyboardonly und betterstatistics ungetestet | **Der Nutzer testet selbst**; auf seine Rückmeldung warten |
 | 19 | betterstatistics: nachgetragene Tage sind geschätzt | nicht vollständig behebbar (Daten fehlen); geschätzte Zeiten sind im Graph blass dargestellt |
+| 21 | macOS: Mac-Port ungetestet | kein Mac vorhanden; auf Rückmeldungen warten |
 
 **Bewusste Entscheidungen des Nutzers** (nicht ohne Rückfrage ändern):
 - Android wird nicht unterstützt (kein Umbau des APK).
+- Für macOS gibt es einen Port, auch ohne Testgerät; iOS wird nicht unterstützt (30.12.2026).
 - Installer brechen ab, wenn keine App gefunden wird; ist der Loader schon installiert, wird
   **aktualisiert** (kein Abbruch). Bei mehreren Apps wird die erste genommen.
 - `AGENTS.md` wird nie committet (nur lokal). In den ersten Commits der Historie bleibt sie
@@ -923,7 +953,7 @@ wenn er sofort behoben wird. Vorlage: `.github/ISSUE_TEMPLATE/fehler.md`. Pflich
 4. **Fix:** wie man ihn behebt (Vorschlag, solange offen)
 
 Labels: Typ `bug` oder `einschraenkung`; Bereich `loader`, `teilpunktemod`, `installer-windows`,
-`installer-linux`, `inhalt` (Fragenkatalog) oder `app-upstream` (Fehler der Lernapp selbst, nicht
+`installer-linux`, `installer-mac`, `inhalt` (Fragenkatalog) oder `app-upstream` (Fehler der Lernapp selbst, nicht
 von uns behebbar).
 
 Ablauf:

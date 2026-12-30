@@ -53,6 +53,13 @@ if [ -d "$MODS/keyboardonly" ]; then
     TEIL=$t OUT="$T/tasten_$t.json" lauf "tasten_$t" "$HIER/test_keyboardonly.py"
   done
 fi
+# Mac-Port ohne Mac (test_mac.py richtet sich ein eigenes Test-HOME ein); braucht die Android-Version der App
+MST_APK="${MST_APK:-$(find "$ML/.." -maxdepth 1 -name 'MST-Lernapp*Android*.zip' 2>/dev/null | sort | head -1)}"
+if [ -f "$MST_APK" ] && [ -f "$ML/mods/teilpunktemod/mod.py" ]; then
+  while [ "$(jobs -rp | wc -l)" -ge 5 ]; do wait -n; done
+  mkdir "$T/mac"
+  MST_APP="$APP" MST_APK="$MST_APK" timeout 240 python3 -I "$HIER/test_mac.py" "$T/mac" > "$T/mac.txt" 2>&1 &
+fi
 wait
 grep -h "Fehler in Huelle\|Fehler in Tastenfunktion\|Fehler in Ereignisfunktion\|Fehler in nach_app_start\|Markierung konnte nicht\|nicht geladen" "$T"/*.log > "$T/huellenfehler.txt"
 
@@ -97,6 +104,11 @@ if any(p.parent.name == "betterstatistics" for p in mods):
     ok &= not fehl and logik == "ALLE OK"
 s = (T / "schnittstelle.txt").read_text().strip(); print("OK    " if s == "ALLE OK" else "FEHLER", "schnittstelle", "" if s == "ALLE OK" else s); ok &= s == "ALLE OK"
 api = (T / "api.txt").read_text().strip(); print("OK    " if api == "ALLE OK" else "FEHLER", "api", "" if api == "ALLE OK" else api); ok &= api == "ALLE OK"
+if (T / "mac.txt").exists():
+    mac = (T / "mac.txt").read_text().strip().splitlines() or ["keine Ausgabe"]; gut = mac[-1] == "ALLE OK"
+    print("OK    " if gut else "FEHLER", "mac (nachgebildet)", "" if gut else "\n".join(z for z in mac if not z.startswith("OK"))[-1500:]); ok &= gut
+else:
+    print("-      mac (nachgebildet) uebersprungen: keine Android-Version der App gefunden (MST_APK setzen)")
 h = (T / "huellenfehler.txt").read_text().strip(); print("OK    " if not h else "FEHLER", "log", h[:300]); ok &= not h
 sys.exit(0 if ok else 1)
 PY
