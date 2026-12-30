@@ -72,6 +72,8 @@ Die Lernapp gibt es offiziell nur für Windows und Android. Dieses Paket richtet
 nativ unter Linux ein. Die App wird nicht mitgeliefert, man braucht die eigene
 `MST-Lernapp … Android.zip` (oder die `.apk`). Mods sind dabei noch nicht aktiv, dafür danach den MSTModloader installieren.
 
+### Lernapp für Linux (MST-Lernapp-Linux)
+
 1. zip entpacken, `bash MST-Lernapp_installieren.sh` ausführen.
    - Gesucht wird die Android-zip/-apk im Paketordner, in Downloads, Desktop, Dokumente und im Benutzerordner.
      Ohne Fund bricht der Installer ab, bei mehreren nimmt er die neueste Version (Nummer im Dateinamen). Man kann den Pfad auch angeben:
@@ -84,7 +86,7 @@ Installiert wird nach `~/.local/share/mst-lernapp`. Ein erneuter Aufruf aktualis
 Getestet wurde mit Fedora, Ubuntu 24.04, Debian 12, Arch Linux und openSUSE Tumbleweed, jeweils x86_64.
 Alpine und NixOS werden nicht unterstützt.
 
-### Lernapp auf dem Mac (MST-Lernapp-Mac)
+### Lernapp für Mac (MST-Lernapp-Mac)
 
 **Noch auf keinem echten Mac getestet (Issue #21).** Funktioniert wie unter Linux, für Apple Silicon und Intel ab macOS 11:
 
