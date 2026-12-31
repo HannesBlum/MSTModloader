@@ -9,7 +9,7 @@ import time
 import weakref
 
 NAME = "Keyboardonly"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 BESCHREIBUNG = "App vollständig mit der Tastatur bedienen (Pfeiltasten, Enter, Esc)"
 
 HILFE = ("Keyboardonly (Mod, hat Vorrang vor den Kürzeln unten):\n"
@@ -423,6 +423,9 @@ class Navigator:
         self._auto_bis = 0
         if taste == "enter":
             if "shift" in mods and feld.multiline:
+                # Wie Kivys eigenes Enter: Schon das Druecken von Umschalt beginnt eine (leere) Auswahl. Bliebe
+                # sie, wuerde ein Grossbuchstabe danach sie "ersetzen" und der Cursor nach oben springen.
+                feld.delete_selection()
                 feld.insert_text("\n")
             elif not gehalten:
                 self.feld_bestaetigen(feld)

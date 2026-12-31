@@ -89,7 +89,7 @@ for datei, werte in soll.items():
     print(("OK    " if not fehl else "FEHLER"), datei.split("_t")[0].replace(".json", ""), "" if not fehl else fehl)
     ok &= not fehl
 if any(p.parent.name == "keyboardonly" for p in mods):
-    anzahl = {"lernen": 35, "themen": 7, "seiten": 10, "klausur": 13}
+    anzahl = {"lernen": 37, "themen": 7, "seiten": 10, "klausur": 13}
     for teil, n in anzahl.items():
         d = lade(f"tasten_{teil}.json"); t = d.get("tests", {})
         fehl = [k for k, v in t.items() if not v] + ([] if len(t) == n else [f"{len(t)} statt {n} Pruefungen"])

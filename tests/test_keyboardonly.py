@@ -6,19 +6,24 @@ import json, os, pathlib, runpy, sys, traceback
 from kivy.clock import Clock
 
 OUT = pathlib.Path(os.environ["OUT"]); R = {}; INFO = {}
-CODES = {"enter": 13, "escape": 27, "tab": 9, "space": 32, "up": 273, "down": 274, "right": 275, "left": 276, "backspace": 8}
+CODES = {"enter": 13, "escape": 27, "tab": 9, "space": 32, "up": 273, "down": 274, "right": 275, "left": 276, "backspace": 8, "shift": 304}
 
 
 def druck(taste, *mods, halten=False):
     """Wie kivy/core/window/window_sdl2.py: erst on_key_down, nur unverbraucht on_keyboard, Zeichen getrennt."""
     from kivy.core.window import Window
-    code = CODES.get(taste) or ord(taste); z = taste if len(taste) == 1 else " " if taste == "space" else None
+    code = CODES.get(taste) or ord(taste.lower()); z = taste if len(taste) == 1 else " " if taste == "space" else None
     if not Window.dispatch("on_key_down", code, 0, z, list(mods)):
         Window.dispatch("on_keyboard", code, 0, z, list(mods))
     if len(z or "") == 1 and "ctrl" not in mods:
         Window.dispatch("on_textinput", z)       # kommt immer, auch wenn on_key_down verbraucht ist
     if not halten:
         Window.dispatch("on_key_up", code, 0)
+
+
+def loslassen(taste):
+    from kivy.core.window import Window
+    Window.dispatch("on_key_up", CODES[taste], 0)
 
 
 def app():
@@ -86,6 +91,16 @@ def lernen():
     for z in "ab": druck(z)
     druck("left"); druck("c"); druck("right"); druck("enter", "shift"); druck("d")
     R["feld_text"] = f.text == "acb\nd" and l.ids.question_label.text == frage; INFO["feld_text"] = f.text
+    # Umschalt bleibt beim Absatz gehalten, danach gleich ein Grossbuchstabe: Cursor muss unten bleiben
+    f.text = ""
+    for z in "ab": druck(z)
+    druck("shift", halten=True); druck("enter", "shift"); druck("S", "shift"); loslassen("shift"); druck("e")
+    R["absatz_grossbuchstabe"] = f.text == "ab\nSe"; INFO["absatz_grossbuchstabe"] = f.text
+    # Markierter Text wird durch den Absatz ersetzt
+    f.text = ""
+    for z in "abc": druck(z)
+    druck("shift", halten=True); druck("left", "shift"); druck("enter", "shift"); loslassen("shift"); druck("d")
+    R["absatz_ersetzt_auswahl"] = f.text == "ab\nd"; INFO["absatz_ersetzt_auswahl"] = f.text
     druck("escape"); R["esc_verlaesst_feld"] = not f.focus and seite() == "learn" and nav().dialog() is None
     druck("enter")
     yield .15

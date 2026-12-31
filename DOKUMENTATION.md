@@ -281,14 +281,14 @@ Eine andere Mod, die Punkte oder Antwortzeilen verändert, muss mit dieser Mod z
 
 ### 2.2 keyboardonly
 
-App vollständig mit der Tastatur bedienen (Version 1.0.0, braucht Loader 1.0.0). Das aktuelle
+App vollständig mit der Tastatur bedienen (Version 1.0.1, braucht Loader 1.0.0). Das aktuelle
 Element bekommt einen breiteren Rand.
 
 | Taste | Wirkung |
 |-------|---------|
 | Pfeil hoch / runter | voriges / nächstes Element (Button, Kästchen, Feld, Bild, Listeneintrag); scrollt mit |
 | Enter | markiertes Element auslösen bzw. Textfeld öffnen. Im Notizfeld beim Lernen: Lösung anzeigen. In der Klausur: Antwort speichern und nächste Frage. In anderen Feldern: übernehmen und weiter |
-| Umschalt+Enter | Absatz im Antwortfeld |
+| Umschalt+Enter | Absatz im Antwortfeld, ersetzt markierten Text |
 | Pfeil links / rechts | beim Lernen, in der Klausur und in der Bewertung: vorige / nächste Frage; auf anderen Seiten voriges / nächstes Element; im Textfeld: Cursor |
 | Esc | Textfeld verlassen, sonst Dialog schließen oder zurück |
 | Tab / Umschalt+Tab | nächstes / voriges Element, auch aus einem Textfeld heraus |
@@ -310,6 +310,8 @@ Seit 29.12.2026: Bei jeder Frage ist zuerst das Antwortfeld ausgewählt. Ablauf 
   gesetzte Haken, eingeschaltete Schalter) mit etwas Abstand. So passt er auch zu hellem Design und anderen Farben (Wunsch des Nutzers).
 - **Dialoge** schirmen ab: Kürzel der App wirken nicht auf die Seite dahinter (App-Fehler #17).
 - Gehaltenes Enter oder links/rechts löst nur einmal aus.
+- Umschalt+Enter ruft vor dem Absatz `delete_selection()` auf: Kivy beginnt schon beim Drücken von Umschalt eine leere
+  Auswahl, sonst springt der Cursor beim nächsten Großbuchstaben in die Zeile darüber (#24).
 - Umhüllt: `MSTLernapp.show_dialog` (ergänzt die Übersicht von Strg+H). Tasten über `api.taste`, Mausklicks über `api.eingabe`.
 - `app.keyboardonly` ist der `Navigator` (für Tests und andere Mods).
 - Datei-Auswahldialoge gehören zum System und haben ihre eigene Tastaturbedienung.
@@ -728,7 +730,7 @@ installierte Kopie testen (z. B. nach Installation aus den zips in einem Test-HO
 | `tests/test_schnittstelle.py` | Quelltext aller Mods: keine Zugriffe an `api` vorbei (1.7), mit Gegenprobe |
 | `tests/test_app.py` | `TEST=learn`: Frage 1.9, Teilpunkte 0.5/4 → 1/4, Hauptcheckbox → 2/4, Statistik [2.0, 4.0], Wiederherstellen 2/4; `topic`: 0.5/3, Statistik [1.0, 3.0]; `review`: Klausur-Bewertung 0.5 / 1.5, Ergebnis 1.5 von 5; `footer`: „MSTModloader aktiv • N Mods geladen“ (N = Ordner in `mods/`) |
 | `tests/test_vollstaendigkeit.py` | alle 329 Fragen: unter jeder Antwort genau ihre Teilpunkte (211 Antworten, 566 Teilpunkte, 0 falsch); 14.2 per Klick 4/8 bzw. 3/8 (#13) |
-| `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (35 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
+| `tests/test_keyboardonly.py` | keyboardonly, nur mit Tastendrücken. `TEIL=lernen` (37 Prüfungen: Menü, Filter, Antwortfeld bei jeder Frage, Notiz, Absatz mit gehaltener Umschalttaste, Teilpunkte, Dialoge), `themen` (7: Themenwechsel, Bildzoom), `seiten` (10: auf jeder Seite alles erreichbar, Suche, Schalter), `klausur` (13: Start bis Bewertung, Strg+H) |
 | `tests/test_betterstatistics_logik.py` | Rechenlogik ohne App: Tagesgrenze, Pausen, Trend, Effizienz, Nachtragen aus dem Log, Speichern, Einstellungen |
 | `tests/test_betterstatistics.py` | Mod betterstatistics in der App (26 Prüfungen, ohne keyboardonly 25): Fortschritt nachgerechnet, Antwort, Lernzeit, Texte, Umschalten, schmales Fenster, Zurücksetzen, Beenden |
 | `tests/test_mac.py` | Mac-Port ohne Mac (3.5): baut die Mac-Pakete, installiert sie mit nachgebildeten Mac-Befehlen in ein Test-HOME, aktualisiert, startet die App mit allen Mods und importiert den Katalog über den Mac-Dialog. Braucht die Android-zip im Ordner über dem Repository oder `MST_APK`, sonst übersprungen. `MAC_BASH` für ein Bash 3.2 |
@@ -835,8 +837,8 @@ Wichtig ist, dass **während der Tests** nichts an den echten Daten passiert ist
 
 Stand 30.12.2026, Commit siehe `git log -1`. Hier steht, wo ein neuer Agent weitermacht.
 
-**Versionen:** alles 1.0.0 (Loader, teilpunktemod, keyboardonly, betterstatistics, App-Installer Linux und Mac), erste öffentliche Version vom 30.12.2026 · MST-Lernapp 2.3.2 ·
-Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand des Codes (alle acht Pakete, gebaut am 30.12.;
+**Versionen:** alles 1.0.0 (Loader, teilpunktemod, betterstatistics, App-Installer Linux und Mac), erste öffentliche Version vom 30.12.2026; keyboardonly 1.0.1 (31.12.2026, #24) · MST-Lernapp 2.3.2 ·
+Fragenkatalog vom 05.11.2026. `dist/` ist auf dem Stand 1.0.0, ohne keyboardonly 1.0.1 (alle acht Pakete, gebaut am 30.12.;
 App-Installer, Loader und Mods unter Linux aus den zips installiert und getestet).
 
 **Alte Nummern gehören zur Beta:** Loader 2.4 = v0.2.4, 2.3 = v0.2.3 usw.; ebenso die alten Nummern der Mods und App-Installer.
